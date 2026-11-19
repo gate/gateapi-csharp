@@ -114,9 +114,9 @@ namespace Io.Gate.GateApi.Model
         /// <param name="interestRate">Interest rate parameter used in funding rate and premium-related calculations for perpetual contracts. Returned as a string decimal ratio (e.g. &#x60;0.0003&#x60;), same convention as &#x60;funding_rate&#x60; (ratio, not percent)..</param>
         /// <param name="riskLimitStep">Risk limit adjustment step (deprecated).</param>
         /// <param name="riskLimitMax">Maximum risk limit allowed by the contract (deprecated). It is recommended to use /futures/{settle}/risk_limit_tiers to query risk limits.</param>
-        /// <param name="orderSizeMin">Minimum order quantity.</param>
-        /// <param name="enableDecimal">Whether decimal string type is supported for contract lot size. When this field is set to &#x60;true&#x60;, it indicates that the contract supports decimal lot sizes (i.e., the &#x60;size&#x60; field can use a decimal string type); when set to &#x60;false&#x60;, it indicates that the contract does not support decimal lot sizes (i.e., the &#x60;size&#x60; field can only use an integer type)..</param>
-        /// <param name="orderSizeMax">Maximum order quantity.</param>
+        /// <param name="orderSizeMin">Minimum order size in contracts. With &#x60;X-Gate-Size-Decimal: 1&#x60;, this field is a string that preserves the fractional part. With the header set to &#x60;0&#x60; or omitted, it is an integer with the fractional part discarded. A minimum below 1 is returned as 0 in this mode..</param>
+        /// <param name="enableDecimal">Whether the contract supports fractional contract sizes. If &#x60;true&#x60;, use &#x60;X-Gate-Size-Decimal: 1&#x60; to submit a fractional size. If &#x60;false&#x60;, the contract supports whole contract sizes only..</param>
+        /// <param name="orderSizeMax">Maximum order size in contracts. With &#x60;X-Gate-Size-Decimal: 1&#x60;, this field is a string that preserves the fractional part. With the header set to &#x60;0&#x60; or omitted, it is an integer with the fractional part discarded..</param>
         /// <param name="orderPriceDeviate">Maximum allowed deviation between order price and current mark price. The order price &#x60;order_price&#x60; must satisfy the following condition:      abs(order_price - mark_price) &lt;&#x3D; mark_price * order_price_deviate.</param>
         /// <param name="refDiscountRate">Trading fee discount for referred users.</param>
         /// <param name="refRebateRate">Commission rate for referrers.</param>
@@ -346,25 +346,25 @@ namespace Io.Gate.GateApi.Model
         public string RiskLimitMax { get; set; }
 
         /// <summary>
-        /// Minimum order quantity
+        /// Minimum order size in contracts. With &#x60;X-Gate-Size-Decimal: 1&#x60;, this field is a string that preserves the fractional part. With the header set to &#x60;0&#x60; or omitted, it is an integer with the fractional part discarded. A minimum below 1 is returned as 0 in this mode.
         /// </summary>
-        /// <value>Minimum order quantity</value>
+        /// <value>Minimum order size in contracts. With &#x60;X-Gate-Size-Decimal: 1&#x60;, this field is a string that preserves the fractional part. With the header set to &#x60;0&#x60; or omitted, it is an integer with the fractional part discarded. A minimum below 1 is returned as 0 in this mode.</value>
         [DataMember(Name="order_size_min")]
         
         public string OrderSizeMin { get; set; }
 
         /// <summary>
-        /// Whether decimal string type is supported for contract lot size. When this field is set to &#x60;true&#x60;, it indicates that the contract supports decimal lot sizes (i.e., the &#x60;size&#x60; field can use a decimal string type); when set to &#x60;false&#x60;, it indicates that the contract does not support decimal lot sizes (i.e., the &#x60;size&#x60; field can only use an integer type).
+        /// Whether the contract supports fractional contract sizes. If &#x60;true&#x60;, use &#x60;X-Gate-Size-Decimal: 1&#x60; to submit a fractional size. If &#x60;false&#x60;, the contract supports whole contract sizes only.
         /// </summary>
-        /// <value>Whether decimal string type is supported for contract lot size. When this field is set to &#x60;true&#x60;, it indicates that the contract supports decimal lot sizes (i.e., the &#x60;size&#x60; field can use a decimal string type); when set to &#x60;false&#x60;, it indicates that the contract does not support decimal lot sizes (i.e., the &#x60;size&#x60; field can only use an integer type).</value>
+        /// <value>Whether the contract supports fractional contract sizes. If &#x60;true&#x60;, use &#x60;X-Gate-Size-Decimal: 1&#x60; to submit a fractional size. If &#x60;false&#x60;, the contract supports whole contract sizes only.</value>
         [DataMember(Name="enable_decimal")]
         
         public bool EnableDecimal { get; set; }
 
         /// <summary>
-        /// Maximum order quantity
+        /// Maximum order size in contracts. With &#x60;X-Gate-Size-Decimal: 1&#x60;, this field is a string that preserves the fractional part. With the header set to &#x60;0&#x60; or omitted, it is an integer with the fractional part discarded.
         /// </summary>
-        /// <value>Maximum order quantity</value>
+        /// <value>Maximum order size in contracts. With &#x60;X-Gate-Size-Decimal: 1&#x60;, this field is a string that preserves the fractional part. With the header set to &#x60;0&#x60; or omitted, it is an integer with the fractional part discarded.</value>
         [DataMember(Name="order_size_max")]
         
         public string OrderSizeMax { get; set; }

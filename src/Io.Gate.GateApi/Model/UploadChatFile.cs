@@ -81,7 +81,7 @@ namespace Io.Gate.GateApi.Model
         /// Initializes a new instance of the <see cref="UploadChatFile" /> class.
         /// </summary>
         /// <param name="imageContentType">File MIME type: supports &#x60;image/jpeg&#x60;, &#x60;image/jpg&#x60;, &#x60;image/png&#x60;, &#x60;video/mp4&#x60;. (required).</param>
-        /// <param name="base64Img">Base64 file content; max 20 MB. (required).</param>
+        /// <param name="base64Img">Base64-encoded file content. (required).</param>
         public UploadChatFile(ImageContentTypeEnum imageContentType = default(ImageContentTypeEnum), string base64Img = default(string))
         {
             this.ImageContentType = imageContentType;
@@ -90,9 +90,9 @@ namespace Io.Gate.GateApi.Model
         }
 
         /// <summary>
-        /// Base64 file content; max 20 MB.
+        /// Base64-encoded file content.
         /// </summary>
-        /// <value>Base64 file content; max 20 MB.</value>
+        /// <value>Base64-encoded file content.</value>
         [DataMember(Name="base64_img")]
         
         public string Base64Img { get; set; }

@@ -31,7 +31,7 @@ namespace Io.Gate.GateApi.Api
         /// Query all futures contracts
         /// </summary>
         /// <remarks>
-        /// 
+        /// Send &#x60;X-Gate-Size-Decimal: 1&#x60; to read the actual order size limits for contracts that support fractional sizes. Check &#x60;enable_decimal&#x60; for each contract.  For example, &#x60;ETH_USDT&#x60; returns its &#x60;order_size_min&#x60; as the string &#x60;\&quot;0.1\&quot;&#x60; with &#x60;X-Gate-Size-Decimal: 1&#x60;. Omitting the header or setting it to &#x60;0&#x60; returns the integer &#x60;0&#x60; after discarding the fractional part. The actual minimum order size remains &#x60;0.1&#x60; contracts.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -44,7 +44,7 @@ namespace Io.Gate.GateApi.Api
         /// Query all futures contracts
         /// </summary>
         /// <remarks>
-        /// 
+        /// Send &#x60;X-Gate-Size-Decimal: 1&#x60; to read the actual order size limits for contracts that support fractional sizes. Check &#x60;enable_decimal&#x60; for each contract.  For example, &#x60;ETH_USDT&#x60; returns its &#x60;order_size_min&#x60; as the string &#x60;\&quot;0.1\&quot;&#x60; with &#x60;X-Gate-Size-Decimal: 1&#x60;. Omitting the header or setting it to &#x60;0&#x60; returns the integer &#x60;0&#x60; after discarding the fractional part. The actual minimum order size remains &#x60;0.1&#x60; contracts.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -81,7 +81,7 @@ namespace Io.Gate.GateApi.Api
         /// Query single contract information
         /// </summary>
         /// <remarks>
-        /// 
+        /// Send &#x60;X-Gate-Size-Decimal: 1&#x60; to read the actual order size limits. For &#x60;ETH_USDT&#x60;, &#x60;order_size_min&#x60; is the string &#x60;\&quot;0.1\&quot;&#x60;. Omitting the header or setting it to &#x60;0&#x60; returns the integer &#x60;0&#x60;. The actual minimum order size remains &#x60;0.1&#x60; contracts.  Check the target contract&#39;s &#x60;enable_decimal&#x60; value for fractional size support. See the [API contract size compatibility rules](https://www.gate.com/announcements/article/48788) and the [market size precision adjustment announcement](https://www.gate.com/announcements/article/50325).
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -93,7 +93,7 @@ namespace Io.Gate.GateApi.Api
         /// Query single contract information
         /// </summary>
         /// <remarks>
-        /// 
+        /// Send &#x60;X-Gate-Size-Decimal: 1&#x60; to read the actual order size limits. For &#x60;ETH_USDT&#x60;, &#x60;order_size_min&#x60; is the string &#x60;\&quot;0.1\&quot;&#x60;. Omitting the header or setting it to &#x60;0&#x60; returns the integer &#x60;0&#x60;. The actual minimum order size remains &#x60;0.1&#x60; contracts.  Check the target contract&#39;s &#x60;enable_decimal&#x60; value for fractional size support. See the [API contract size compatibility rules](https://www.gate.com/announcements/article/48788) and the [market size precision adjustment announcement](https://www.gate.com/announcements/article/50325).
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -981,7 +981,7 @@ namespace Io.Gate.GateApi.Api
         /// Place futures order
         /// </summary>
         /// <remarks>
-        /// - When placing an order, the number of contracts is specified &#x60;size&#x60;, not the number of coins. The number of coins corresponding to each contract is returned in the contract details interface &#x60;quanto_multiplier&#x60; - 0 The order that was completed cannot be obtained after 10 minutes of withdrawal, and the order will be mentioned that the order does not exist - Setting &#x60;reduce_only&#x60; to &#x60;true&#x60; can prevent the position from being penetrated when reducing the position - In single-position mode, if you need to close the position, you need to set &#x60;size&#x60; to 0 and &#x60;close&#x60; to &#x60;true&#x60; - In hedge mode:   - Reduce a position: with &#x60;reduce_only&#x3D;true&#x60;, a positive &#x60;size&#x60; reduces the short position and a negative &#x60;size&#x60; reduces the long position.   - Increase a position: with &#x60;reduce_only&#x3D;false&#x60;, a positive &#x60;size&#x60; increases the long position and a negative &#x60;size&#x60; increases the short position.   - Close a position: set &#x60;size&#x3D;0&#x60;, select the closing side with &#x60;auto_size&#x60;, and set &#x60;reduce_only&#x3D;true&#x60;.   - &#x60;reduce_only&#x60; ensures position reduction only and prevents increasing the position. - Set &#x60;stp_act&#x60; to determine the use of a strategy that restricts user transactions. For detailed usage, refer to the body parameter &#x60;stp_act&#x60;
+        /// - When placing an order, the number of contracts is specified &#x60;size&#x60;, not the number of coins. The number of coins corresponding to each contract is returned in the contract details interface &#x60;quanto_multiplier&#x60; - To place an order with a fractional contract size, query the contract with &#x60;X-Gate-Size-Decimal: 1&#x60;, check that &#x60;enable_decimal&#x60; is &#x60;true&#x60;, and read &#x60;order_size_min&#x60; and &#x60;order_size_max&#x60;. Send the same header when placing the order and pass fractional &#x60;size&#x60; or fractional displayed iceberg size &#x60;iceberg&#x60; as a decimal string. - 0 The order that was completed cannot be obtained after 10 minutes of withdrawal, and the order will be mentioned that the order does not exist - Setting &#x60;reduce_only&#x60; to &#x60;true&#x60; can prevent the position from being penetrated when reducing the position - In single-position mode, if you need to close the position, you need to set &#x60;size&#x60; to 0 and &#x60;close&#x60; to &#x60;true&#x60; - In hedge mode:   - Reduce a position: with &#x60;reduce_only&#x3D;true&#x60;, a positive &#x60;size&#x60; reduces the short position and a negative &#x60;size&#x60; reduces the long position.   - Increase a position: with &#x60;reduce_only&#x3D;false&#x60;, a positive &#x60;size&#x60; increases the long position and a negative &#x60;size&#x60; increases the short position.   - Close a position: set &#x60;size&#x3D;0&#x60;, select the closing side with &#x60;auto_size&#x60;, and set &#x60;reduce_only&#x3D;true&#x60;.   - &#x60;reduce_only&#x60; ensures position reduction only and prevents increasing the position. - Set &#x60;stp_act&#x60; to determine the use of a strategy that restricts user transactions. For detailed usage, refer to the body parameter &#x60;stp_act&#x60;
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -994,7 +994,7 @@ namespace Io.Gate.GateApi.Api
         /// Place futures order
         /// </summary>
         /// <remarks>
-        /// - When placing an order, the number of contracts is specified &#x60;size&#x60;, not the number of coins. The number of coins corresponding to each contract is returned in the contract details interface &#x60;quanto_multiplier&#x60; - 0 The order that was completed cannot be obtained after 10 minutes of withdrawal, and the order will be mentioned that the order does not exist - Setting &#x60;reduce_only&#x60; to &#x60;true&#x60; can prevent the position from being penetrated when reducing the position - In single-position mode, if you need to close the position, you need to set &#x60;size&#x60; to 0 and &#x60;close&#x60; to &#x60;true&#x60; - In hedge mode:   - Reduce a position: with &#x60;reduce_only&#x3D;true&#x60;, a positive &#x60;size&#x60; reduces the short position and a negative &#x60;size&#x60; reduces the long position.   - Increase a position: with &#x60;reduce_only&#x3D;false&#x60;, a positive &#x60;size&#x60; increases the long position and a negative &#x60;size&#x60; increases the short position.   - Close a position: set &#x60;size&#x3D;0&#x60;, select the closing side with &#x60;auto_size&#x60;, and set &#x60;reduce_only&#x3D;true&#x60;.   - &#x60;reduce_only&#x60; ensures position reduction only and prevents increasing the position. - Set &#x60;stp_act&#x60; to determine the use of a strategy that restricts user transactions. For detailed usage, refer to the body parameter &#x60;stp_act&#x60;
+        /// - When placing an order, the number of contracts is specified &#x60;size&#x60;, not the number of coins. The number of coins corresponding to each contract is returned in the contract details interface &#x60;quanto_multiplier&#x60; - To place an order with a fractional contract size, query the contract with &#x60;X-Gate-Size-Decimal: 1&#x60;, check that &#x60;enable_decimal&#x60; is &#x60;true&#x60;, and read &#x60;order_size_min&#x60; and &#x60;order_size_max&#x60;. Send the same header when placing the order and pass fractional &#x60;size&#x60; or fractional displayed iceberg size &#x60;iceberg&#x60; as a decimal string. - 0 The order that was completed cannot be obtained after 10 minutes of withdrawal, and the order will be mentioned that the order does not exist - Setting &#x60;reduce_only&#x60; to &#x60;true&#x60; can prevent the position from being penetrated when reducing the position - In single-position mode, if you need to close the position, you need to set &#x60;size&#x60; to 0 and &#x60;close&#x60; to &#x60;true&#x60; - In hedge mode:   - Reduce a position: with &#x60;reduce_only&#x3D;true&#x60;, a positive &#x60;size&#x60; reduces the short position and a negative &#x60;size&#x60; reduces the long position.   - Increase a position: with &#x60;reduce_only&#x3D;false&#x60;, a positive &#x60;size&#x60; increases the long position and a negative &#x60;size&#x60; increases the short position.   - Close a position: set &#x60;size&#x3D;0&#x60;, select the closing side with &#x60;auto_size&#x60;, and set &#x60;reduce_only&#x3D;true&#x60;.   - &#x60;reduce_only&#x60; ensures position reduction only and prevents increasing the position. - Set &#x60;stp_act&#x60; to determine the use of a strategy that restricts user transactions. For detailed usage, refer to the body parameter &#x60;stp_act&#x60;
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -1118,7 +1118,7 @@ namespace Io.Gate.GateApi.Api
         /// Amend single order
         /// </summary>
         /// <remarks>
-        /// 
+        /// To amend an order to a fractional size, query the original order contract with &#x60;X-Gate-Size-Decimal: 1&#x60;, check that &#x60;enable_decimal&#x60; is &#x60;true&#x60;, and read &#x60;order_size_min&#x60; and &#x60;order_size_max&#x60;. Send the same header when amending the order and pass the new &#x60;size&#x60; as a decimal string.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -1132,7 +1132,7 @@ namespace Io.Gate.GateApi.Api
         /// Amend single order
         /// </summary>
         /// <remarks>
-        /// 
+        /// To amend an order to a fractional size, query the original order contract with &#x60;X-Gate-Size-Decimal: 1&#x60;, check that &#x60;enable_decimal&#x60; is &#x60;true&#x60;, and read &#x60;order_size_min&#x60; and &#x60;order_size_max&#x60;. Send the same header when amending the order and pass the new &#x60;size&#x60; as a decimal string.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -1956,7 +1956,7 @@ namespace Io.Gate.GateApi.Api
         /// Query all futures contracts
         /// </summary>
         /// <remarks>
-        /// 
+        /// Send &#x60;X-Gate-Size-Decimal: 1&#x60; to read the actual order size limits for contracts that support fractional sizes. Check &#x60;enable_decimal&#x60; for each contract.  For example, &#x60;ETH_USDT&#x60; returns its &#x60;order_size_min&#x60; as the string &#x60;\&quot;0.1\&quot;&#x60; with &#x60;X-Gate-Size-Decimal: 1&#x60;. Omitting the header or setting it to &#x60;0&#x60; returns the integer &#x60;0&#x60; after discarding the fractional part. The actual minimum order size remains &#x60;0.1&#x60; contracts.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -1969,7 +1969,7 @@ namespace Io.Gate.GateApi.Api
         /// Query all futures contracts
         /// </summary>
         /// <remarks>
-        /// 
+        /// Send &#x60;X-Gate-Size-Decimal: 1&#x60; to read the actual order size limits for contracts that support fractional sizes. Check &#x60;enable_decimal&#x60; for each contract.  For example, &#x60;ETH_USDT&#x60; returns its &#x60;order_size_min&#x60; as the string &#x60;\&quot;0.1\&quot;&#x60; with &#x60;X-Gate-Size-Decimal: 1&#x60;. Omitting the header or setting it to &#x60;0&#x60; returns the integer &#x60;0&#x60; after discarding the fractional part. The actual minimum order size remains &#x60;0.1&#x60; contracts.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -2006,7 +2006,7 @@ namespace Io.Gate.GateApi.Api
         /// Query single contract information
         /// </summary>
         /// <remarks>
-        /// 
+        /// Send &#x60;X-Gate-Size-Decimal: 1&#x60; to read the actual order size limits. For &#x60;ETH_USDT&#x60;, &#x60;order_size_min&#x60; is the string &#x60;\&quot;0.1\&quot;&#x60;. Omitting the header or setting it to &#x60;0&#x60; returns the integer &#x60;0&#x60;. The actual minimum order size remains &#x60;0.1&#x60; contracts.  Check the target contract&#39;s &#x60;enable_decimal&#x60; value for fractional size support. See the [API contract size compatibility rules](https://www.gate.com/announcements/article/48788) and the [market size precision adjustment announcement](https://www.gate.com/announcements/article/50325).
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -2018,7 +2018,7 @@ namespace Io.Gate.GateApi.Api
         /// Query single contract information
         /// </summary>
         /// <remarks>
-        /// 
+        /// Send &#x60;X-Gate-Size-Decimal: 1&#x60; to read the actual order size limits. For &#x60;ETH_USDT&#x60;, &#x60;order_size_min&#x60; is the string &#x60;\&quot;0.1\&quot;&#x60;. Omitting the header or setting it to &#x60;0&#x60; returns the integer &#x60;0&#x60;. The actual minimum order size remains &#x60;0.1&#x60; contracts.  Check the target contract&#39;s &#x60;enable_decimal&#x60; value for fractional size support. See the [API contract size compatibility rules](https://www.gate.com/announcements/article/48788) and the [market size precision adjustment announcement](https://www.gate.com/announcements/article/50325).
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -2906,7 +2906,7 @@ namespace Io.Gate.GateApi.Api
         /// Place futures order
         /// </summary>
         /// <remarks>
-        /// - When placing an order, the number of contracts is specified &#x60;size&#x60;, not the number of coins. The number of coins corresponding to each contract is returned in the contract details interface &#x60;quanto_multiplier&#x60; - 0 The order that was completed cannot be obtained after 10 minutes of withdrawal, and the order will be mentioned that the order does not exist - Setting &#x60;reduce_only&#x60; to &#x60;true&#x60; can prevent the position from being penetrated when reducing the position - In single-position mode, if you need to close the position, you need to set &#x60;size&#x60; to 0 and &#x60;close&#x60; to &#x60;true&#x60; - In hedge mode:   - Reduce a position: with &#x60;reduce_only&#x3D;true&#x60;, a positive &#x60;size&#x60; reduces the short position and a negative &#x60;size&#x60; reduces the long position.   - Increase a position: with &#x60;reduce_only&#x3D;false&#x60;, a positive &#x60;size&#x60; increases the long position and a negative &#x60;size&#x60; increases the short position.   - Close a position: set &#x60;size&#x3D;0&#x60;, select the closing side with &#x60;auto_size&#x60;, and set &#x60;reduce_only&#x3D;true&#x60;.   - &#x60;reduce_only&#x60; ensures position reduction only and prevents increasing the position. - Set &#x60;stp_act&#x60; to determine the use of a strategy that restricts user transactions. For detailed usage, refer to the body parameter &#x60;stp_act&#x60;
+        /// - When placing an order, the number of contracts is specified &#x60;size&#x60;, not the number of coins. The number of coins corresponding to each contract is returned in the contract details interface &#x60;quanto_multiplier&#x60; - To place an order with a fractional contract size, query the contract with &#x60;X-Gate-Size-Decimal: 1&#x60;, check that &#x60;enable_decimal&#x60; is &#x60;true&#x60;, and read &#x60;order_size_min&#x60; and &#x60;order_size_max&#x60;. Send the same header when placing the order and pass fractional &#x60;size&#x60; or fractional displayed iceberg size &#x60;iceberg&#x60; as a decimal string. - 0 The order that was completed cannot be obtained after 10 minutes of withdrawal, and the order will be mentioned that the order does not exist - Setting &#x60;reduce_only&#x60; to &#x60;true&#x60; can prevent the position from being penetrated when reducing the position - In single-position mode, if you need to close the position, you need to set &#x60;size&#x60; to 0 and &#x60;close&#x60; to &#x60;true&#x60; - In hedge mode:   - Reduce a position: with &#x60;reduce_only&#x3D;true&#x60;, a positive &#x60;size&#x60; reduces the short position and a negative &#x60;size&#x60; reduces the long position.   - Increase a position: with &#x60;reduce_only&#x3D;false&#x60;, a positive &#x60;size&#x60; increases the long position and a negative &#x60;size&#x60; increases the short position.   - Close a position: set &#x60;size&#x3D;0&#x60;, select the closing side with &#x60;auto_size&#x60;, and set &#x60;reduce_only&#x3D;true&#x60;.   - &#x60;reduce_only&#x60; ensures position reduction only and prevents increasing the position. - Set &#x60;stp_act&#x60; to determine the use of a strategy that restricts user transactions. For detailed usage, refer to the body parameter &#x60;stp_act&#x60;
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -2919,7 +2919,7 @@ namespace Io.Gate.GateApi.Api
         /// Place futures order
         /// </summary>
         /// <remarks>
-        /// - When placing an order, the number of contracts is specified &#x60;size&#x60;, not the number of coins. The number of coins corresponding to each contract is returned in the contract details interface &#x60;quanto_multiplier&#x60; - 0 The order that was completed cannot be obtained after 10 minutes of withdrawal, and the order will be mentioned that the order does not exist - Setting &#x60;reduce_only&#x60; to &#x60;true&#x60; can prevent the position from being penetrated when reducing the position - In single-position mode, if you need to close the position, you need to set &#x60;size&#x60; to 0 and &#x60;close&#x60; to &#x60;true&#x60; - In hedge mode:   - Reduce a position: with &#x60;reduce_only&#x3D;true&#x60;, a positive &#x60;size&#x60; reduces the short position and a negative &#x60;size&#x60; reduces the long position.   - Increase a position: with &#x60;reduce_only&#x3D;false&#x60;, a positive &#x60;size&#x60; increases the long position and a negative &#x60;size&#x60; increases the short position.   - Close a position: set &#x60;size&#x3D;0&#x60;, select the closing side with &#x60;auto_size&#x60;, and set &#x60;reduce_only&#x3D;true&#x60;.   - &#x60;reduce_only&#x60; ensures position reduction only and prevents increasing the position. - Set &#x60;stp_act&#x60; to determine the use of a strategy that restricts user transactions. For detailed usage, refer to the body parameter &#x60;stp_act&#x60;
+        /// - When placing an order, the number of contracts is specified &#x60;size&#x60;, not the number of coins. The number of coins corresponding to each contract is returned in the contract details interface &#x60;quanto_multiplier&#x60; - To place an order with a fractional contract size, query the contract with &#x60;X-Gate-Size-Decimal: 1&#x60;, check that &#x60;enable_decimal&#x60; is &#x60;true&#x60;, and read &#x60;order_size_min&#x60; and &#x60;order_size_max&#x60;. Send the same header when placing the order and pass fractional &#x60;size&#x60; or fractional displayed iceberg size &#x60;iceberg&#x60; as a decimal string. - 0 The order that was completed cannot be obtained after 10 minutes of withdrawal, and the order will be mentioned that the order does not exist - Setting &#x60;reduce_only&#x60; to &#x60;true&#x60; can prevent the position from being penetrated when reducing the position - In single-position mode, if you need to close the position, you need to set &#x60;size&#x60; to 0 and &#x60;close&#x60; to &#x60;true&#x60; - In hedge mode:   - Reduce a position: with &#x60;reduce_only&#x3D;true&#x60;, a positive &#x60;size&#x60; reduces the short position and a negative &#x60;size&#x60; reduces the long position.   - Increase a position: with &#x60;reduce_only&#x3D;false&#x60;, a positive &#x60;size&#x60; increases the long position and a negative &#x60;size&#x60; increases the short position.   - Close a position: set &#x60;size&#x3D;0&#x60;, select the closing side with &#x60;auto_size&#x60;, and set &#x60;reduce_only&#x3D;true&#x60;.   - &#x60;reduce_only&#x60; ensures position reduction only and prevents increasing the position. - Set &#x60;stp_act&#x60; to determine the use of a strategy that restricts user transactions. For detailed usage, refer to the body parameter &#x60;stp_act&#x60;
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -3043,7 +3043,7 @@ namespace Io.Gate.GateApi.Api
         /// Amend single order
         /// </summary>
         /// <remarks>
-        /// 
+        /// To amend an order to a fractional size, query the original order contract with &#x60;X-Gate-Size-Decimal: 1&#x60;, check that &#x60;enable_decimal&#x60; is &#x60;true&#x60;, and read &#x60;order_size_min&#x60; and &#x60;order_size_max&#x60;. Send the same header when amending the order and pass the new &#x60;size&#x60; as a decimal string.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -3057,7 +3057,7 @@ namespace Io.Gate.GateApi.Api
         /// Amend single order
         /// </summary>
         /// <remarks>
-        /// 
+        /// To amend an order to a fractional size, query the original order contract with &#x60;X-Gate-Size-Decimal: 1&#x60;, check that &#x60;enable_decimal&#x60; is &#x60;true&#x60;, and read &#x60;order_size_min&#x60; and &#x60;order_size_max&#x60;. Send the same header when amending the order and pass the new &#x60;size&#x60; as a decimal string.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -3989,7 +3989,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query all futures contracts 
+        /// Query all futures contracts Send &#x60;X-Gate-Size-Decimal: 1&#x60; to read the actual order size limits for contracts that support fractional sizes. Check &#x60;enable_decimal&#x60; for each contract.  For example, &#x60;ETH_USDT&#x60; returns its &#x60;order_size_min&#x60; as the string &#x60;\&quot;0.1\&quot;&#x60; with &#x60;X-Gate-Size-Decimal: 1&#x60;. Omitting the header or setting it to &#x60;0&#x60; returns the integer &#x60;0&#x60; after discarding the fractional part. The actual minimum order size remains &#x60;0.1&#x60; contracts.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -4003,7 +4003,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query all futures contracts 
+        /// Query all futures contracts Send &#x60;X-Gate-Size-Decimal: 1&#x60; to read the actual order size limits for contracts that support fractional sizes. Check &#x60;enable_decimal&#x60; for each contract.  For example, &#x60;ETH_USDT&#x60; returns its &#x60;order_size_min&#x60; as the string &#x60;\&quot;0.1\&quot;&#x60; with &#x60;X-Gate-Size-Decimal: 1&#x60;. Omitting the header or setting it to &#x60;0&#x60; returns the integer &#x60;0&#x60; after discarding the fractional part. The actual minimum order size remains &#x60;0.1&#x60; contracts.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -4056,7 +4056,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query all futures contracts 
+        /// Query all futures contracts Send &#x60;X-Gate-Size-Decimal: 1&#x60; to read the actual order size limits for contracts that support fractional sizes. Check &#x60;enable_decimal&#x60; for each contract.  For example, &#x60;ETH_USDT&#x60; returns its &#x60;order_size_min&#x60; as the string &#x60;\&quot;0.1\&quot;&#x60; with &#x60;X-Gate-Size-Decimal: 1&#x60;. Omitting the header or setting it to &#x60;0&#x60; returns the integer &#x60;0&#x60; after discarding the fractional part. The actual minimum order size remains &#x60;0.1&#x60; contracts.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -4071,7 +4071,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query all futures contracts 
+        /// Query all futures contracts Send &#x60;X-Gate-Size-Decimal: 1&#x60; to read the actual order size limits for contracts that support fractional sizes. Check &#x60;enable_decimal&#x60; for each contract.  For example, &#x60;ETH_USDT&#x60; returns its &#x60;order_size_min&#x60; as the string &#x60;\&quot;0.1\&quot;&#x60; with &#x60;X-Gate-Size-Decimal: 1&#x60;. Omitting the header or setting it to &#x60;0&#x60; returns the integer &#x60;0&#x60; after discarding the fractional part. The actual minimum order size remains &#x60;0.1&#x60; contracts.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -4263,7 +4263,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query single contract information 
+        /// Query single contract information Send &#x60;X-Gate-Size-Decimal: 1&#x60; to read the actual order size limits. For &#x60;ETH_USDT&#x60;, &#x60;order_size_min&#x60; is the string &#x60;\&quot;0.1\&quot;&#x60;. Omitting the header or setting it to &#x60;0&#x60; returns the integer &#x60;0&#x60;. The actual minimum order size remains &#x60;0.1&#x60; contracts.  Check the target contract&#39;s &#x60;enable_decimal&#x60; value for fractional size support. See the [API contract size compatibility rules](https://www.gate.com/announcements/article/48788) and the [market size precision adjustment announcement](https://www.gate.com/announcements/article/50325).
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -4276,7 +4276,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query single contract information 
+        /// Query single contract information Send &#x60;X-Gate-Size-Decimal: 1&#x60; to read the actual order size limits. For &#x60;ETH_USDT&#x60;, &#x60;order_size_min&#x60; is the string &#x60;\&quot;0.1\&quot;&#x60;. Omitting the header or setting it to &#x60;0&#x60; returns the integer &#x60;0&#x60;. The actual minimum order size remains &#x60;0.1&#x60; contracts.  Check the target contract&#39;s &#x60;enable_decimal&#x60; value for fractional size support. See the [API contract size compatibility rules](https://www.gate.com/announcements/article/48788) and the [market size precision adjustment announcement](https://www.gate.com/announcements/article/50325).
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -4325,7 +4325,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query single contract information 
+        /// Query single contract information Send &#x60;X-Gate-Size-Decimal: 1&#x60; to read the actual order size limits. For &#x60;ETH_USDT&#x60;, &#x60;order_size_min&#x60; is the string &#x60;\&quot;0.1\&quot;&#x60;. Omitting the header or setting it to &#x60;0&#x60; returns the integer &#x60;0&#x60;. The actual minimum order size remains &#x60;0.1&#x60; contracts.  Check the target contract&#39;s &#x60;enable_decimal&#x60; value for fractional size support. See the [API contract size compatibility rules](https://www.gate.com/announcements/article/48788) and the [market size precision adjustment announcement](https://www.gate.com/announcements/article/50325).
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -4339,7 +4339,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query single contract information 
+        /// Query single contract information Send &#x60;X-Gate-Size-Decimal: 1&#x60; to read the actual order size limits. For &#x60;ETH_USDT&#x60;, &#x60;order_size_min&#x60; is the string &#x60;\&quot;0.1\&quot;&#x60;. Omitting the header or setting it to &#x60;0&#x60; returns the integer &#x60;0&#x60;. The actual minimum order size remains &#x60;0.1&#x60; contracts.  Check the target contract&#39;s &#x60;enable_decimal&#x60; value for fractional size support. See the [API contract size compatibility rules](https://www.gate.com/announcements/article/48788) and the [market size precision adjustment announcement](https://www.gate.com/announcements/article/50325).
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -9369,7 +9369,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Place futures order - When placing an order, the number of contracts is specified &#x60;size&#x60;, not the number of coins. The number of coins corresponding to each contract is returned in the contract details interface &#x60;quanto_multiplier&#x60; - 0 The order that was completed cannot be obtained after 10 minutes of withdrawal, and the order will be mentioned that the order does not exist - Setting &#x60;reduce_only&#x60; to &#x60;true&#x60; can prevent the position from being penetrated when reducing the position - In single-position mode, if you need to close the position, you need to set &#x60;size&#x60; to 0 and &#x60;close&#x60; to &#x60;true&#x60; - In hedge mode:   - Reduce a position: with &#x60;reduce_only&#x3D;true&#x60;, a positive &#x60;size&#x60; reduces the short position and a negative &#x60;size&#x60; reduces the long position.   - Increase a position: with &#x60;reduce_only&#x3D;false&#x60;, a positive &#x60;size&#x60; increases the long position and a negative &#x60;size&#x60; increases the short position.   - Close a position: set &#x60;size&#x3D;0&#x60;, select the closing side with &#x60;auto_size&#x60;, and set &#x60;reduce_only&#x3D;true&#x60;.   - &#x60;reduce_only&#x60; ensures position reduction only and prevents increasing the position. - Set &#x60;stp_act&#x60; to determine the use of a strategy that restricts user transactions. For detailed usage, refer to the body parameter &#x60;stp_act&#x60;
+        /// Place futures order - When placing an order, the number of contracts is specified &#x60;size&#x60;, not the number of coins. The number of coins corresponding to each contract is returned in the contract details interface &#x60;quanto_multiplier&#x60; - To place an order with a fractional contract size, query the contract with &#x60;X-Gate-Size-Decimal: 1&#x60;, check that &#x60;enable_decimal&#x60; is &#x60;true&#x60;, and read &#x60;order_size_min&#x60; and &#x60;order_size_max&#x60;. Send the same header when placing the order and pass fractional &#x60;size&#x60; or fractional displayed iceberg size &#x60;iceberg&#x60; as a decimal string. - 0 The order that was completed cannot be obtained after 10 minutes of withdrawal, and the order will be mentioned that the order does not exist - Setting &#x60;reduce_only&#x60; to &#x60;true&#x60; can prevent the position from being penetrated when reducing the position - In single-position mode, if you need to close the position, you need to set &#x60;size&#x60; to 0 and &#x60;close&#x60; to &#x60;true&#x60; - In hedge mode:   - Reduce a position: with &#x60;reduce_only&#x3D;true&#x60;, a positive &#x60;size&#x60; reduces the short position and a negative &#x60;size&#x60; reduces the long position.   - Increase a position: with &#x60;reduce_only&#x3D;false&#x60;, a positive &#x60;size&#x60; increases the long position and a negative &#x60;size&#x60; increases the short position.   - Close a position: set &#x60;size&#x3D;0&#x60;, select the closing side with &#x60;auto_size&#x60;, and set &#x60;reduce_only&#x3D;true&#x60;.   - &#x60;reduce_only&#x60; ensures position reduction only and prevents increasing the position. - Set &#x60;stp_act&#x60; to determine the use of a strategy that restricts user transactions. For detailed usage, refer to the body parameter &#x60;stp_act&#x60;
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -9383,7 +9383,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Place futures order - When placing an order, the number of contracts is specified &#x60;size&#x60;, not the number of coins. The number of coins corresponding to each contract is returned in the contract details interface &#x60;quanto_multiplier&#x60; - 0 The order that was completed cannot be obtained after 10 minutes of withdrawal, and the order will be mentioned that the order does not exist - Setting &#x60;reduce_only&#x60; to &#x60;true&#x60; can prevent the position from being penetrated when reducing the position - In single-position mode, if you need to close the position, you need to set &#x60;size&#x60; to 0 and &#x60;close&#x60; to &#x60;true&#x60; - In hedge mode:   - Reduce a position: with &#x60;reduce_only&#x3D;true&#x60;, a positive &#x60;size&#x60; reduces the short position and a negative &#x60;size&#x60; reduces the long position.   - Increase a position: with &#x60;reduce_only&#x3D;false&#x60;, a positive &#x60;size&#x60; increases the long position and a negative &#x60;size&#x60; increases the short position.   - Close a position: set &#x60;size&#x3D;0&#x60;, select the closing side with &#x60;auto_size&#x60;, and set &#x60;reduce_only&#x3D;true&#x60;.   - &#x60;reduce_only&#x60; ensures position reduction only and prevents increasing the position. - Set &#x60;stp_act&#x60; to determine the use of a strategy that restricts user transactions. For detailed usage, refer to the body parameter &#x60;stp_act&#x60;
+        /// Place futures order - When placing an order, the number of contracts is specified &#x60;size&#x60;, not the number of coins. The number of coins corresponding to each contract is returned in the contract details interface &#x60;quanto_multiplier&#x60; - To place an order with a fractional contract size, query the contract with &#x60;X-Gate-Size-Decimal: 1&#x60;, check that &#x60;enable_decimal&#x60; is &#x60;true&#x60;, and read &#x60;order_size_min&#x60; and &#x60;order_size_max&#x60;. Send the same header when placing the order and pass fractional &#x60;size&#x60; or fractional displayed iceberg size &#x60;iceberg&#x60; as a decimal string. - 0 The order that was completed cannot be obtained after 10 minutes of withdrawal, and the order will be mentioned that the order does not exist - Setting &#x60;reduce_only&#x60; to &#x60;true&#x60; can prevent the position from being penetrated when reducing the position - In single-position mode, if you need to close the position, you need to set &#x60;size&#x60; to 0 and &#x60;close&#x60; to &#x60;true&#x60; - In hedge mode:   - Reduce a position: with &#x60;reduce_only&#x3D;true&#x60;, a positive &#x60;size&#x60; reduces the short position and a negative &#x60;size&#x60; reduces the long position.   - Increase a position: with &#x60;reduce_only&#x3D;false&#x60;, a positive &#x60;size&#x60; increases the long position and a negative &#x60;size&#x60; increases the short position.   - Close a position: set &#x60;size&#x3D;0&#x60;, select the closing side with &#x60;auto_size&#x60;, and set &#x60;reduce_only&#x3D;true&#x60;.   - &#x60;reduce_only&#x60; ensures position reduction only and prevents increasing the position. - Set &#x60;stp_act&#x60; to determine the use of a strategy that restricts user transactions. For detailed usage, refer to the body parameter &#x60;stp_act&#x60;
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -9440,7 +9440,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Place futures order - When placing an order, the number of contracts is specified &#x60;size&#x60;, not the number of coins. The number of coins corresponding to each contract is returned in the contract details interface &#x60;quanto_multiplier&#x60; - 0 The order that was completed cannot be obtained after 10 minutes of withdrawal, and the order will be mentioned that the order does not exist - Setting &#x60;reduce_only&#x60; to &#x60;true&#x60; can prevent the position from being penetrated when reducing the position - In single-position mode, if you need to close the position, you need to set &#x60;size&#x60; to 0 and &#x60;close&#x60; to &#x60;true&#x60; - In hedge mode:   - Reduce a position: with &#x60;reduce_only&#x3D;true&#x60;, a positive &#x60;size&#x60; reduces the short position and a negative &#x60;size&#x60; reduces the long position.   - Increase a position: with &#x60;reduce_only&#x3D;false&#x60;, a positive &#x60;size&#x60; increases the long position and a negative &#x60;size&#x60; increases the short position.   - Close a position: set &#x60;size&#x3D;0&#x60;, select the closing side with &#x60;auto_size&#x60;, and set &#x60;reduce_only&#x3D;true&#x60;.   - &#x60;reduce_only&#x60; ensures position reduction only and prevents increasing the position. - Set &#x60;stp_act&#x60; to determine the use of a strategy that restricts user transactions. For detailed usage, refer to the body parameter &#x60;stp_act&#x60;
+        /// Place futures order - When placing an order, the number of contracts is specified &#x60;size&#x60;, not the number of coins. The number of coins corresponding to each contract is returned in the contract details interface &#x60;quanto_multiplier&#x60; - To place an order with a fractional contract size, query the contract with &#x60;X-Gate-Size-Decimal: 1&#x60;, check that &#x60;enable_decimal&#x60; is &#x60;true&#x60;, and read &#x60;order_size_min&#x60; and &#x60;order_size_max&#x60;. Send the same header when placing the order and pass fractional &#x60;size&#x60; or fractional displayed iceberg size &#x60;iceberg&#x60; as a decimal string. - 0 The order that was completed cannot be obtained after 10 minutes of withdrawal, and the order will be mentioned that the order does not exist - Setting &#x60;reduce_only&#x60; to &#x60;true&#x60; can prevent the position from being penetrated when reducing the position - In single-position mode, if you need to close the position, you need to set &#x60;size&#x60; to 0 and &#x60;close&#x60; to &#x60;true&#x60; - In hedge mode:   - Reduce a position: with &#x60;reduce_only&#x3D;true&#x60;, a positive &#x60;size&#x60; reduces the short position and a negative &#x60;size&#x60; reduces the long position.   - Increase a position: with &#x60;reduce_only&#x3D;false&#x60;, a positive &#x60;size&#x60; increases the long position and a negative &#x60;size&#x60; increases the short position.   - Close a position: set &#x60;size&#x3D;0&#x60;, select the closing side with &#x60;auto_size&#x60;, and set &#x60;reduce_only&#x3D;true&#x60;.   - &#x60;reduce_only&#x60; ensures position reduction only and prevents increasing the position. - Set &#x60;stp_act&#x60; to determine the use of a strategy that restricts user transactions. For detailed usage, refer to the body parameter &#x60;stp_act&#x60;
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -9455,7 +9455,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Place futures order - When placing an order, the number of contracts is specified &#x60;size&#x60;, not the number of coins. The number of coins corresponding to each contract is returned in the contract details interface &#x60;quanto_multiplier&#x60; - 0 The order that was completed cannot be obtained after 10 minutes of withdrawal, and the order will be mentioned that the order does not exist - Setting &#x60;reduce_only&#x60; to &#x60;true&#x60; can prevent the position from being penetrated when reducing the position - In single-position mode, if you need to close the position, you need to set &#x60;size&#x60; to 0 and &#x60;close&#x60; to &#x60;true&#x60; - In hedge mode:   - Reduce a position: with &#x60;reduce_only&#x3D;true&#x60;, a positive &#x60;size&#x60; reduces the short position and a negative &#x60;size&#x60; reduces the long position.   - Increase a position: with &#x60;reduce_only&#x3D;false&#x60;, a positive &#x60;size&#x60; increases the long position and a negative &#x60;size&#x60; increases the short position.   - Close a position: set &#x60;size&#x3D;0&#x60;, select the closing side with &#x60;auto_size&#x60;, and set &#x60;reduce_only&#x3D;true&#x60;.   - &#x60;reduce_only&#x60; ensures position reduction only and prevents increasing the position. - Set &#x60;stp_act&#x60; to determine the use of a strategy that restricts user transactions. For detailed usage, refer to the body parameter &#x60;stp_act&#x60;
+        /// Place futures order - When placing an order, the number of contracts is specified &#x60;size&#x60;, not the number of coins. The number of coins corresponding to each contract is returned in the contract details interface &#x60;quanto_multiplier&#x60; - To place an order with a fractional contract size, query the contract with &#x60;X-Gate-Size-Decimal: 1&#x60;, check that &#x60;enable_decimal&#x60; is &#x60;true&#x60;, and read &#x60;order_size_min&#x60; and &#x60;order_size_max&#x60;. Send the same header when placing the order and pass fractional &#x60;size&#x60; or fractional displayed iceberg size &#x60;iceberg&#x60; as a decimal string. - 0 The order that was completed cannot be obtained after 10 minutes of withdrawal, and the order will be mentioned that the order does not exist - Setting &#x60;reduce_only&#x60; to &#x60;true&#x60; can prevent the position from being penetrated when reducing the position - In single-position mode, if you need to close the position, you need to set &#x60;size&#x60; to 0 and &#x60;close&#x60; to &#x60;true&#x60; - In hedge mode:   - Reduce a position: with &#x60;reduce_only&#x3D;true&#x60;, a positive &#x60;size&#x60; reduces the short position and a negative &#x60;size&#x60; reduces the long position.   - Increase a position: with &#x60;reduce_only&#x3D;false&#x60;, a positive &#x60;size&#x60; increases the long position and a negative &#x60;size&#x60; increases the short position.   - Close a position: set &#x60;size&#x3D;0&#x60;, select the closing side with &#x60;auto_size&#x60;, and set &#x60;reduce_only&#x3D;true&#x60;.   - &#x60;reduce_only&#x60; ensures position reduction only and prevents increasing the position. - Set &#x60;stp_act&#x60; to determine the use of a strategy that restricts user transactions. For detailed usage, refer to the body parameter &#x60;stp_act&#x60;
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -10156,7 +10156,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Amend single order 
+        /// Amend single order To amend an order to a fractional size, query the original order contract with &#x60;X-Gate-Size-Decimal: 1&#x60;, check that &#x60;enable_decimal&#x60; is &#x60;true&#x60;, and read &#x60;order_size_min&#x60; and &#x60;order_size_max&#x60;. Send the same header when amending the order and pass the new &#x60;size&#x60; as a decimal string.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -10171,7 +10171,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Amend single order 
+        /// Amend single order To amend an order to a fractional size, query the original order contract with &#x60;X-Gate-Size-Decimal: 1&#x60;, check that &#x60;enable_decimal&#x60; is &#x60;true&#x60;, and read &#x60;order_size_min&#x60; and &#x60;order_size_max&#x60;. Send the same header when amending the order and pass the new &#x60;size&#x60; as a decimal string.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -10234,7 +10234,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Amend single order 
+        /// Amend single order To amend an order to a fractional size, query the original order contract with &#x60;X-Gate-Size-Decimal: 1&#x60;, check that &#x60;enable_decimal&#x60; is &#x60;true&#x60;, and read &#x60;order_size_min&#x60; and &#x60;order_size_max&#x60;. Send the same header when amending the order and pass the new &#x60;size&#x60; as a decimal string.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -10250,7 +10250,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Amend single order 
+        /// Amend single order To amend an order to a fractional size, query the original order contract with &#x60;X-Gate-Size-Decimal: 1&#x60;, check that &#x60;enable_decimal&#x60; is &#x60;true&#x60;, and read &#x60;order_size_min&#x60; and &#x60;order_size_max&#x60;. Send the same header when amending the order and pass the new &#x60;size&#x60; as a decimal string.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>

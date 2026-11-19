@@ -1,0 +1,13 @@
+
+# Io.Gate.GateApi.Model.StockOptionOptionType
+
+Option type. - call: Call option. - put: Put option.
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)

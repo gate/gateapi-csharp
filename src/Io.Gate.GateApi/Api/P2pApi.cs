@@ -31,7 +31,7 @@ namespace Io.Gate.GateApi.Api
         /// Get account information
         /// </summary>
         /// <remarks>
-        /// To query the spot account balance, use the Spot API [&#x60;GET /spot/accounts&#x60;](/docs/developers/apiv4/en/spot/#list-spot-trading-accounts).
+        /// To query the spot account balance, use the Spot API [&#x60;GET /spot/accounts&#x60;](/apiv4/en/spot/#list-spot-trading-accounts).
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>P2pMerchantUserInfoResponse</returns>
@@ -41,7 +41,7 @@ namespace Io.Gate.GateApi.Api
         /// Get account information
         /// </summary>
         /// <remarks>
-        /// To query the spot account balance, use the Spot API [&#x60;GET /spot/accounts&#x60;](/docs/developers/apiv4/en/spot/#list-spot-trading-accounts).
+        /// To query the spot account balance, use the Spot API [&#x60;GET /spot/accounts&#x60;](/apiv4/en/spot/#list-spot-trading-accounts).
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of P2pMerchantUserInfoResponse</returns>
@@ -386,7 +386,7 @@ namespace Io.Gate.GateApi.Api
         /// Upload chat file
         /// </summary>
         /// <remarks>
-        /// 
+        /// This endpoint is deprecated. Use [Pre-upload chat file](#pre-upload-chat-file) to obtain credentials for direct S3 uploads.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="uploadChatFile"></param>
@@ -397,12 +397,33 @@ namespace Io.Gate.GateApi.Api
         /// Upload chat file
         /// </summary>
         /// <remarks>
-        /// 
+        /// This endpoint is deprecated. Use [Pre-upload chat file](#pre-upload-chat-file) to obtain credentials for direct S3 uploads.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="uploadChatFile"></param>
         /// <returns>ApiResponse of P2pUploadChatFileResponse</returns>
         ApiResponse<P2pUploadChatFileResponse> P2pMerchantChatUploadChatFileWithHttpInfo (UploadChatFile uploadChatFile);
+        /// <summary>
+        /// Pre-upload chat file
+        /// </summary>
+        /// <remarks>
+        /// Get credentials for a direct S3 upload of a chat file. Credentials expire after 45 minutes. The maximum file size is 100 MiB.  Upload the file using the returned url and fields, placing the file field last in the form. After S3 returns HTTP 204, call [send_chat_message](#send-text-message) with type&#x3D;1 and the returned file_key as message.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="preUploadChatFileRequest"></param>
+        /// <returns>P2pPreUploadChatFileResponse</returns>
+        P2pPreUploadChatFileResponse P2pMerchantChatPreUploadChatFile (PreUploadChatFileRequest preUploadChatFileRequest);
+
+        /// <summary>
+        /// Pre-upload chat file
+        /// </summary>
+        /// <remarks>
+        /// Get credentials for a direct S3 upload of a chat file. Credentials expire after 45 minutes. The maximum file size is 100 MiB.  Upload the file using the returned url and fields, placing the file field last in the form. After S3 returns HTTP 204, call [send_chat_message](#send-text-message) with type&#x3D;1 and the returned file_key as message.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="preUploadChatFileRequest"></param>
+        /// <returns>ApiResponse of P2pPreUploadChatFileResponse</returns>
+        ApiResponse<P2pPreUploadChatFileResponse> P2pMerchantChatPreUploadChatFileWithHttpInfo (PreUploadChatFileRequest preUploadChatFileRequest);
         #endregion Synchronous Operations
     }
 
@@ -416,7 +437,7 @@ namespace Io.Gate.GateApi.Api
         /// Get account information
         /// </summary>
         /// <remarks>
-        /// To query the spot account balance, use the Spot API [&#x60;GET /spot/accounts&#x60;](/docs/developers/apiv4/en/spot/#list-spot-trading-accounts).
+        /// To query the spot account balance, use the Spot API [&#x60;GET /spot/accounts&#x60;](/apiv4/en/spot/#list-spot-trading-accounts).
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of P2pMerchantUserInfoResponse</returns>
@@ -426,7 +447,7 @@ namespace Io.Gate.GateApi.Api
         /// Get account information
         /// </summary>
         /// <remarks>
-        /// To query the spot account balance, use the Spot API [&#x60;GET /spot/accounts&#x60;](/docs/developers/apiv4/en/spot/#list-spot-trading-accounts).
+        /// To query the spot account balance, use the Spot API [&#x60;GET /spot/accounts&#x60;](/apiv4/en/spot/#list-spot-trading-accounts).
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of ApiResponse (P2pMerchantUserInfoResponse)</returns>
@@ -771,7 +792,7 @@ namespace Io.Gate.GateApi.Api
         /// Upload chat file
         /// </summary>
         /// <remarks>
-        /// 
+        /// This endpoint is deprecated. Use [Pre-upload chat file](#pre-upload-chat-file) to obtain credentials for direct S3 uploads.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="uploadChatFile"></param>
@@ -782,12 +803,33 @@ namespace Io.Gate.GateApi.Api
         /// Upload chat file
         /// </summary>
         /// <remarks>
-        /// 
+        /// This endpoint is deprecated. Use [Pre-upload chat file](#pre-upload-chat-file) to obtain credentials for direct S3 uploads.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="uploadChatFile"></param>
         /// <returns>Task of ApiResponse (P2pUploadChatFileResponse)</returns>
         Task<ApiResponse<P2pUploadChatFileResponse>> P2pMerchantChatUploadChatFileAsyncWithHttpInfo (UploadChatFile uploadChatFile);
+        /// <summary>
+        /// Pre-upload chat file
+        /// </summary>
+        /// <remarks>
+        /// Get credentials for a direct S3 upload of a chat file. Credentials expire after 45 minutes. The maximum file size is 100 MiB.  Upload the file using the returned url and fields, placing the file field last in the form. After S3 returns HTTP 204, call [send_chat_message](#send-text-message) with type&#x3D;1 and the returned file_key as message.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="preUploadChatFileRequest"></param>
+        /// <returns>Task of P2pPreUploadChatFileResponse</returns>
+        Task<P2pPreUploadChatFileResponse> P2pMerchantChatPreUploadChatFileAsync (PreUploadChatFileRequest preUploadChatFileRequest);
+
+        /// <summary>
+        /// Pre-upload chat file
+        /// </summary>
+        /// <remarks>
+        /// Get credentials for a direct S3 upload of a chat file. Credentials expire after 45 minutes. The maximum file size is 100 MiB.  Upload the file using the returned url and fields, placing the file field last in the form. After S3 returns HTTP 204, call [send_chat_message](#send-text-message) with type&#x3D;1 and the returned file_key as message.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="preUploadChatFileRequest"></param>
+        /// <returns>Task of ApiResponse (P2pPreUploadChatFileResponse)</returns>
+        Task<ApiResponse<P2pPreUploadChatFileResponse>> P2pMerchantChatPreUploadChatFileAsyncWithHttpInfo (PreUploadChatFileRequest preUploadChatFileRequest);
         #endregion Asynchronous Operations
     }
 
@@ -909,7 +951,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Get account information To query the spot account balance, use the Spot API [&#x60;GET /spot/accounts&#x60;](/docs/developers/apiv4/en/spot/#list-spot-trading-accounts).
+        /// Get account information To query the spot account balance, use the Spot API [&#x60;GET /spot/accounts&#x60;](/apiv4/en/spot/#list-spot-trading-accounts).
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>P2pMerchantUserInfoResponse</returns>
@@ -920,7 +962,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Get account information To query the spot account balance, use the Spot API [&#x60;GET /spot/accounts&#x60;](/docs/developers/apiv4/en/spot/#list-spot-trading-accounts).
+        /// Get account information To query the spot account balance, use the Spot API [&#x60;GET /spot/accounts&#x60;](/apiv4/en/spot/#list-spot-trading-accounts).
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of P2pMerchantUserInfoResponse</returns>
@@ -959,7 +1001,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Get account information To query the spot account balance, use the Spot API [&#x60;GET /spot/accounts&#x60;](/docs/developers/apiv4/en/spot/#list-spot-trading-accounts).
+        /// Get account information To query the spot account balance, use the Spot API [&#x60;GET /spot/accounts&#x60;](/apiv4/en/spot/#list-spot-trading-accounts).
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of P2pMerchantUserInfoResponse</returns>
@@ -971,7 +1013,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Get account information To query the spot account balance, use the Spot API [&#x60;GET /spot/accounts&#x60;](/docs/developers/apiv4/en/spot/#list-spot-trading-accounts).
+        /// Get account information To query the spot account balance, use the Spot API [&#x60;GET /spot/accounts&#x60;](/apiv4/en/spot/#list-spot-trading-accounts).
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of ApiResponse (P2pMerchantUserInfoResponse)</returns>
@@ -2900,7 +2942,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Upload chat file 
+        /// Upload chat file This endpoint is deprecated. Use [Pre-upload chat file](#pre-upload-chat-file) to obtain credentials for direct S3 uploads.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="uploadChatFile"></param>
@@ -2912,7 +2954,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Upload chat file 
+        /// Upload chat file This endpoint is deprecated. Use [Pre-upload chat file](#pre-upload-chat-file) to obtain credentials for direct S3 uploads.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="uploadChatFile"></param>
@@ -2958,7 +3000,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Upload chat file 
+        /// Upload chat file This endpoint is deprecated. Use [Pre-upload chat file](#pre-upload-chat-file) to obtain credentials for direct S3 uploads.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="uploadChatFile"></param>
@@ -2971,7 +3013,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Upload chat file 
+        /// Upload chat file This endpoint is deprecated. Use [Pre-upload chat file](#pre-upload-chat-file) to obtain credentials for direct S3 uploads.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="uploadChatFile"></param>
@@ -3012,6 +3054,125 @@ namespace Io.Gate.GateApi.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("P2pMerchantChatUploadChatFile", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Pre-upload chat file Get credentials for a direct S3 upload of a chat file. Credentials expire after 45 minutes. The maximum file size is 100 MiB.  Upload the file using the returned url and fields, placing the file field last in the form. After S3 returns HTTP 204, call [send_chat_message](#send-text-message) with type&#x3D;1 and the returned file_key as message.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="preUploadChatFileRequest"></param>
+        /// <returns>P2pPreUploadChatFileResponse</returns>
+        public P2pPreUploadChatFileResponse P2pMerchantChatPreUploadChatFile (PreUploadChatFileRequest preUploadChatFileRequest)
+        {
+             ApiResponse<P2pPreUploadChatFileResponse> localVarResponse = P2pMerchantChatPreUploadChatFileWithHttpInfo(preUploadChatFileRequest);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Pre-upload chat file Get credentials for a direct S3 upload of a chat file. Credentials expire after 45 minutes. The maximum file size is 100 MiB.  Upload the file using the returned url and fields, placing the file field last in the form. After S3 returns HTTP 204, call [send_chat_message](#send-text-message) with type&#x3D;1 and the returned file_key as message.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="preUploadChatFileRequest"></param>
+        /// <returns>ApiResponse of P2pPreUploadChatFileResponse</returns>
+        public ApiResponse<P2pPreUploadChatFileResponse> P2pMerchantChatPreUploadChatFileWithHttpInfo (PreUploadChatFileRequest preUploadChatFileRequest)
+        {
+            // verify the required parameter 'preUploadChatFileRequest' is set
+            if (preUploadChatFileRequest == null)
+                throw new ApiException(400, "Missing required parameter 'preUploadChatFileRequest' when calling P2pApi->P2pMerchantChatPreUploadChatFile");
+
+            RequestOptions localVarRequestOptions = new RequestOptions();
+
+            string[] _contentTypes = {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = {
+                "application/json"
+            };
+
+            var localVarContentType = ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = preUploadChatFileRequest;
+
+            // authentication (apiv4) required
+            localVarRequestOptions.RequireApiV4Auth = true;
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<P2pPreUploadChatFileResponse>("/p2p/merchant/chat/pre_upload_chat_file", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("P2pMerchantChatPreUploadChatFile", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Pre-upload chat file Get credentials for a direct S3 upload of a chat file. Credentials expire after 45 minutes. The maximum file size is 100 MiB.  Upload the file using the returned url and fields, placing the file field last in the form. After S3 returns HTTP 204, call [send_chat_message](#send-text-message) with type&#x3D;1 and the returned file_key as message.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="preUploadChatFileRequest"></param>
+        /// <returns>Task of P2pPreUploadChatFileResponse</returns>
+        public async Task<P2pPreUploadChatFileResponse> P2pMerchantChatPreUploadChatFileAsync (PreUploadChatFileRequest preUploadChatFileRequest)
+        {
+             Io.Gate.GateApi.Client.ApiResponse<P2pPreUploadChatFileResponse> localVarResponse = await P2pMerchantChatPreUploadChatFileAsyncWithHttpInfo(preUploadChatFileRequest);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Pre-upload chat file Get credentials for a direct S3 upload of a chat file. Credentials expire after 45 minutes. The maximum file size is 100 MiB.  Upload the file using the returned url and fields, placing the file field last in the form. After S3 returns HTTP 204, call [send_chat_message](#send-text-message) with type&#x3D;1 and the returned file_key as message.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="preUploadChatFileRequest"></param>
+        /// <returns>Task of ApiResponse (P2pPreUploadChatFileResponse)</returns>
+        public async Task<ApiResponse<P2pPreUploadChatFileResponse>> P2pMerchantChatPreUploadChatFileAsyncWithHttpInfo (PreUploadChatFileRequest preUploadChatFileRequest)
+        {
+            // verify the required parameter 'preUploadChatFileRequest' is set
+            if (preUploadChatFileRequest == null)
+                throw new ApiException(400, "Missing required parameter 'preUploadChatFileRequest' when calling P2pApi->P2pMerchantChatPreUploadChatFile");
+
+
+            RequestOptions localVarRequestOptions = new RequestOptions();
+
+            String[] _contentTypes = new String[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            String[] _accepts = new String[] {
+                "application/json"
+            };
+
+            foreach (var _contentType in _contentTypes)
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", _contentType);
+
+            foreach (var _accept in _accepts)
+                localVarRequestOptions.HeaderParameters.Add("Accept", _accept);
+
+            localVarRequestOptions.Data = preUploadChatFileRequest;
+
+            // authentication (apiv4) required
+            localVarRequestOptions.RequireApiV4Auth = true;
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<P2pPreUploadChatFileResponse>("/p2p/merchant/chat/pre_upload_chat_file", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("P2pMerchantChatPreUploadChatFile", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

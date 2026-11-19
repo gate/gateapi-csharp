@@ -1,0 +1,13 @@
+
+# Io.Gate.GateApi.Model.StockOptionOrderType
+
+Order type. - market: Market order, executed at available market prices. - limit: Limit order, requiring price.
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)

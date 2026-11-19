@@ -22,6 +22,7 @@ Method | HTTP request | Description
 [**P2pMerchantChatGetChatsList**](P2pApi.md#p2pmerchantchatgetchatslist) | **POST** /p2p/merchant/chat/get_chats_list | Get chat history
 [**P2pMerchantChatSendChatMessage**](P2pApi.md#p2pmerchantchatsendchatmessage) | **POST** /p2p/merchant/chat/send_chat_message | Send text message
 [**P2pMerchantChatUploadChatFile**](P2pApi.md#p2pmerchantchatuploadchatfile) | **POST** /p2p/merchant/chat/upload_chat_file | Upload chat file
+[**P2pMerchantChatPreUploadChatFile**](P2pApi.md#p2pmerchantchatpreuploadchatfile) | **POST** /p2p/merchant/chat/pre_upload_chat_file | Pre-upload chat file
 
 
 <a name="p2pmerchantaccountgetuserinfo"></a>
@@ -30,7 +31,7 @@ Method | HTTP request | Description
 
 Get account information
 
-To query the spot account balance, use the Spot API [`GET /spot/accounts`](/docs/developers/apiv4/en/spot/#list-spot-trading-accounts).
+To query the spot account balance, use the Spot API [`GET /spot/accounts`](/apiv4/en/spot/#list-spot-trading-accounts).
 
 ### Example
 ```csharp
@@ -1241,6 +1242,8 @@ Name | Type | Description  | Notes
 
 Upload chat file
 
+This endpoint is deprecated. Use [Pre-upload chat file](#pre-upload-chat-file) to obtain credentials for direct S3 uploads.
+
 ### Example
 ```csharp
 using System.Collections.Generic;
@@ -1289,6 +1292,79 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**P2pUploadChatFileResponse**](P2pUploadChatFileResponse.md)
+
+### Authorization
+
+[apiv4](../README.md#apiv4)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Project-Id-Version: GateApiTools 1.0.0 Report-Msgid-Bugs-To: EMAIL@ADDRESS POT-Creation-Date: 2025-11-12 18:14+0800 PO-Revision-Date: 2019-01-02 17:30+0800 Last-Translator: FULL NAME &lt;EMAIL@ADDRESS&gt; Language: en Language-Team: en &lt;L@li.org&gt; Plural-Forms: nplurals&#x3D;2; plural&#x3D;(n !&#x3D;1) MIME-Version: 1.0 Content-Type: text/plain; charset&#x3D;utf-8 Content-Transfer-Encoding: 8bit Generated-By: Babel 2.8.0  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a name="p2pmerchantchatpreuploadchatfile"></a>
+# **P2pMerchantChatPreUploadChatFile**
+> P2pPreUploadChatFileResponse P2pMerchantChatPreUploadChatFile (PreUploadChatFileRequest preUploadChatFileRequest)
+
+Pre-upload chat file
+
+Get credentials for a direct S3 upload of a chat file. Credentials expire after 45 minutes. The maximum file size is 100 MiB.  Upload the file using the returned url and fields, placing the file field last in the form. After S3 returns HTTP 204, call [send_chat_message](#send-text-message) with type=1 and the returned file_key as message.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using Io.Gate.GateApi.Api;
+using Io.Gate.GateApi.Client;
+using Io.Gate.GateApi.Model;
+
+namespace Example
+{
+    public class P2pMerchantChatPreUploadChatFileExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.gateio.ws/api/v4";
+            config.SetGateApiV4KeyPair("YOUR_API_KEY", "YOUR_API_SECRET");
+
+            var apiInstance = new P2pApi(config);
+            var preUploadChatFileRequest = new PreUploadChatFileRequest(); // PreUploadChatFileRequest | 
+
+            try
+            {
+                // Pre-upload chat file
+                P2pPreUploadChatFileResponse result = apiInstance.P2pMerchantChatPreUploadChatFile(preUploadChatFileRequest);
+                Debug.WriteLine(result);
+            }
+            catch (GateApiException e)
+            {
+                Debug.Print("Exception when calling P2pApi.P2pMerchantChatPreUploadChatFile: " + e.Message);
+                Debug.Print("Exception label: {0}, message: {1}", e.ErrorLabel, e.ErrorMessage);
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **preUploadChatFileRequest** | [**PreUploadChatFileRequest**](PreUploadChatFileRequest.md)|  | 
+
+### Return type
+
+[**P2pPreUploadChatFileResponse**](P2pPreUploadChatFileResponse.md)
 
 ### Authorization
 

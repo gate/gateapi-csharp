@@ -109,9 +109,9 @@ namespace Io.Gate.GateApi.Model
         
         public TradeStatusEnum? TradeStatus { get; set; }
         /// <summary>
-        /// Current session trading mode. - 0: Trading disabled. - 1: Buy only. - 2: Sell only. - 4: Buy and sell supported. - 5: Trading suspended. - 6: Trading suspended. - 7: Trading suspended. - 8: Trading suspended.
+        /// Current session trading mode. - 0: Trading disabled. - 1: Buy only. - 2: Sell only. - 4: Buy and sell supported. - 5: Trading suspended.
         /// </summary>
-        /// <value>Current session trading mode. - 0: Trading disabled. - 1: Buy only. - 2: Sell only. - 4: Buy and sell supported. - 5: Trading suspended. - 6: Trading suspended. - 7: Trading suspended. - 8: Trading suspended.</value>
+        /// <value>Current session trading mode. - 0: Trading disabled. - 1: Buy only. - 2: Sell only. - 4: Buy and sell supported. - 5: Trading suspended.</value>
         
         public enum TradeModeEnum
         {
@@ -138,29 +138,14 @@ namespace Io.Gate.GateApi.Model
             /// <summary>
             /// Enum value NUMBER_5
             /// </summary>
-            NUMBER_5 = 5,
-
-            /// <summary>
-            /// Enum value NUMBER_6
-            /// </summary>
-            NUMBER_6 = 6,
-
-            /// <summary>
-            /// Enum value NUMBER_7
-            /// </summary>
-            NUMBER_7 = 7,
-
-            /// <summary>
-            /// Enum value NUMBER_8
-            /// </summary>
-            NUMBER_8 = 8
+            NUMBER_5 = 5
 
         }
 
         /// <summary>
-        /// Current session trading mode. - 0: Trading disabled. - 1: Buy only. - 2: Sell only. - 4: Buy and sell supported. - 5: Trading suspended. - 6: Trading suspended. - 7: Trading suspended. - 8: Trading suspended.
+        /// Current session trading mode. - 0: Trading disabled. - 1: Buy only. - 2: Sell only. - 4: Buy and sell supported. - 5: Trading suspended.
         /// </summary>
-        /// <value>Current session trading mode. - 0: Trading disabled. - 1: Buy only. - 2: Sell only. - 4: Buy and sell supported. - 5: Trading suspended. - 6: Trading suspended. - 7: Trading suspended. - 8: Trading suspended.</value>
+        /// <value>Current session trading mode. - 0: Trading disabled. - 1: Buy only. - 2: Sell only. - 4: Buy and sell supported. - 5: Trading suspended.</value>
         [DataMember(Name="trade_mode")]
         
         public TradeModeEnum? TradeMode { get; set; }
@@ -291,7 +276,7 @@ namespace Io.Gate.GateApi.Model
         /// <param name="fxRate">Quote currency to USD exchange rate.</param>
         /// <param name="symbolDesc">Symbol description.</param>
         /// <param name="tradeStatus">Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market..</param>
-        /// <param name="tradeMode">Current session trading mode. - 0: Trading disabled. - 1: Buy only. - 2: Sell only. - 4: Buy and sell supported. - 5: Trading suspended. - 6: Trading suspended. - 7: Trading suspended. - 8: Trading suspended..</param>
+        /// <param name="tradeMode">Current session trading mode. - 0: Trading disabled. - 1: Buy only. - 2: Sell only. - 4: Buy and sell supported. - 5: Trading suspended..</param>
         /// <param name="priceType">Price type (market &#x3D; market order, limit &#x3D; limit order).</param>
         /// <param name="side">Side (1&#x3D;sell, 2&#x3D;buy).</param>
         /// <param name="status">Order status. - 0: Unknown. - 1: New order; the order has been validated and is waiting to be processed. - 2: Partially filled. - 3: Filled. - 4: Canceled. - 5: Order rejected. - 6: Cancellation rejected. - 7: Order update succeeded. - 8: Order update rejected..</param>

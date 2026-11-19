@@ -24,6 +24,9 @@ using OpenAPIDateConverter = Io.Gate.GateApi.Client.OpenAPIDateConverter;
 
 namespace Io.Gate.GateApi.Model
 {
+
+
+
     /// <summary>
     /// Direction enumeration supported by contract-based strategies.
     /// </summary>
@@ -52,5 +55,6 @@ namespace Io.Gate.GateApi.Model
         Neutral = 3
 
     }
+
 
 }

@@ -84,6 +84,10 @@ namespace Io.Gate.GateApi.Client
                 return dateTimeOffset.ToString((configuration ?? GlobalConfiguration.Instance).DateTimeFormat);
             if (obj is bool boolean)
                 return boolean ? "true" : "false";
+            // Reuse JSON enum mappings for query/path values: numeric enums stay
+            // decimal, while EnumMember string values must not become C# names.
+            if (obj is Enum enumValue)
+                return Newtonsoft.Json.Linq.JToken.FromObject(enumValue).ToString();
             if (obj is ICollection collection)
                 return string.Join(",", collection.Cast<object>());
 

@@ -24,6 +24,9 @@ using OpenAPIDateConverter = Io.Gate.GateApi.Client.OpenAPIDateConverter;
 
 namespace Io.Gate.GateApi.Model
 {
+
+
+
     /// <summary>
     /// Enumeration of scenarios supported by the policy recommendation interface.
     /// </summary>
@@ -58,5 +61,6 @@ namespace Io.Gate.GateApi.Model
         Refresh = 4
 
     }
+
 
 }
