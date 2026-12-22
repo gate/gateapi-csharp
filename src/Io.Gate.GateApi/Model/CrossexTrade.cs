@@ -38,12 +38,13 @@ namespace Io.Gate.GateApi.Model
         /// <param name="orderId">Order ID.</param>
         /// <param name="text">User Order ID.</param>
         /// <param name="symbol">Currency pair.</param>
-        /// <param name="exchangeType">Exchange.</param>
-        /// <param name="businessType">Business Type.</param>
+        /// <param name="exchangeType">Trading venue. For a stock or ETF fill, returns the listing market (&#x60;US&#x60;, &#x60;HK&#x60;, &#x60;KR&#x60;, or &#x60;JP&#x60;)..</param>
+        /// <param name="businessType">Business type. The value is &#x60;STOCK&#x60; for a stock or &#x60;ETF&#x60; for an ETF..</param>
         /// <param name="side">Buy/Sell Direction.</param>
         /// <param name="qty">Trading size.</param>
         /// <param name="price">Fill price. Stocks and ETFs use the listing market currency (USD/HKD/KRW/JPY).</param>
-        /// <param name="fee">fee.</param>
+        /// <param name="fxRate">Settlement exchange rate used for this stock or ETF fill, as a decimal string. The value is the amount of USDT per unit of the listing market&#39;s quote currency. This field may be absent from older fills..</param>
+        /// <param name="fee">Fee.</param>
         /// <param name="feeCoin">Fee currency.</param>
         /// <param name="feeRate">Fee Rate.</param>
         /// <param name="matchRole">Filled Role.</param>
@@ -51,7 +52,7 @@ namespace Io.Gate.GateApi.Model
         /// <param name="positionMode">Position Mode.</param>
         /// <param name="positionSide">Position Direction.</param>
         /// <param name="createTime">Created time.</param>
-        public CrossexTrade(string userId = default(string), string transactionId = default(string), string orderId = default(string), string text = default(string), string symbol = default(string), string exchangeType = default(string), string businessType = default(string), string side = default(string), string qty = default(string), string price = default(string), string fee = default(string), string feeCoin = default(string), string feeRate = default(string), string matchRole = default(string), string rpnl = default(string), string positionMode = default(string), string positionSide = default(string), string createTime = default(string))
+        public CrossexTrade(string userId = default(string), string transactionId = default(string), string orderId = default(string), string text = default(string), string symbol = default(string), string exchangeType = default(string), string businessType = default(string), string side = default(string), string qty = default(string), string price = default(string), string fxRate = default(string), string fee = default(string), string feeCoin = default(string), string feeRate = default(string), string matchRole = default(string), string rpnl = default(string), string positionMode = default(string), string positionSide = default(string), string createTime = default(string))
         {
             this.UserId = userId;
             this.TransactionId = transactionId;
@@ -63,6 +64,7 @@ namespace Io.Gate.GateApi.Model
             this.Side = side;
             this.Qty = qty;
             this.Price = price;
+            this.FxRate = fxRate;
             this.Fee = fee;
             this.FeeCoin = feeCoin;
             this.FeeRate = feeRate;
@@ -114,17 +116,17 @@ namespace Io.Gate.GateApi.Model
         public string Symbol { get; set; }
 
         /// <summary>
-        /// Exchange
+        /// Trading venue. For a stock or ETF fill, returns the listing market (&#x60;US&#x60;, &#x60;HK&#x60;, &#x60;KR&#x60;, or &#x60;JP&#x60;).
         /// </summary>
-        /// <value>Exchange</value>
+        /// <value>Trading venue. For a stock or ETF fill, returns the listing market (&#x60;US&#x60;, &#x60;HK&#x60;, &#x60;KR&#x60;, or &#x60;JP&#x60;).</value>
         [DataMember(Name="exchange_type")]
         
         public string ExchangeType { get; set; }
 
         /// <summary>
-        /// Business Type
+        /// Business type. The value is &#x60;STOCK&#x60; for a stock or &#x60;ETF&#x60; for an ETF.
         /// </summary>
-        /// <value>Business Type</value>
+        /// <value>Business type. The value is &#x60;STOCK&#x60; for a stock or &#x60;ETF&#x60; for an ETF.</value>
         [DataMember(Name="business_type")]
         
         public string BusinessType { get; set; }
@@ -154,9 +156,17 @@ namespace Io.Gate.GateApi.Model
         public string Price { get; set; }
 
         /// <summary>
-        /// fee
+        /// Settlement exchange rate used for this stock or ETF fill, as a decimal string. The value is the amount of USDT per unit of the listing market&#39;s quote currency. This field may be absent from older fills.
         /// </summary>
-        /// <value>fee</value>
+        /// <value>Settlement exchange rate used for this stock or ETF fill, as a decimal string. The value is the amount of USDT per unit of the listing market&#39;s quote currency. This field may be absent from older fills.</value>
+        [DataMember(Name="fx_rate")]
+        
+        public string FxRate { get; set; }
+
+        /// <summary>
+        /// Fee
+        /// </summary>
+        /// <value>Fee</value>
         [DataMember(Name="fee")]
         
         public string Fee { get; set; }
@@ -235,6 +245,7 @@ namespace Io.Gate.GateApi.Model
             sb.Append("  Side: ").Append(Side).Append("\n");
             sb.Append("  Qty: ").Append(Qty).Append("\n");
             sb.Append("  Price: ").Append(Price).Append("\n");
+            sb.Append("  FxRate: ").Append(FxRate).Append("\n");
             sb.Append("  Fee: ").Append(Fee).Append("\n");
             sb.Append("  FeeCoin: ").Append(FeeCoin).Append("\n");
             sb.Append("  FeeRate: ").Append(FeeRate).Append("\n");
@@ -328,6 +339,11 @@ namespace Io.Gate.GateApi.Model
                     this.Price.Equals(input.Price))
                 ) && 
                 (
+                    this.FxRate == input.FxRate ||
+                    (this.FxRate != null &&
+                    this.FxRate.Equals(input.FxRate))
+                ) && 
+                (
                     this.Fee == input.Fee ||
                     (this.Fee != null &&
                     this.Fee.Equals(input.Fee))
@@ -398,6 +414,8 @@ namespace Io.Gate.GateApi.Model
                     hashCode = hashCode * 59 + this.Qty.GetHashCode();
                 if (this.Price != null)
                     hashCode = hashCode * 59 + this.Price.GetHashCode();
+                if (this.FxRate != null)
+                    hashCode = hashCode * 59 + this.FxRate.GetHashCode();
                 if (this.Fee != null)
                     hashCode = hashCode * 59 + this.Fee.GetHashCode();
                 if (this.FeeCoin != null)

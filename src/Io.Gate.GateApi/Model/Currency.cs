@@ -45,8 +45,9 @@ namespace Io.Gate.GateApi.Model
         /// <param name="chains">All blockchains associated with this currency..</param>
         /// <param name="totalSupply">Total supply.</param>
         /// <param name="marketCap">Market cap.</param>
+        /// <param name="tokenizedSecurityInfo">tokenizedSecurityInfo.</param>
         /// <param name="category">Currency categories - stocks: Stocks - metals: Metals - indices: Indices - forex: Forex - commodities: Commodities.</param>
-        public Currency(string currency = default(string), string name = default(string), bool delisted = default(bool), bool withdrawDisabled = default(bool), bool withdrawDelayed = default(bool), bool depositDisabled = default(bool), bool tradeDisabled = default(bool), string fixedRate = default(string), string chain = default(string), List<SpotCurrencyChain> chains = default(List<SpotCurrencyChain>), string totalSupply = default(string), string marketCap = default(string), List<string> category = default(List<string>))
+        public Currency(string currency = default(string), string name = default(string), bool delisted = default(bool), bool withdrawDisabled = default(bool), bool withdrawDelayed = default(bool), bool depositDisabled = default(bool), bool tradeDisabled = default(bool), string fixedRate = default(string), string chain = default(string), List<SpotCurrencyChain> chains = default(List<SpotCurrencyChain>), string totalSupply = default(string), string marketCap = default(string), TokenizedSecurityInfo tokenizedSecurityInfo = default(TokenizedSecurityInfo), List<string> category = default(List<string>))
         {
             this._Currency = currency;
             this.Name = name;
@@ -60,6 +61,7 @@ namespace Io.Gate.GateApi.Model
             this.Chains = chains;
             this.TotalSupply = totalSupply;
             this.MarketCap = marketCap;
+            this.TokenizedSecurityInfo = tokenizedSecurityInfo;
             this.Category = category;
         }
 
@@ -160,6 +162,13 @@ namespace Io.Gate.GateApi.Model
         public string MarketCap { get; set; }
 
         /// <summary>
+        /// Gets or Sets TokenizedSecurityInfo
+        /// </summary>
+        [DataMember(Name="tokenized_security_info")]
+        
+        public TokenizedSecurityInfo TokenizedSecurityInfo { get; set; }
+
+        /// <summary>
         /// Currency categories - stocks: Stocks - metals: Metals - indices: Indices - forex: Forex - commodities: Commodities
         /// </summary>
         /// <value>Currency categories - stocks: Stocks - metals: Metals - indices: Indices - forex: Forex - commodities: Commodities</value>
@@ -187,6 +196,7 @@ namespace Io.Gate.GateApi.Model
             sb.Append("  Chains: ").Append(Chains).Append("\n");
             sb.Append("  TotalSupply: ").Append(TotalSupply).Append("\n");
             sb.Append("  MarketCap: ").Append(MarketCap).Append("\n");
+            sb.Append("  TokenizedSecurityInfo: ").Append(TokenizedSecurityInfo).Append("\n");
             sb.Append("  Category: ").Append(Category).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -279,6 +289,11 @@ namespace Io.Gate.GateApi.Model
                     this.MarketCap.Equals(input.MarketCap))
                 ) && 
                 (
+                    this.TokenizedSecurityInfo == input.TokenizedSecurityInfo ||
+                    (this.TokenizedSecurityInfo != null &&
+                    this.TokenizedSecurityInfo.Equals(input.TokenizedSecurityInfo))
+                ) && 
+                (
                     this.Category == input.Category ||
                     this.Category != null &&
                     input.Category != null &&
@@ -314,6 +329,8 @@ namespace Io.Gate.GateApi.Model
                     hashCode = hashCode * 59 + this.TotalSupply.GetHashCode();
                 if (this.MarketCap != null)
                     hashCode = hashCode * 59 + this.MarketCap.GetHashCode();
+                if (this.TokenizedSecurityInfo != null)
+                    hashCode = hashCode * 59 + this.TokenizedSecurityInfo.GetHashCode();
                 if (this.Category != null)
                     hashCode = hashCode * 59 + this.Category.GetHashCode();
                 return hashCode;

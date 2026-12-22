@@ -164,7 +164,8 @@ namespace Io.Gate.GateApi.Model
         /// <param name="autoSize">Set side to close dual-mode position. &#x60;close_long&#x60; closes the long side; while &#x60;close_short&#x60; the short one. Note &#x60;size&#x60; also needs to be set to 0.</param>
         /// <param name="stpAct">Self-Trading Prevention Action. Users can use this field to set self-trade prevention strategies  1. After users join the &#x60;STP Group&#x60;, they can pass &#x60;stp_act&#x60; to limit the user&#39;s self-trade prevention strategy. If &#x60;stp_act&#x60; is not passed, the default is &#x60;cn&#x60; strategy. 2. When the user does not join the &#x60;STP group&#x60;, an error will be returned when passing the &#x60;stp_act&#x60; parameter. 3. If the user did not use &#x60;stp_act&#x60; when placing the order, &#x60;stp_act&#x60; will return &#39;-&#39;  - cn: Cancel newest, cancel new orders and keep old ones - co: Cancel oldest, cancel old orders and keep new ones - cb: Cancel both, both old and new orders will be cancelled.</param>
         /// <param name="pid">Position ID.</param>
-        public FuturesBBOOrder(string contract = default(string), long size = default(long), string direction = default(string), long iceberg = default(long), long level = default(long), bool close = false, bool reduceOnly = false, TifEnum? tif = TifEnum.Gtc, string text = default(string), AutoSizeEnum? autoSize = default(AutoSizeEnum?), StpActEnum? stpAct = default(StpActEnum?), long pid = default(long))
+        /// <param name="rpiTakerAccess">Whether to request RPI taker eligibility for this order through Speed Bump. Only BBO orders with &#x60;tif&#x3D;ioc&#x60; or &#x60;tif&#x3D;fok&#x60; are supported. Omitting &#x60;tif&#x60; defaults to &#x60;gtc&#x60;, which cannot use true. true: accept the platform wait to obtain RPI taker eligibility for this order; false or omitted: preserve existing order behavior. The platform sets the wait, initially 20 ms. This is not total request latency and does not guarantee a fill. Single orders only. See [RPI liquidity access (Speed Bump)](/apiv4/en/#rpi-taker-access). (default to false).</param>
+        public FuturesBBOOrder(string contract = default(string), long size = default(long), string direction = default(string), long iceberg = default(long), long level = default(long), bool close = false, bool reduceOnly = false, TifEnum? tif = TifEnum.Gtc, string text = default(string), AutoSizeEnum? autoSize = default(AutoSizeEnum?), StpActEnum? stpAct = default(StpActEnum?), long pid = default(long), bool rpiTakerAccess = false)
         {
             // to ensure "contract" is required (not null)
             this.Contract = contract ?? throw new ArgumentNullException("contract", "contract is a required property for FuturesBBOOrder and cannot be null");
@@ -180,6 +181,7 @@ namespace Io.Gate.GateApi.Model
             this.AutoSize = autoSize;
             this.StpAct = stpAct;
             this.Pid = pid;
+            this.RpiTakerAccess = rpiTakerAccess;
         }
 
         /// <summary>
@@ -335,6 +337,14 @@ namespace Io.Gate.GateApi.Model
         public long Pid { get; set; }
 
         /// <summary>
+        /// Whether to request RPI taker eligibility for this order through Speed Bump. Only BBO orders with &#x60;tif&#x3D;ioc&#x60; or &#x60;tif&#x3D;fok&#x60; are supported. Omitting &#x60;tif&#x60; defaults to &#x60;gtc&#x60;, which cannot use true. true: accept the platform wait to obtain RPI taker eligibility for this order; false or omitted: preserve existing order behavior. The platform sets the wait, initially 20 ms. This is not total request latency and does not guarantee a fill. Single orders only. See [RPI liquidity access (Speed Bump)](/apiv4/en/#rpi-taker-access).
+        /// </summary>
+        /// <value>Whether to request RPI taker eligibility for this order through Speed Bump. Only BBO orders with &#x60;tif&#x3D;ioc&#x60; or &#x60;tif&#x3D;fok&#x60; are supported. Omitting &#x60;tif&#x60; defaults to &#x60;gtc&#x60;, which cannot use true. true: accept the platform wait to obtain RPI taker eligibility for this order; false or omitted: preserve existing order behavior. The platform sets the wait, initially 20 ms. This is not total request latency and does not guarantee a fill. Single orders only. See [RPI liquidity access (Speed Bump)](/apiv4/en/#rpi-taker-access).</value>
+        [DataMember(Name="rpi_taker_access")]
+        
+        public bool RpiTakerAccess { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -364,6 +374,7 @@ namespace Io.Gate.GateApi.Model
             sb.Append("  StpAct: ").Append(StpAct).Append("\n");
             sb.Append("  AmendText: ").Append(AmendText).Append("\n");
             sb.Append("  Pid: ").Append(Pid).Append("\n");
+            sb.Append("  RpiTakerAccess: ").Append(RpiTakerAccess).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -492,6 +503,10 @@ namespace Io.Gate.GateApi.Model
                 (
                     this.Pid == input.Pid ||
                     this.Pid.Equals(input.Pid)
+                ) && 
+                (
+                    this.RpiTakerAccess == input.RpiTakerAccess ||
+                    this.RpiTakerAccess.Equals(input.RpiTakerAccess)
                 );
         }
 
@@ -533,6 +548,7 @@ namespace Io.Gate.GateApi.Model
                 if (this.AmendText != null)
                     hashCode = hashCode * 59 + this.AmendText.GetHashCode();
                 hashCode = hashCode * 59 + this.Pid.GetHashCode();
+                hashCode = hashCode * 59 + this.RpiTakerAccess.GetHashCode();
                 return hashCode;
             }
         }

@@ -91,9 +91,9 @@ namespace Io.Gate.GateApi.Model
         
         public SideEnum Side { get; set; }
         /// <summary>
-        /// Trading account type. Unified account must be set to &#x60;unified&#x60;  - normal: spot trading - margin: margin trading - unified: unified account 
+        /// Trading account type. Unified account must be set to &#x60;unified&#x60;  - normal: spot trading - margin: margin trading - unified: unified account
         /// </summary>
-        /// <value>Trading account type. Unified account must be set to &#x60;unified&#x60;  - normal: spot trading - margin: margin trading - unified: unified account </value>
+        /// <value>Trading account type. Unified account must be set to &#x60;unified&#x60;  - normal: spot trading - margin: margin trading - unified: unified account</value>
         
         [JsonConverter(typeof(StringEnumConverter))]
         
@@ -120,16 +120,16 @@ namespace Io.Gate.GateApi.Model
         }
 
         /// <summary>
-        /// Trading account type. Unified account must be set to &#x60;unified&#x60;  - normal: spot trading - margin: margin trading - unified: unified account 
+        /// Trading account type. Unified account must be set to &#x60;unified&#x60;  - normal: spot trading - margin: margin trading - unified: unified account
         /// </summary>
-        /// <value>Trading account type. Unified account must be set to &#x60;unified&#x60;  - normal: spot trading - margin: margin trading - unified: unified account </value>
+        /// <value>Trading account type. Unified account must be set to &#x60;unified&#x60;  - normal: spot trading - margin: margin trading - unified: unified account</value>
         [DataMember(Name="account")]
         
         public AccountEnum Account { get; set; }
         /// <summary>
-        /// time_in_force  - gtc: GoodTillCancelled - ioc: ImmediateOrCancelled, taker only 
+        /// time_in_force  - gtc: GoodTillCancelled - ioc: ImmediateOrCancelled, taker only
         /// </summary>
-        /// <value>time_in_force  - gtc: GoodTillCancelled - ioc: ImmediateOrCancelled, taker only </value>
+        /// <value>time_in_force  - gtc: GoodTillCancelled - ioc: ImmediateOrCancelled, taker only</value>
         
         [JsonConverter(typeof(StringEnumConverter))]
         
@@ -150,9 +150,9 @@ namespace Io.Gate.GateApi.Model
         }
 
         /// <summary>
-        /// time_in_force  - gtc: GoodTillCancelled - ioc: ImmediateOrCancelled, taker only 
+        /// time_in_force  - gtc: GoodTillCancelled - ioc: ImmediateOrCancelled, taker only
         /// </summary>
-        /// <value>time_in_force  - gtc: GoodTillCancelled - ioc: ImmediateOrCancelled, taker only </value>
+        /// <value>time_in_force  - gtc: GoodTillCancelled - ioc: ImmediateOrCancelled, taker only</value>
         [DataMember(Name="time_in_force")]
         
         public TimeInForceEnum TimeInForce { get; set; }
@@ -168,8 +168,8 @@ namespace Io.Gate.GateApi.Model
         /// <param name="side">Order side  - buy: buy side - sell: sell side (required).</param>
         /// <param name="price">Order price (required).</param>
         /// <param name="amount">Trading quantity, refers to the trading quantity of the trading currency, i.e., the currency that needs to be traded, for example, the quantity of BTC in BTC_USDT. (required).</param>
-        /// <param name="account">Trading account type. Unified account must be set to &#x60;unified&#x60;  - normal: spot trading - margin: margin trading - unified: unified account  (required) (default to AccountEnum.Normal).</param>
-        /// <param name="timeInForce">time_in_force  - gtc: GoodTillCancelled - ioc: ImmediateOrCancelled, taker only  (required) (default to TimeInForceEnum.Gtc).</param>
+        /// <param name="account">Trading account type. Unified account must be set to &#x60;unified&#x60;  - normal: spot trading - margin: margin trading - unified: unified account (required) (default to AccountEnum.Normal).</param>
+        /// <param name="timeInForce">time_in_force  - gtc: GoodTillCancelled - ioc: ImmediateOrCancelled, taker only (required) (default to TimeInForceEnum.Gtc).</param>
         /// <param name="autoBorrow">Whether to borrow coins automatically (default to false).</param>
         /// <param name="autoRepay">Whether to repay the loan automatically (default to false).</param>
         /// <param name="text">The source of the order, including: - web: Web - api: API call - app: Mobile app.</param>

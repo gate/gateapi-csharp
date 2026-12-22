@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **Change** | **string** | Amount changed. Positive value means transferring in, while negative out | [optional] 
 **Balance** | **string** | Balance after change | [optional] 
 **Type** | **string** | Account change type; deprecated (see &#x60;code&#x60; for account change type encoding) | [optional] 
-**Code** | **string** | Account change code, see [Asset Record Code] (Asset Record Code) | [optional] 
+**Code** | **string** | Account change code. See [Account book codes](https://www.gate.com/docs/developers/apiv4/en/#accountbook-code). | [optional] 
 **Text** | **string** | Additional information | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models)

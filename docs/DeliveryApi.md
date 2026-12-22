@@ -281,7 +281,7 @@ namespace Example
             var contract = "BTC_USDT_20200814";  // string | Futures contract
             var limit = 100;  // int? | Maximum number of records returned in a single list (optional)  (default to 100)
             var lastId = "12345";  // string | Use the ID of the last record in the previous list as the starting point for the next list.This field is no longer supported. For new requests, please use the fromand tofields to specify the time rang (optional) 
-            var from = 1546905600;  // long? | Specify starting time in Unix seconds. If not specified, `to` and `limit` will be used to limit response items. If items between `from` and `to` are more than `limit`, only `limit` number will be returned.  (optional) 
+            var from = 1546905600;  // long? | Specify starting time in Unix seconds. If not specified, `to` and `limit` will be used to limit response items. If items between `from` and `to` are more than `limit`, only `limit` number will be returned. (optional) 
             var to = 1546935600;  // long? | Specify end time in Unix seconds, default to current time. (optional) 
 
             try
@@ -310,7 +310,7 @@ Name | Type | Description  | Notes
  **contract** | **string**| Futures contract | 
  **limit** | **int?**| Maximum number of records returned in a single list | [optional] [default to 100]
  **lastId** | **string**| Use the ID of the last record in the previous list as the starting point for the next list.This field is no longer supported. For new requests, please use the fromand tofields to specify the time rang | [optional] 
- **from** | **long?**| Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned.  | [optional] 
+ **from** | **long?**| Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned. | [optional] 
  **to** | **long?**| Specify end time in Unix seconds, default to current time. | [optional] 
 
 ### Return type

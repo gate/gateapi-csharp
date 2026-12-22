@@ -34,7 +34,7 @@ namespace Io.Gate.GateApi.Model
         /// Initializes a new instance of the <see cref="SubAccountMarginBalance" /> class.
         /// </summary>
         /// <param name="uid">User ID.</param>
-        /// <param name="available">Margin account balances.</param>
+        /// <param name="available">Account balance information.</param>
         public SubAccountMarginBalance(string uid = default(string), List<MarginAccount> available = default(List<MarginAccount>))
         {
             this.Uid = uid;
@@ -50,9 +50,9 @@ namespace Io.Gate.GateApi.Model
         public string Uid { get; set; }
 
         /// <summary>
-        /// Margin account balances
+        /// Account balance information
         /// </summary>
-        /// <value>Margin account balances</value>
+        /// <value>Account balance information</value>
         [DataMember(Name="available")]
         
         public List<MarginAccount> Available { get; set; }

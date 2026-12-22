@@ -35,7 +35,7 @@ namespace Io.Gate.GateApi.Model
         /// </summary>
         /// <param name="type">Position combination type &#x60;original_position&#x60; - Original position &#x60;long_delta_original_position&#x60; - Positive delta + Original position &#x60;short_delta_original_position&#x60; - Negative delta + Original position.</param>
         /// <param name="profitLossRanges">Results of 33 stress scenarios for MR1.</param>
-        /// <param name="maxLoss">最大损失.</param>
+        /// <param name="maxLoss">Maximum loss.</param>
         /// <param name="mr1">Stress testing.</param>
         /// <param name="mr2">Basis spread risk.</param>
         /// <param name="mr3">Volatility spread risk.</param>
@@ -68,9 +68,9 @@ namespace Io.Gate.GateApi.Model
         public List<ProfitLossRange> ProfitLossRanges { get; set; }
 
         /// <summary>
-        /// 最大损失
+        /// Maximum loss
         /// </summary>
-        /// <value>最大损失</value>
+        /// <value>Maximum loss</value>
         [DataMember(Name="max_loss")]
         
         public ProfitLossRange MaxLoss { get; set; }

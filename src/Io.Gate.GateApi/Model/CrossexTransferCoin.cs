@@ -39,16 +39,18 @@ namespace Io.Gate.GateApi.Model
         /// Initializes a new instance of the <see cref="CrossexTransferCoin" /> class.
         /// </summary>
         /// <param name="coin">Currency (required).</param>
-        /// <param name="minTransAmount">Minimum transfer amount (estimated fee included) (required).</param>
-        /// <param name="estFee">Estimated Fee (required).</param>
+        /// <param name="minTransAmount">Minimum transfer amount, including the estimated fee, as a decimal string (required).</param>
+        /// <param name="estFee">Estimated fee as a decimal string (required).</param>
         /// <param name="precision">Precision (required).</param>
         /// <param name="isDisabled">If it is disabled. 0 means NOT being disabled (required).</param>
-        public CrossexTransferCoin(string coin = default(string), decimal minTransAmount = default(decimal), decimal estFee = default(decimal), int precision = default(int), int isDisabled = default(int))
+        public CrossexTransferCoin(string coin = default(string), string minTransAmount = default(string), string estFee = default(string), int precision = default(int), int isDisabled = default(int))
         {
             // to ensure "coin" is required (not null)
             this.Coin = coin ?? throw new ArgumentNullException("coin", "coin is a required property for CrossexTransferCoin and cannot be null");
-            this.MinTransAmount = minTransAmount;
-            this.EstFee = estFee;
+            // to ensure "minTransAmount" is required (not null)
+            this.MinTransAmount = minTransAmount ?? throw new ArgumentNullException("minTransAmount", "minTransAmount is a required property for CrossexTransferCoin and cannot be null");
+            // to ensure "estFee" is required (not null)
+            this.EstFee = estFee ?? throw new ArgumentNullException("estFee", "estFee is a required property for CrossexTransferCoin and cannot be null");
             this.Precision = precision;
             this.IsDisabled = isDisabled;
         }
@@ -62,20 +64,20 @@ namespace Io.Gate.GateApi.Model
         public string Coin { get; set; }
 
         /// <summary>
-        /// Minimum transfer amount (estimated fee included)
+        /// Minimum transfer amount, including the estimated fee, as a decimal string
         /// </summary>
-        /// <value>Minimum transfer amount (estimated fee included)</value>
+        /// <value>Minimum transfer amount, including the estimated fee, as a decimal string</value>
         [DataMember(Name="min_trans_amount")]
         
-        public decimal MinTransAmount { get; set; }
+        public string MinTransAmount { get; set; }
 
         /// <summary>
-        /// Estimated Fee
+        /// Estimated fee as a decimal string
         /// </summary>
-        /// <value>Estimated Fee</value>
+        /// <value>Estimated fee as a decimal string</value>
         [DataMember(Name="est_fee")]
         
-        public decimal EstFee { get; set; }
+        public string EstFee { get; set; }
 
         /// <summary>
         /// Precision
@@ -147,11 +149,13 @@ namespace Io.Gate.GateApi.Model
                 ) && 
                 (
                     this.MinTransAmount == input.MinTransAmount ||
-                    this.MinTransAmount.Equals(input.MinTransAmount)
+                    (this.MinTransAmount != null &&
+                    this.MinTransAmount.Equals(input.MinTransAmount))
                 ) && 
                 (
                     this.EstFee == input.EstFee ||
-                    this.EstFee.Equals(input.EstFee)
+                    (this.EstFee != null &&
+                    this.EstFee.Equals(input.EstFee))
                 ) && 
                 (
                     this.Precision == input.Precision ||
@@ -174,8 +178,10 @@ namespace Io.Gate.GateApi.Model
                 int hashCode = 41;
                 if (this.Coin != null)
                     hashCode = hashCode * 59 + this.Coin.GetHashCode();
-                hashCode = hashCode * 59 + this.MinTransAmount.GetHashCode();
-                hashCode = hashCode * 59 + this.EstFee.GetHashCode();
+                if (this.MinTransAmount != null)
+                    hashCode = hashCode * 59 + this.MinTransAmount.GetHashCode();
+                if (this.EstFee != null)
+                    hashCode = hashCode * 59 + this.EstFee.GetHashCode();
                 hashCode = hashCode * 59 + this.Precision.GetHashCode();
                 hashCode = hashCode * 59 + this.IsDisabled.GetHashCode();
                 return hashCode;

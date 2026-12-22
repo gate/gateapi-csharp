@@ -31,9 +31,9 @@ namespace Io.Gate.GateApi.Model
     public partial class CrossexIsolatedMarginRequest :  IEquatable<CrossexIsolatedMarginRequest>, IValidatableObject
     {
         /// <summary>
-        /// Position side (NONE/LONG/SHORT). Defaults to NONE for one-way positions if omitted
+        /// Position side. In one-way mode (&#x60;SINGLE&#x60;), omitting this field uses &#x60;NONE&#x60;. In hedge mode (&#x60;DUAL&#x60;), specify &#x60;LONG&#x60; or &#x60;SHORT&#x60;.
         /// </summary>
-        /// <value>Position side (NONE/LONG/SHORT). Defaults to NONE for one-way positions if omitted</value>
+        /// <value>Position side. In one-way mode (&#x60;SINGLE&#x60;), omitting this field uses &#x60;NONE&#x60;. In hedge mode (&#x60;DUAL&#x60;), specify &#x60;LONG&#x60; or &#x60;SHORT&#x60;.</value>
         
         [JsonConverter(typeof(StringEnumConverter))]
         
@@ -60,9 +60,9 @@ namespace Io.Gate.GateApi.Model
         }
 
         /// <summary>
-        /// Position side (NONE/LONG/SHORT). Defaults to NONE for one-way positions if omitted
+        /// Position side. In one-way mode (&#x60;SINGLE&#x60;), omitting this field uses &#x60;NONE&#x60;. In hedge mode (&#x60;DUAL&#x60;), specify &#x60;LONG&#x60; or &#x60;SHORT&#x60;.
         /// </summary>
-        /// <value>Position side (NONE/LONG/SHORT). Defaults to NONE for one-way positions if omitted</value>
+        /// <value>Position side. In one-way mode (&#x60;SINGLE&#x60;), omitting this field uses &#x60;NONE&#x60;. In hedge mode (&#x60;DUAL&#x60;), specify &#x60;LONG&#x60; or &#x60;SHORT&#x60;.</value>
         [DataMember(Name="position_side")]
         
         public PositionSideEnum? PositionSide { get; set; }
@@ -75,8 +75,8 @@ namespace Io.Gate.GateApi.Model
         /// Initializes a new instance of the <see cref="CrossexIsolatedMarginRequest" /> class.
         /// </summary>
         /// <param name="symbol">Hyperliquid futures trading pair (required).</param>
-        /// <param name="margin">Margin adjustment amount. Positive values increase margin, while negative values decrease margin. Values with more than two decimal places are truncated to two decimal places (required).</param>
-        /// <param name="positionSide">Position side (NONE/LONG/SHORT). Defaults to NONE for one-way positions if omitted.</param>
+        /// <param name="margin">Isolated margin adjustment amount. A positive value adds margin, and a negative value removes it. Values with more than two decimal places are truncated toward zero. When adding margin, the USDT equivalent of the added amount must be at most 80% of the account&#39;s available margin. (required).</param>
+        /// <param name="positionSide">Position side. In one-way mode (&#x60;SINGLE&#x60;), omitting this field uses &#x60;NONE&#x60;. In hedge mode (&#x60;DUAL&#x60;), specify &#x60;LONG&#x60; or &#x60;SHORT&#x60;..</param>
         public CrossexIsolatedMarginRequest(string symbol = default(string), string margin = default(string), PositionSideEnum? positionSide = default(PositionSideEnum?))
         {
             // to ensure "symbol" is required (not null)
@@ -95,9 +95,9 @@ namespace Io.Gate.GateApi.Model
         public string Symbol { get; set; }
 
         /// <summary>
-        /// Margin adjustment amount. Positive values increase margin, while negative values decrease margin. Values with more than two decimal places are truncated to two decimal places
+        /// Isolated margin adjustment amount. A positive value adds margin, and a negative value removes it. Values with more than two decimal places are truncated toward zero. When adding margin, the USDT equivalent of the added amount must be at most 80% of the account&#39;s available margin.
         /// </summary>
-        /// <value>Margin adjustment amount. Positive values increase margin, while negative values decrease margin. Values with more than two decimal places are truncated to two decimal places</value>
+        /// <value>Isolated margin adjustment amount. A positive value adds margin, and a negative value removes it. Values with more than two decimal places are truncated toward zero. When adding margin, the USDT equivalent of the added amount must be at most 80% of the account&#39;s available margin.</value>
         [DataMember(Name="margin")]
         
         public string Margin { get; set; }

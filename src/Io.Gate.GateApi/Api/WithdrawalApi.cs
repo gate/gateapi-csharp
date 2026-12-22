@@ -31,7 +31,7 @@ namespace Io.Gate.GateApi.Api
         /// Withdraw
         /// </summary>
         /// <remarks>
-        /// If the recipient&#39;s on-chain address is also Gate, no transaction fee will be charged
+        /// No withdrawal fee is charged if the destination on-chain address is also on Gate.  **Note**: Gate does not issue separate announcements for changes to withdrawal availability on individual networks. Before submitting a withdrawal, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that withdrawals are enabled for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ledgerRecord"></param>
@@ -42,7 +42,7 @@ namespace Io.Gate.GateApi.Api
         /// Withdraw
         /// </summary>
         /// <remarks>
-        /// If the recipient&#39;s on-chain address is also Gate, no transaction fee will be charged
+        /// No withdrawal fee is charged if the destination on-chain address is also on Gate.  **Note**: Gate does not issue separate announcements for changes to withdrawal availability on individual networks. Before submitting a withdrawal, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that withdrawals are enabled for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ledgerRecord"></param>
@@ -103,7 +103,7 @@ namespace Io.Gate.GateApi.Api
         /// Withdraw
         /// </summary>
         /// <remarks>
-        /// If the recipient&#39;s on-chain address is also Gate, no transaction fee will be charged
+        /// No withdrawal fee is charged if the destination on-chain address is also on Gate.  **Note**: Gate does not issue separate announcements for changes to withdrawal availability on individual networks. Before submitting a withdrawal, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that withdrawals are enabled for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ledgerRecord"></param>
@@ -114,7 +114,7 @@ namespace Io.Gate.GateApi.Api
         /// Withdraw
         /// </summary>
         /// <remarks>
-        /// If the recipient&#39;s on-chain address is also Gate, no transaction fee will be charged
+        /// No withdrawal fee is charged if the destination on-chain address is also on Gate.  **Note**: Gate does not issue separate announcements for changes to withdrawal availability on individual networks. Before submitting a withdrawal, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that withdrawals are enabled for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ledgerRecord"></param>
@@ -283,7 +283,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Withdraw If the recipient&#39;s on-chain address is also Gate, no transaction fee will be charged
+        /// Withdraw No withdrawal fee is charged if the destination on-chain address is also on Gate.  **Note**: Gate does not issue separate announcements for changes to withdrawal availability on individual networks. Before submitting a withdrawal, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that withdrawals are enabled for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ledgerRecord"></param>
@@ -295,7 +295,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Withdraw If the recipient&#39;s on-chain address is also Gate, no transaction fee will be charged
+        /// Withdraw No withdrawal fee is charged if the destination on-chain address is also on Gate.  **Note**: Gate does not issue separate announcements for changes to withdrawal availability on individual networks. Before submitting a withdrawal, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that withdrawals are enabled for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ledgerRecord"></param>
@@ -341,7 +341,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Withdraw If the recipient&#39;s on-chain address is also Gate, no transaction fee will be charged
+        /// Withdraw No withdrawal fee is charged if the destination on-chain address is also on Gate.  **Note**: Gate does not issue separate announcements for changes to withdrawal availability on individual networks. Before submitting a withdrawal, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that withdrawals are enabled for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ledgerRecord"></param>
@@ -354,7 +354,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Withdraw If the recipient&#39;s on-chain address is also Gate, no transaction fee will be charged
+        /// Withdraw No withdrawal fee is charged if the destination on-chain address is also on Gate.  **Note**: Gate does not issue separate announcements for changes to withdrawal availability on individual networks. Before submitting a withdrawal, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that withdrawals are enabled for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ledgerRecord"></param>

@@ -57,7 +57,8 @@ namespace Io.Gate.GateApi.Model
         /// <param name="createTime">Position Creation Time.</param>
         /// <param name="updateTime">Position Update Time.</param>
         /// <param name="closedPnl">Realized PnL.</param>
-        public CrossexPosition(string userId = default(string), string positionId = default(string), string symbol = default(string), string positionSide = default(string), string initialMargin = default(string), string isolatedMargin = default(string), string marginMode = default(string), string maintenanceMargin = default(string), string positionQty = default(string), string positionValue = default(string), string upnl = default(string), string upnlRate = default(string), string entryPrice = default(string), string liqPrice = default(string), string markPrice = default(string), string leverage = default(string), string maxLeverage = default(string), string riskLimit = default(string), string fee = default(string), string fundingFee = default(string), string fundingTime = default(string), string createTime = default(string), string updateTime = default(string), string closedPnl = default(string))
+        /// <param name="riskLimits">Position-specific risk limits. An empty array indicates that no position-specific tiers apply. When tiers apply, the array contains one object with the position&#39;s &#x60;symbol&#x60; and its &#x60;tiers&#x60;..</param>
+        public CrossexPosition(string userId = default(string), string positionId = default(string), string symbol = default(string), string positionSide = default(string), string initialMargin = default(string), string isolatedMargin = default(string), string marginMode = default(string), string maintenanceMargin = default(string), string positionQty = default(string), string positionValue = default(string), string upnl = default(string), string upnlRate = default(string), string entryPrice = default(string), string liqPrice = default(string), string markPrice = default(string), string leverage = default(string), string maxLeverage = default(string), string riskLimit = default(string), string fee = default(string), string fundingFee = default(string), string fundingTime = default(string), string createTime = default(string), string updateTime = default(string), string closedPnl = default(string), List<CrossexPositionRiskLimit> riskLimits = default(List<CrossexPositionRiskLimit>))
         {
             this.UserId = userId;
             this.PositionId = positionId;
@@ -83,6 +84,7 @@ namespace Io.Gate.GateApi.Model
             this.CreateTime = createTime;
             this.UpdateTime = updateTime;
             this.ClosedPnl = closedPnl;
+            this.RiskLimits = riskLimits;
         }
 
         /// <summary>
@@ -278,6 +280,14 @@ namespace Io.Gate.GateApi.Model
         public string ClosedPnl { get; set; }
 
         /// <summary>
+        /// Position-specific risk limits. An empty array indicates that no position-specific tiers apply. When tiers apply, the array contains one object with the position&#39;s &#x60;symbol&#x60; and its &#x60;tiers&#x60;.
+        /// </summary>
+        /// <value>Position-specific risk limits. An empty array indicates that no position-specific tiers apply. When tiers apply, the array contains one object with the position&#39;s &#x60;symbol&#x60; and its &#x60;tiers&#x60;.</value>
+        [DataMember(Name="risk_limits")]
+        
+        public List<CrossexPositionRiskLimit> RiskLimits { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -309,6 +319,7 @@ namespace Io.Gate.GateApi.Model
             sb.Append("  CreateTime: ").Append(CreateTime).Append("\n");
             sb.Append("  UpdateTime: ").Append(UpdateTime).Append("\n");
             sb.Append("  ClosedPnl: ").Append(ClosedPnl).Append("\n");
+            sb.Append("  RiskLimits: ").Append(RiskLimits).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -462,6 +473,12 @@ namespace Io.Gate.GateApi.Model
                     this.ClosedPnl == input.ClosedPnl ||
                     (this.ClosedPnl != null &&
                     this.ClosedPnl.Equals(input.ClosedPnl))
+                ) && 
+                (
+                    this.RiskLimits == input.RiskLimits ||
+                    this.RiskLimits != null &&
+                    input.RiskLimits != null &&
+                    this.RiskLimits.SequenceEqual(input.RiskLimits)
                 );
         }
 
@@ -522,6 +539,8 @@ namespace Io.Gate.GateApi.Model
                     hashCode = hashCode * 59 + this.UpdateTime.GetHashCode();
                 if (this.ClosedPnl != null)
                     hashCode = hashCode * 59 + this.ClosedPnl.GetHashCode();
+                if (this.RiskLimits != null)
+                    hashCode = hashCode * 59 + this.RiskLimits.GetHashCode();
                 return hashCode;
             }
         }

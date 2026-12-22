@@ -50,7 +50,7 @@ Method | HTTP request | Description
 
 Query all currency information
 
-When a currency is associated with multiple blockchains, use `chains` to view information about each chain, such as deposit and withdrawal status and chain identifiers.
+`chains` lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [`GET /wallet/currency_chains`](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
 
 ### Example
 ```csharp
@@ -116,6 +116,8 @@ No authorization required
 > Currency GetCurrency (string currency)
 
 Query single currency information
+
+`chains` lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [`GET /wallet/currency_chains`](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
 
 ### Example
 ```csharp
@@ -1009,7 +1011,7 @@ Name | Type | Description  | Notes
 
 Batch place orders
 
-Batch order requirements:  1. Custom order field `text` must be specified 2. Up to 4 currency pairs per request, with up to 10 orders per currency pair 3. Spot orders and margin orders cannot be mixed; all `account` fields in the same request must be identical
+Batch order requirements:  1. Set the custom order field `text` for every order. 2. Submit at most four currency pairs per request and ten orders per currency pair. 3. Use the same `account` for all orders in the request. Spot and margin orders cannot be combined.  Batch order placement does not support `rpi_taker_access`.
 
 ### Example
 ```csharp
@@ -1256,7 +1258,7 @@ namespace Example
 
             var apiInstance = new SpotApi(config);
             var currencyPair = "BTC_USDT";  // string | Query by specified currency pair. Required for open orders, optional for filled orders
-            var status = "open";  // string | List orders based on status  `open` - order is waiting to be filled `finished` - order has been filled or cancelled 
+            var status = "open";  // string | List orders based on status  `open` - order is waiting to be filled `finished` - order has been filled or cancelled
             var page = 1;  // int? | Page number (optional)  (default to 1)
             var limit = 100;  // int? | Maximum number of records to be returned. If `status` is `open`, maximum of `limit` is 100 (optional)  (default to 100)
             var account = "spot";  // string | Specify query account (optional) 
@@ -1287,7 +1289,7 @@ namespace Example
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **currencyPair** | **string**| Query by specified currency pair. Required for open orders, optional for filled orders | 
- **status** | **string**| List orders based on status  &#x60;open&#x60; - order is waiting to be filled &#x60;finished&#x60; - order has been filled or cancelled  | 
+ **status** | **string**| List orders based on status  &#x60;open&#x60; - order is waiting to be filled &#x60;finished&#x60; - order has been filled or cancelled | 
  **page** | **int?**| Page number | [optional] [default to 1]
  **limit** | **int?**| Maximum number of records to be returned. If &#x60;status&#x60; is &#x60;open&#x60;, maximum of &#x60;limit&#x60; is 100 | [optional] [default to 100]
  **account** | **string**| Specify query account | [optional] 
@@ -1317,7 +1319,7 @@ Name | Type | Description  | Notes
 
 <a name="createorder"></a>
 # **CreateOrder**
-> Order CreateOrder (Order order, string xGateExptime = null)
+> Order CreateOrder (CreateSpotOrder createSpotOrder, string xGateExptime = null)
 
 Create order
 
@@ -1342,13 +1344,13 @@ namespace Example
             config.SetGateApiV4KeyPair("YOUR_API_KEY", "YOUR_API_SECRET");
 
             var apiInstance = new SpotApi(config);
-            var order = new Order(); // Order | 
+            var createSpotOrder = new CreateSpotOrder(); // CreateSpotOrder | 
             var xGateExptime = "1689560679123";  // string | Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional) 
 
             try
             {
                 // Create order
-                Order result = apiInstance.CreateOrder(order, xGateExptime);
+                Order result = apiInstance.CreateOrder(createSpotOrder, xGateExptime);
                 Debug.WriteLine(result);
             }
             catch (GateApiException e)
@@ -1367,7 +1369,7 @@ namespace Example
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **order** | [**Order**](Order.md)|  | 
+ **createSpotOrder** | [**CreateSpotOrder**](CreateSpotOrder.md)|  | 
  **xGateExptime** | **string**| Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected | [optional] 
 
 ### Return type

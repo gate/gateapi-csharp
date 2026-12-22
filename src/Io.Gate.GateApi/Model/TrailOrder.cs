@@ -107,7 +107,7 @@ namespace Io.Gate.GateApi.Model
         /// <param name="priceType">Activation price type: 0-unknown, 1-latest price, 2-index price, 3-mark price.</param>
         /// <param name="priceOffset">Callback ratio or price distance, e.g., &#x60;0.1&#x60; or &#x60;0.1%&#x60;.</param>
         /// <param name="text">Custom field.</param>
-        /// <param name="reduceOnly">Reduce Position Only.</param>
+        /// <param name="reduceOnly">Reduce only.</param>
         /// <param name="positionRelated">Whether bound to position.</param>
         public TrailOrder(string contract = default(string), string settle = default(string), string amount = default(string), bool isGte = default(bool), string activationPrice = default(string), PriceTypeEnum? priceType = default(PriceTypeEnum?), string priceOffset = default(string), string text = default(string), bool reduceOnly = default(bool), bool positionRelated = default(bool))
         {
@@ -204,9 +204,9 @@ namespace Io.Gate.GateApi.Model
         public string Text { get; set; }
 
         /// <summary>
-        /// Reduce Position Only
+        /// Reduce only
         /// </summary>
-        /// <value>Reduce Position Only</value>
+        /// <value>Reduce only</value>
         [DataMember(Name="reduce_only")]
         
         public bool ReduceOnly { get; set; }

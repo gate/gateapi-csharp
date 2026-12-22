@@ -41,6 +41,7 @@ namespace Io.Gate.GateApi.Model
         /// <param name="userId">User ID.</param>
         /// <param name="coin">Currency.</param>
         /// <param name="exchangeType">Exchange.</param>
+        /// <param name="price">Asset valuation price in USDT. Returns &#x60;\&quot;1\&quot;&#x60; for USDT. For other assets, returns the index price if available, or the latest price for the corresponding spot pair if no index price is available..</param>
         /// <param name="balance">Balance.</param>
         /// <param name="upnl">Unrealized P&amp;L.</param>
         /// <param name="equity">Net margin equity for the currency.</param>
@@ -50,7 +51,7 @@ namespace Io.Gate.GateApi.Model
         /// <param name="borrowingMaintenanceMargin">Currency-specific margin trading maintenance margin. This value is populated for margin or futures settlement currencies (USDT/USDC/USD) (required).</param>
         /// <param name="availableBalance">Available Balance.</param>
         /// <param name="liability">Liability for the currency. This value is populated only for USDT, USDC, or USD.</param>
-        public CrossexAccountAsset(string userId = default(string), string coin = default(string), string exchangeType = default(string), string balance = default(string), string upnl = default(string), string equity = default(string), string futuresInitialMargin = default(string), string futuresMaintenanceMargin = default(string), string borrowingInitialMargin = default(string), string borrowingMaintenanceMargin = default(string), string availableBalance = default(string), string liability = default(string))
+        public CrossexAccountAsset(string userId = default(string), string coin = default(string), string exchangeType = default(string), string price = default(string), string balance = default(string), string upnl = default(string), string equity = default(string), string futuresInitialMargin = default(string), string futuresMaintenanceMargin = default(string), string borrowingInitialMargin = default(string), string borrowingMaintenanceMargin = default(string), string availableBalance = default(string), string liability = default(string))
         {
             // to ensure "borrowingInitialMargin" is required (not null)
             this.BorrowingInitialMargin = borrowingInitialMargin ?? throw new ArgumentNullException("borrowingInitialMargin", "borrowingInitialMargin is a required property for CrossexAccountAsset and cannot be null");
@@ -59,6 +60,7 @@ namespace Io.Gate.GateApi.Model
             this.UserId = userId;
             this.Coin = coin;
             this.ExchangeType = exchangeType;
+            this.Price = price;
             this.Balance = balance;
             this.Upnl = upnl;
             this.Equity = equity;
@@ -91,6 +93,14 @@ namespace Io.Gate.GateApi.Model
         [DataMember(Name="exchange_type")]
         
         public string ExchangeType { get; set; }
+
+        /// <summary>
+        /// Asset valuation price in USDT. Returns &#x60;\&quot;1\&quot;&#x60; for USDT. For other assets, returns the index price if available, or the latest price for the corresponding spot pair if no index price is available.
+        /// </summary>
+        /// <value>Asset valuation price in USDT. Returns &#x60;\&quot;1\&quot;&#x60; for USDT. For other assets, returns the index price if available, or the latest price for the corresponding spot pair if no index price is available.</value>
+        [DataMember(Name="price")]
+        
+        public string Price { get; set; }
 
         /// <summary>
         /// Balance
@@ -175,6 +185,7 @@ namespace Io.Gate.GateApi.Model
             sb.Append("  UserId: ").Append(UserId).Append("\n");
             sb.Append("  Coin: ").Append(Coin).Append("\n");
             sb.Append("  ExchangeType: ").Append(ExchangeType).Append("\n");
+            sb.Append("  Price: ").Append(Price).Append("\n");
             sb.Append("  Balance: ").Append(Balance).Append("\n");
             sb.Append("  Upnl: ").Append(Upnl).Append("\n");
             sb.Append("  Equity: ").Append(Equity).Append("\n");
@@ -232,6 +243,11 @@ namespace Io.Gate.GateApi.Model
                     this.ExchangeType == input.ExchangeType ||
                     (this.ExchangeType != null &&
                     this.ExchangeType.Equals(input.ExchangeType))
+                ) && 
+                (
+                    this.Price == input.Price ||
+                    (this.Price != null &&
+                    this.Price.Equals(input.Price))
                 ) && 
                 (
                     this.Balance == input.Balance ||
@@ -295,6 +311,8 @@ namespace Io.Gate.GateApi.Model
                     hashCode = hashCode * 59 + this.Coin.GetHashCode();
                 if (this.ExchangeType != null)
                     hashCode = hashCode * 59 + this.ExchangeType.GetHashCode();
+                if (this.Price != null)
+                    hashCode = hashCode * 59 + this.Price.GetHashCode();
                 if (this.Balance != null)
                     hashCode = hashCode * 59 + this.Balance.GetHashCode();
                 if (this.Upnl != null)

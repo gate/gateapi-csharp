@@ -31,7 +31,7 @@ namespace Io.Gate.GateApi.Api
         /// Query chains supported for specified currency
         /// </summary>
         /// <remarks>
-        /// API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.
+        /// API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.  **Note:** A currency can be enabled or disabled on a network, and deposit and withdrawal availability can change. Gate does not issue separate announcements for changes to the statuses returned by this endpoint. Before depositing or withdrawing, use this endpoint to check the current status for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Currency name</param>
@@ -42,7 +42,7 @@ namespace Io.Gate.GateApi.Api
         /// Query chains supported for specified currency
         /// </summary>
         /// <remarks>
-        /// API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.
+        /// API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.  **Note:** A currency can be enabled or disabled on a network, and deposit and withdrawal availability can change. Gate does not issue separate announcements for changes to the statuses returned by this endpoint. Before depositing or withdrawing, use this endpoint to check the current status for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Currency name</param>
@@ -52,7 +52,7 @@ namespace Io.Gate.GateApi.Api
         /// Get a currency deposit address
         /// </summary>
         /// <remarks>
-        /// 
+        /// **Note**: Deposit availability can change even after you obtain a deposit address. Gate does not issue separate announcements for these changes. Before depositing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that deposits are enabled for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Currency name</param>
@@ -63,7 +63,7 @@ namespace Io.Gate.GateApi.Api
         /// Get a currency deposit address
         /// </summary>
         /// <remarks>
-        /// 
+        /// **Note**: Deposit availability can change even after you obtain a deposit address. Gate does not issue separate announcements for these changes. Before depositing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that deposits are enabled for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Currency name</param>
@@ -73,7 +73,7 @@ namespace Io.Gate.GateApi.Api
         /// Get withdrawal records
         /// </summary>
         /// <remarks>
-        /// Record query time range cannot exceed 30 days
+        /// The query time range must not exceed 30 days.  The &#x60;status&#x60; field shows the processing status of that transaction. Use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current deposit or withdrawal availability for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Specify the currency. If not specified, returns all currencies (optional)</param>
@@ -91,7 +91,7 @@ namespace Io.Gate.GateApi.Api
         /// Get withdrawal records
         /// </summary>
         /// <remarks>
-        /// Record query time range cannot exceed 30 days
+        /// The query time range must not exceed 30 days.  The &#x60;status&#x60; field shows the processing status of that transaction. Use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current deposit or withdrawal availability for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Specify the currency. If not specified, returns all currencies (optional)</param>
@@ -108,7 +108,7 @@ namespace Io.Gate.GateApi.Api
         /// Get deposit records
         /// </summary>
         /// <remarks>
-        /// Record query time range cannot exceed 30 days
+        /// The query time range must not exceed 30 days.  The &#x60;status&#x60; field shows the processing status of that transaction. Use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current deposit or withdrawal availability for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Specify the currency. If not specified, returns all currencies (optional)</param>
@@ -123,7 +123,7 @@ namespace Io.Gate.GateApi.Api
         /// Get deposit records
         /// </summary>
         /// <remarks>
-        /// Record query time range cannot exceed 30 days
+        /// The query time range must not exceed 30 days.  The &#x60;status&#x60; field shows the processing status of that transaction. Use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current deposit or withdrawal availability for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Specify the currency. If not specified, returns all currencies (optional)</param>
@@ -273,7 +273,7 @@ namespace Io.Gate.GateApi.Api
         /// Get currency withdrawal fees and limits, optionally filtered by currency.
         /// </summary>
         /// <remarks>
-        /// API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.
+        /// API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.  Withdrawal availability on individual networks can change, and Gate does not issue separate announcements for these changes. After checking fees and limits, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that withdrawals are enabled for the currency on the selected network before submitting a withdrawal.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Query by specified currency name (optional)</param>
@@ -284,7 +284,7 @@ namespace Io.Gate.GateApi.Api
         /// Get currency withdrawal fees and limits, optionally filtered by currency.
         /// </summary>
         /// <remarks>
-        /// API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.
+        /// API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.  Withdrawal availability on individual networks can change, and Gate does not issue separate announcements for these changes. After checking fees and limits, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that withdrawals are enabled for the currency on the selected network before submitting a withdrawal.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Query by specified currency name (optional)</param>
@@ -581,7 +581,7 @@ namespace Io.Gate.GateApi.Api
         /// Query chains supported for specified currency
         /// </summary>
         /// <remarks>
-        /// API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.
+        /// API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.  **Note:** A currency can be enabled or disabled on a network, and deposit and withdrawal availability can change. Gate does not issue separate announcements for changes to the statuses returned by this endpoint. Before depositing or withdrawing, use this endpoint to check the current status for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Currency name</param>
@@ -592,7 +592,7 @@ namespace Io.Gate.GateApi.Api
         /// Query chains supported for specified currency
         /// </summary>
         /// <remarks>
-        /// API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.
+        /// API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.  **Note:** A currency can be enabled or disabled on a network, and deposit and withdrawal availability can change. Gate does not issue separate announcements for changes to the statuses returned by this endpoint. Before depositing or withdrawing, use this endpoint to check the current status for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Currency name</param>
@@ -602,7 +602,7 @@ namespace Io.Gate.GateApi.Api
         /// Get a currency deposit address
         /// </summary>
         /// <remarks>
-        /// 
+        /// **Note**: Deposit availability can change even after you obtain a deposit address. Gate does not issue separate announcements for these changes. Before depositing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that deposits are enabled for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Currency name</param>
@@ -613,7 +613,7 @@ namespace Io.Gate.GateApi.Api
         /// Get a currency deposit address
         /// </summary>
         /// <remarks>
-        /// 
+        /// **Note**: Deposit availability can change even after you obtain a deposit address. Gate does not issue separate announcements for these changes. Before depositing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that deposits are enabled for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Currency name</param>
@@ -623,7 +623,7 @@ namespace Io.Gate.GateApi.Api
         /// Get withdrawal records
         /// </summary>
         /// <remarks>
-        /// Record query time range cannot exceed 30 days
+        /// The query time range must not exceed 30 days.  The &#x60;status&#x60; field shows the processing status of that transaction. Use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current deposit or withdrawal availability for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Specify the currency. If not specified, returns all currencies (optional)</param>
@@ -641,7 +641,7 @@ namespace Io.Gate.GateApi.Api
         /// Get withdrawal records
         /// </summary>
         /// <remarks>
-        /// Record query time range cannot exceed 30 days
+        /// The query time range must not exceed 30 days.  The &#x60;status&#x60; field shows the processing status of that transaction. Use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current deposit or withdrawal availability for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Specify the currency. If not specified, returns all currencies (optional)</param>
@@ -658,7 +658,7 @@ namespace Io.Gate.GateApi.Api
         /// Get deposit records
         /// </summary>
         /// <remarks>
-        /// Record query time range cannot exceed 30 days
+        /// The query time range must not exceed 30 days.  The &#x60;status&#x60; field shows the processing status of that transaction. Use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current deposit or withdrawal availability for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Specify the currency. If not specified, returns all currencies (optional)</param>
@@ -673,7 +673,7 @@ namespace Io.Gate.GateApi.Api
         /// Get deposit records
         /// </summary>
         /// <remarks>
-        /// Record query time range cannot exceed 30 days
+        /// The query time range must not exceed 30 days.  The &#x60;status&#x60; field shows the processing status of that transaction. Use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current deposit or withdrawal availability for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Specify the currency. If not specified, returns all currencies (optional)</param>
@@ -823,7 +823,7 @@ namespace Io.Gate.GateApi.Api
         /// Get currency withdrawal fees and limits, optionally filtered by currency.
         /// </summary>
         /// <remarks>
-        /// API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.
+        /// API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.  Withdrawal availability on individual networks can change, and Gate does not issue separate announcements for these changes. After checking fees and limits, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that withdrawals are enabled for the currency on the selected network before submitting a withdrawal.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Query by specified currency name (optional)</param>
@@ -834,7 +834,7 @@ namespace Io.Gate.GateApi.Api
         /// Get currency withdrawal fees and limits, optionally filtered by currency.
         /// </summary>
         /// <remarks>
-        /// API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.
+        /// API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.  Withdrawal availability on individual networks can change, and Gate does not issue separate announcements for these changes. After checking fees and limits, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that withdrawals are enabled for the currency on the selected network before submitting a withdrawal.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Query by specified currency name (optional)</param>
@@ -1239,7 +1239,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query chains supported for specified currency API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.
+        /// Query chains supported for specified currency API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.  **Note:** A currency can be enabled or disabled on a network, and deposit and withdrawal availability can change. Gate does not issue separate announcements for changes to the statuses returned by this endpoint. Before depositing or withdrawing, use this endpoint to check the current status for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Currency name</param>
@@ -1251,7 +1251,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query chains supported for specified currency API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.
+        /// Query chains supported for specified currency API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.  **Note:** A currency can be enabled or disabled on a network, and deposit and withdrawal availability can change. Gate does not issue separate announcements for changes to the statuses returned by this endpoint. Before depositing or withdrawing, use this endpoint to check the current status for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Currency name</param>
@@ -1294,7 +1294,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query chains supported for specified currency API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.
+        /// Query chains supported for specified currency API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.  **Note:** A currency can be enabled or disabled on a network, and deposit and withdrawal availability can change. Gate does not issue separate announcements for changes to the statuses returned by this endpoint. Before depositing or withdrawing, use this endpoint to check the current status for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Currency name</param>
@@ -1307,7 +1307,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query chains supported for specified currency API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.
+        /// Query chains supported for specified currency API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.  **Note:** A currency can be enabled or disabled on a network, and deposit and withdrawal availability can change. Gate does not issue separate announcements for changes to the statuses returned by this endpoint. Before depositing or withdrawing, use this endpoint to check the current status for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Currency name</param>
@@ -1352,7 +1352,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Get a currency deposit address 
+        /// Get a currency deposit address **Note**: Deposit availability can change even after you obtain a deposit address. Gate does not issue separate announcements for these changes. Before depositing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that deposits are enabled for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Currency name</param>
@@ -1364,7 +1364,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Get a currency deposit address 
+        /// Get a currency deposit address **Note**: Deposit availability can change even after you obtain a deposit address. Gate does not issue separate announcements for these changes. Before depositing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that deposits are enabled for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Currency name</param>
@@ -1409,7 +1409,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Get a currency deposit address 
+        /// Get a currency deposit address **Note**: Deposit availability can change even after you obtain a deposit address. Gate does not issue separate announcements for these changes. Before depositing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that deposits are enabled for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Currency name</param>
@@ -1422,7 +1422,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Get a currency deposit address 
+        /// Get a currency deposit address **Note**: Deposit availability can change even after you obtain a deposit address. Gate does not issue separate announcements for these changes. Before depositing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that deposits are enabled for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Currency name</param>
@@ -1469,7 +1469,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Get withdrawal records Record query time range cannot exceed 30 days
+        /// Get withdrawal records The query time range must not exceed 30 days.  The &#x60;status&#x60; field shows the processing status of that transaction. Use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current deposit or withdrawal availability for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Specify the currency. If not specified, returns all currencies (optional)</param>
@@ -1488,7 +1488,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Get withdrawal records Record query time range cannot exceed 30 days
+        /// Get withdrawal records The query time range must not exceed 30 days.  The &#x60;status&#x60; field shows the processing status of that transaction. Use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current deposit or withdrawal availability for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Specify the currency. If not specified, returns all currencies (optional)</param>
@@ -1567,7 +1567,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Get withdrawal records Record query time range cannot exceed 30 days
+        /// Get withdrawal records The query time range must not exceed 30 days.  The &#x60;status&#x60; field shows the processing status of that transaction. Use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current deposit or withdrawal availability for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Specify the currency. If not specified, returns all currencies (optional)</param>
@@ -1587,7 +1587,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Get withdrawal records Record query time range cannot exceed 30 days
+        /// Get withdrawal records The query time range must not exceed 30 days.  The &#x60;status&#x60; field shows the processing status of that transaction. Use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current deposit or withdrawal availability for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Specify the currency. If not specified, returns all currencies (optional)</param>
@@ -1668,7 +1668,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Get deposit records Record query time range cannot exceed 30 days
+        /// Get deposit records The query time range must not exceed 30 days.  The &#x60;status&#x60; field shows the processing status of that transaction. Use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current deposit or withdrawal availability for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Specify the currency. If not specified, returns all currencies (optional)</param>
@@ -1684,7 +1684,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Get deposit records Record query time range cannot exceed 30 days
+        /// Get deposit records The query time range must not exceed 30 days.  The &#x60;status&#x60; field shows the processing status of that transaction. Use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current deposit or withdrawal availability for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Specify the currency. If not specified, returns all currencies (optional)</param>
@@ -1748,7 +1748,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Get deposit records Record query time range cannot exceed 30 days
+        /// Get deposit records The query time range must not exceed 30 days.  The &#x60;status&#x60; field shows the processing status of that transaction. Use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current deposit or withdrawal availability for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Specify the currency. If not specified, returns all currencies (optional)</param>
@@ -1765,7 +1765,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Get deposit records Record query time range cannot exceed 30 days
+        /// Get deposit records The query time range must not exceed 30 days.  The &#x60;status&#x60; field shows the processing status of that transaction. Use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current deposit or withdrawal availability for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Specify the currency. If not specified, returns all currencies (optional)</param>
@@ -2595,7 +2595,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Get currency withdrawal fees and limits, optionally filtered by currency. API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.
+        /// Get currency withdrawal fees and limits, optionally filtered by currency. API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.  Withdrawal availability on individual networks can change, and Gate does not issue separate announcements for these changes. After checking fees and limits, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that withdrawals are enabled for the currency on the selected network before submitting a withdrawal.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Query by specified currency name (optional)</param>
@@ -2607,7 +2607,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Get currency withdrawal fees and limits, optionally filtered by currency. API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.
+        /// Get currency withdrawal fees and limits, optionally filtered by currency. API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.  Withdrawal availability on individual networks can change, and Gate does not issue separate announcements for these changes. After checking fees and limits, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that withdrawals are enabled for the currency on the selected network before submitting a withdrawal.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Query by specified currency name (optional)</param>
@@ -2651,7 +2651,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Get currency withdrawal fees and limits, optionally filtered by currency. API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.
+        /// Get currency withdrawal fees and limits, optionally filtered by currency. API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.  Withdrawal availability on individual networks can change, and Gate does not issue separate announcements for these changes. After checking fees and limits, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that withdrawals are enabled for the currency on the selected network before submitting a withdrawal.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Query by specified currency name (optional)</param>
@@ -2664,7 +2664,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Get currency withdrawal fees and limits, optionally filtered by currency. API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.
+        /// Get currency withdrawal fees and limits, optionally filtered by currency. API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.  Withdrawal availability on individual networks can change, and Gate does not issue separate announcements for these changes. After checking fees and limits, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that withdrawals are enabled for the currency on the selected network before submitting a withdrawal.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Query by specified currency name (optional)</param>

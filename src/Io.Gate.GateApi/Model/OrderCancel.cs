@@ -211,9 +211,9 @@ namespace Io.Gate.GateApi.Model
         
         public StpActEnum? StpAct { get; set; }
         /// <summary>
-        /// How the order was finished.  - open: processing - filled: filled totally - cancelled: manually cancelled - ioc: time in force is &#x60;IOC&#x60;, finish immediately - stp: cancelled because self trade prevention 
+        /// How the order was finished.  - open: processing - filled: filled totally - cancelled: manually cancelled - ioc: time in force is &#x60;IOC&#x60;, finish immediately - stp: cancelled because self trade prevention
         /// </summary>
-        /// <value>How the order was finished.  - open: processing - filled: filled totally - cancelled: manually cancelled - ioc: time in force is &#x60;IOC&#x60;, finish immediately - stp: cancelled because self trade prevention </value>
+        /// <value>How the order was finished.  - open: processing - filled: filled totally - cancelled: manually cancelled - ioc: time in force is &#x60;IOC&#x60;, finish immediately - stp: cancelled because self trade prevention</value>
         
         [JsonConverter(typeof(StringEnumConverter))]
         
@@ -252,9 +252,9 @@ namespace Io.Gate.GateApi.Model
         }
 
         /// <summary>
-        /// How the order was finished.  - open: processing - filled: filled totally - cancelled: manually cancelled - ioc: time in force is &#x60;IOC&#x60;, finish immediately - stp: cancelled because self trade prevention 
+        /// How the order was finished.  - open: processing - filled: filled totally - cancelled: manually cancelled - ioc: time in force is &#x60;IOC&#x60;, finish immediately - stp: cancelled because self trade prevention
         /// </summary>
-        /// <value>How the order was finished.  - open: processing - filled: filled totally - cancelled: manually cancelled - ioc: time in force is &#x60;IOC&#x60;, finish immediately - stp: cancelled because self trade prevention </value>
+        /// <value>How the order was finished.  - open: processing - filled: filled totally - cancelled: manually cancelled - ioc: time in force is &#x60;IOC&#x60;, finish immediately - stp: cancelled because self trade prevention</value>
         [DataMember(Name="finish_as", EmitDefaultValue=false)]
         
         public FinishAsEnum? FinishAs { get; set; }

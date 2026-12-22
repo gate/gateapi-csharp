@@ -46,7 +46,7 @@ namespace Io.Gate.GateApi.Model
         /// <param name="redeemStamp">Redemption credit time (required).</param>
         /// <param name="createStamp">Order time (required).</param>
         /// <param name="exchangeAmount">Exchange rate (required).</param>
-        /// <param name="fee">fee (required).</param>
+        /// <param name="fee">Fee (required).</param>
         public OrderListStructList(int pid = default(int), string coin = default(string), string amount = default(string), int type = default(int), int status = default(int), int redeemStamp = default(int), int createStamp = default(int), string exchangeAmount = default(string), string fee = default(string))
         {
             this.Pid = pid;
@@ -129,9 +129,9 @@ namespace Io.Gate.GateApi.Model
         public string ExchangeAmount { get; set; }
 
         /// <summary>
-        /// fee
+        /// Fee
         /// </summary>
-        /// <value>fee</value>
+        /// <value>Fee</value>
         [DataMember(Name="fee")]
         
         public string Fee { get; set; }

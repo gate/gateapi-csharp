@@ -45,7 +45,7 @@ namespace Io.Gate.GateApi.Model
         /// <param name="futureMakerFee">contractMakerfee rate (required).</param>
         /// <param name="futureTakerFee">contractTakerfee rate (required).</param>
         /// <param name="futureRpiMakerFee">Futures RPI order maker fee rate.</param>
-        /// <param name="specialFeeList">specialFeeList (required).</param>
+        /// <param name="specialFeeList">Special fee rates by trading pair. - Binance TradFi futures use a zero maker fee rate and half the user&#39;s futures taker fee rate. - Bybit TradFi futures use a zero maker fee rate. The taker fee rate is the user&#39;s futures taker fee rate multiplied by the configured factor. - Gate TradFi futures use the applicable VIP tier and fee configuration. Market-maker fee settings affect when the maker fee rate applies. - An entry may include &#x60;rpi_fee_rate&#x60; when the user is eligible for RPI and the trading pair supports it. (required).</param>
         public InlineResponse200(string exchangeType = default(string), string spotMakerFee = default(string), string spotTakerFee = default(string), string spotRpiMakerFee = default(string), string futureMakerFee = default(string), string futureTakerFee = default(string), string futureRpiMakerFee = default(string), List<CrossexSpecialFee> specialFeeList = default(List<CrossexSpecialFee>))
         {
             // to ensure "spotMakerFee" is required (not null)
@@ -120,8 +120,9 @@ namespace Io.Gate.GateApi.Model
         public string FutureRpiMakerFee { get; set; }
 
         /// <summary>
-        /// Gets or Sets SpecialFeeList
+        /// Special fee rates by trading pair. - Binance TradFi futures use a zero maker fee rate and half the user&#39;s futures taker fee rate. - Bybit TradFi futures use a zero maker fee rate. The taker fee rate is the user&#39;s futures taker fee rate multiplied by the configured factor. - Gate TradFi futures use the applicable VIP tier and fee configuration. Market-maker fee settings affect when the maker fee rate applies. - An entry may include &#x60;rpi_fee_rate&#x60; when the user is eligible for RPI and the trading pair supports it.
         /// </summary>
+        /// <value>Special fee rates by trading pair. - Binance TradFi futures use a zero maker fee rate and half the user&#39;s futures taker fee rate. - Bybit TradFi futures use a zero maker fee rate. The taker fee rate is the user&#39;s futures taker fee rate multiplied by the configured factor. - Gate TradFi futures use the applicable VIP tier and fee configuration. Market-maker fee settings affect when the maker fee rate applies. - An entry may include &#x60;rpi_fee_rate&#x60; when the user is eligible for RPI and the trading pair supports it.</value>
         [DataMember(Name="special_fee_list")]
         
         public List<CrossexSpecialFee> SpecialFeeList { get; set; }

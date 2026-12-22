@@ -42,7 +42,7 @@ namespace Io.Gate.GateApi.Model
         /// <param name="type">Type (required).</param>
         /// <param name="amount">Size (required).</param>
         /// <param name="planId">Plan ID (required).</param>
-        /// <param name="side">direction (required).</param>
+        /// <param name="side">Direction (required).</param>
         /// <param name="asset">Currency (required).</param>
         /// <param name="recordId">Record ID (required).</param>
         /// <param name="totalMoney">TotalAmount (required).</param>
@@ -116,9 +116,9 @@ namespace Io.Gate.GateApi.Model
         public long PlanId { get; set; }
 
         /// <summary>
-        /// direction
+        /// Direction
         /// </summary>
-        /// <value>direction</value>
+        /// <value>Direction</value>
         [DataMember(Name="side")]
         
         public long Side { get; set; }

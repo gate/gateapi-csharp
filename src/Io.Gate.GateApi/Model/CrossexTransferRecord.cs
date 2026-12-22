@@ -40,8 +40,8 @@ namespace Io.Gate.GateApi.Model
         /// </summary>
         /// <param name="id">Order ID (required).</param>
         /// <param name="text">Client Custom ID (required).</param>
-        /// <param name="fromAccountType">Source account for this operation (&#x60;from&#x60;) (&#x60;CROSSEX_BINANCE&#x60;, &#x60;CROSSEX_OKX&#x60;, &#x60;CROSSEX_GATE&#x60;, &#x60;CROSSEX_BYBIT&#x60;, &#x60;CROSSEX_KRAKEN&#x60;, &#x60;CROSSEX_HYPERLIQUID&#x60;, &#x60;CROSSEX_DERIBIT&#x60;, &#x60;CROSSEX_LIGHTER&#x60;, &#x60;CROSSEX&#x60;, &#x60;SPOT&#x60;). (required).</param>
-        /// <param name="toAccountType">Destination account for this operation (&#x60;to&#x60;) (&#x60;CROSSEX_BINANCE&#x60;, &#x60;CROSSEX_OKX&#x60;, &#x60;CROSSEX_GATE&#x60;, &#x60;CROSSEX_BYBIT&#x60;, &#x60;CROSSEX_KRAKEN&#x60;, &#x60;CROSSEX_HYPERLIQUID&#x60;, &#x60;CROSSEX_DERIBIT&#x60;, &#x60;CROSSEX_LIGHTER&#x60;, &#x60;CROSSEX&#x60;, &#x60;SPOT&#x60;). (required).</param>
+        /// <param name="fromAccountType">Source account (CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT) (required).</param>
+        /// <param name="toAccountType">Destination account (CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT) (required).</param>
         /// <param name="coin">Currency (required).</param>
         /// <param name="amount">Transfer amount, the amount requested for the transfer (required).</param>
         /// <param name="actualReceive">Actual credited amount (has a value when status &#x3D; SUCCESS; empty for other statuses).</param>
@@ -88,17 +88,17 @@ namespace Io.Gate.GateApi.Model
         public string Text { get; set; }
 
         /// <summary>
-        /// Source account for this operation (&#x60;from&#x60;) (&#x60;CROSSEX_BINANCE&#x60;, &#x60;CROSSEX_OKX&#x60;, &#x60;CROSSEX_GATE&#x60;, &#x60;CROSSEX_BYBIT&#x60;, &#x60;CROSSEX_KRAKEN&#x60;, &#x60;CROSSEX_HYPERLIQUID&#x60;, &#x60;CROSSEX_DERIBIT&#x60;, &#x60;CROSSEX_LIGHTER&#x60;, &#x60;CROSSEX&#x60;, &#x60;SPOT&#x60;).
+        /// Source account (CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT)
         /// </summary>
-        /// <value>Source account for this operation (&#x60;from&#x60;) (&#x60;CROSSEX_BINANCE&#x60;, &#x60;CROSSEX_OKX&#x60;, &#x60;CROSSEX_GATE&#x60;, &#x60;CROSSEX_BYBIT&#x60;, &#x60;CROSSEX_KRAKEN&#x60;, &#x60;CROSSEX_HYPERLIQUID&#x60;, &#x60;CROSSEX_DERIBIT&#x60;, &#x60;CROSSEX_LIGHTER&#x60;, &#x60;CROSSEX&#x60;, &#x60;SPOT&#x60;).</value>
+        /// <value>Source account (CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT)</value>
         [DataMember(Name="from_account_type")]
         
         public string FromAccountType { get; set; }
 
         /// <summary>
-        /// Destination account for this operation (&#x60;to&#x60;) (&#x60;CROSSEX_BINANCE&#x60;, &#x60;CROSSEX_OKX&#x60;, &#x60;CROSSEX_GATE&#x60;, &#x60;CROSSEX_BYBIT&#x60;, &#x60;CROSSEX_KRAKEN&#x60;, &#x60;CROSSEX_HYPERLIQUID&#x60;, &#x60;CROSSEX_DERIBIT&#x60;, &#x60;CROSSEX_LIGHTER&#x60;, &#x60;CROSSEX&#x60;, &#x60;SPOT&#x60;).
+        /// Destination account (CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT)
         /// </summary>
-        /// <value>Destination account for this operation (&#x60;to&#x60;) (&#x60;CROSSEX_BINANCE&#x60;, &#x60;CROSSEX_OKX&#x60;, &#x60;CROSSEX_GATE&#x60;, &#x60;CROSSEX_BYBIT&#x60;, &#x60;CROSSEX_KRAKEN&#x60;, &#x60;CROSSEX_HYPERLIQUID&#x60;, &#x60;CROSSEX_DERIBIT&#x60;, &#x60;CROSSEX_LIGHTER&#x60;, &#x60;CROSSEX&#x60;, &#x60;SPOT&#x60;).</value>
+        /// <value>Destination account (CROSSEX_BINANCE, CROSSEX_OKX, CROSSEX_GATE, CROSSEX_BYBIT, CROSSEX_KRAKEN, CROSSEX_HYPERLIQUID, CROSSEX_DERIBIT, CROSSEX_LIGHTER, CROSSEX_ASTER, CROSSEX, SPOT)</value>
         [DataMember(Name="to_account_type")]
         
         public string ToAccountType { get; set; }

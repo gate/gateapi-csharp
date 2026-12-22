@@ -304,7 +304,7 @@ namespace Io.Gate.GateApi.Model
         /// <param name="fillVolume">Trading size.</param>
         /// <param name="price">Order price.</param>
         /// <param name="avgFillPrice">Average fill price.</param>
-        /// <param name="commission">fee.</param>
+        /// <param name="commission">Fee.</param>
         /// <param name="timeSetup">Order creation time (Unix timestamp, seconds).</param>
         /// <param name="timeDone">Order completion time (Unix timestamp in seconds).</param>
         public OrderHistoryListItem(string orderId = default(string), string symbol = default(string), ExchangeEnum? exchange = default(ExchangeEnum?), string quoteCurrency = default(string), string fxRate = default(string), string symbolDesc = default(string), PriceTypeEnum? priceType = default(PriceTypeEnum?), StatusEnum? status = default(StatusEnum?), string statusDesc = default(string), OrderHistoryListItemStatusDetail statusDetail = default(OrderHistoryListItemStatusDetail), FinishAsEnum? finishAs = default(FinishAsEnum?), SideEnum? side = default(SideEnum?), TimeInForceEnum? timeInForce = default(TimeInForceEnum?), string volume = default(string), string fillVolume = default(string), string price = default(string), string avgFillPrice = default(string), string commission = default(string), long timeSetup = default(long), long timeDone = default(long))
@@ -419,9 +419,9 @@ namespace Io.Gate.GateApi.Model
         public string AvgFillPrice { get; set; }
 
         /// <summary>
-        /// fee
+        /// Fee
         /// </summary>
-        /// <value>fee</value>
+        /// <value>Fee</value>
         [DataMember(Name="commission")]
         
         public string Commission { get; set; }

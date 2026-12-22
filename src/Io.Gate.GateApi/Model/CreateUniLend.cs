@@ -71,7 +71,7 @@ namespace Io.Gate.GateApi.Model
         /// <param name="currency">Currency name (required).</param>
         /// <param name="amount">Amount to deposit into lending pool (required).</param>
         /// <param name="type">Operation type: lend - Lend, redeem - Redeem (required).</param>
-        /// <param name="minRate">Minimum interest rate. If set too high, lending may fail and no interest will be earned. Required for lending operations. .</param>
+        /// <param name="minRate">Minimum interest rate. If set too high, lending may fail and no interest will be earned. Required for lending operations..</param>
         public CreateUniLend(string currency = default(string), string amount = default(string), TypeEnum type = default(TypeEnum), string minRate = default(string))
         {
             // to ensure "currency" is required (not null)
@@ -99,9 +99,9 @@ namespace Io.Gate.GateApi.Model
         public string Amount { get; set; }
 
         /// <summary>
-        /// Minimum interest rate. If set too high, lending may fail and no interest will be earned. Required for lending operations. 
+        /// Minimum interest rate. If set too high, lending may fail and no interest will be earned. Required for lending operations.
         /// </summary>
-        /// <value>Minimum interest rate. If set too high, lending may fail and no interest will be earned. Required for lending operations. </value>
+        /// <value>Minimum interest rate. If set too high, lending may fail and no interest will be earned. Required for lending operations.</value>
         [DataMember(Name="min_rate")]
         
         public string MinRate { get; set; }

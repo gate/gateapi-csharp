@@ -6,8 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Coin** | **string** | Currency | 
-**MinTransAmount** | **decimal** | Minimum transfer amount (estimated fee included) | 
-**EstFee** | **decimal** | Estimated Fee | 
+**MinTransAmount** | **string** | Minimum transfer amount, including the estimated fee, as a decimal string | 
+**EstFee** | **string** | Estimated fee as a decimal string | 
 **Precision** | **int** | Precision | 
 **IsDisabled** | **int** | If it is disabled. 0 means NOT being disabled | 
 

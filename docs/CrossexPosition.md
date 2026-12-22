@@ -29,6 +29,7 @@ Name | Type | Description | Notes
 **CreateTime** | **string** | Position Creation Time | [optional] 
 **UpdateTime** | **string** | Position Update Time | [optional] 
 **ClosedPnl** | **string** | Realized PnL | [optional] 
+**RiskLimits** | [**List&lt;CrossexPositionRiskLimit&gt;**](CrossexPositionRiskLimit.md) | Position-specific risk limits. An empty array indicates that no position-specific tiers apply. When tiers apply, the array contains one object with the position&#39;s &#x60;symbol&#x60; and its &#x60;tiers&#x60;. | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to API list]](../README.md#documentation-for-api-endpoints)

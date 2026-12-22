@@ -34,7 +34,7 @@ namespace Io.Gate.GateApi.Model
         /// Initializes a new instance of the <see cref="SubAccountCrossMarginBalance" /> class.
         /// </summary>
         /// <param name="uid">User ID.</param>
-        /// <param name="available">账户余额信息.</param>
+        /// <param name="available">Account balance information.</param>
         public SubAccountCrossMarginBalance(string uid = default(string), SubCrossMarginAccount available = default(SubCrossMarginAccount))
         {
             this.Uid = uid;
@@ -50,9 +50,9 @@ namespace Io.Gate.GateApi.Model
         public string Uid { get; set; }
 
         /// <summary>
-        /// 账户余额信息
+        /// Account balance information
         /// </summary>
-        /// <value>账户余额信息</value>
+        /// <value>Account balance information</value>
         [DataMember(Name="available")]
         
         public SubCrossMarginAccount Available { get; set; }

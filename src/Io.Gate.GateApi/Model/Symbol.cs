@@ -39,14 +39,14 @@ namespace Io.Gate.GateApi.Model
         /// Initializes a new instance of the <see cref="Symbol" /> class.
         /// </summary>
         /// <param name="symbol">Unique trading pair identifier in the format ExchangeType_BusinessType_Base_Counter. Stocks and ETFs use the market as ExchangeType (US/HK/KR/JP) and STOCK or ETF as the business type, for example US_STOCK_AAPL_USDT, HK_STOCK_00700_USDT, or US_ETF_SPY_USDT. (required).</param>
-        /// <param name="exchangeType">Exchange type (BINANCE / OKX / GATE / BYBIT / KRAKEN / HYPERLIQUID / DERIBIT / LIGHTER). Stocks and ETFs return the listing market (US / HK / KR / JP) (required).</param>
+        /// <param name="exchangeType">Trading venue (&#x60;BINANCE&#x60;, &#x60;OKX&#x60;, &#x60;GATE&#x60;, &#x60;BYBIT&#x60;, &#x60;KRAKEN&#x60;, &#x60;HYPERLIQUID&#x60;, &#x60;DERIBIT&#x60;, &#x60;LIGHTER&#x60;, or &#x60;ASTER&#x60;). For stocks and ETFs, returns the listing market (&#x60;US&#x60;, &#x60;HK&#x60;, &#x60;KR&#x60;, or &#x60;JP&#x60;). (required).</param>
         /// <param name="businessType">Business type (SPOT: spot / FUTURE: futures / MARGIN: margin / STOCK: stocks / ETF: exchange-traded funds) (required).</param>
-        /// <param name="state">Status (&#x60;live&#x60; running / &#x60;suspend&#x60; paused). (required).</param>
+        /// <param name="state">Trading status (&#x60;live&#x60;: active, &#x60;suspend&#x60;: suspended, &#x60;rebase&#x60;: contract position adjustment has started) (required).</param>
         /// <param name="minSize">Minimum order quantity (required).</param>
         /// <param name="minNotional">Minimum Order Value (required).</param>
         /// <param name="lotSize">Quantity Step (required).</param>
         /// <param name="tickSize">Price Step (required).</param>
-        /// <param name="maxNumOrders">maximumopen orderamount (required).</param>
+        /// <param name="maxNumOrders">Maximum number of open orders (required).</param>
         /// <param name="maxMarketSize">Maximum Market Order Quantity (required).</param>
         /// <param name="maxLimitSize">Maximum order quantity for limit orders. (required).</param>
         /// <param name="contractSize">Contract multiplier (deprecated; quantity is used uniformly) (required).</param>
@@ -100,9 +100,9 @@ namespace Io.Gate.GateApi.Model
         public string _Symbol { get; set; }
 
         /// <summary>
-        /// Exchange type (BINANCE / OKX / GATE / BYBIT / KRAKEN / HYPERLIQUID / DERIBIT / LIGHTER). Stocks and ETFs return the listing market (US / HK / KR / JP)
+        /// Trading venue (&#x60;BINANCE&#x60;, &#x60;OKX&#x60;, &#x60;GATE&#x60;, &#x60;BYBIT&#x60;, &#x60;KRAKEN&#x60;, &#x60;HYPERLIQUID&#x60;, &#x60;DERIBIT&#x60;, &#x60;LIGHTER&#x60;, or &#x60;ASTER&#x60;). For stocks and ETFs, returns the listing market (&#x60;US&#x60;, &#x60;HK&#x60;, &#x60;KR&#x60;, or &#x60;JP&#x60;).
         /// </summary>
-        /// <value>Exchange type (BINANCE / OKX / GATE / BYBIT / KRAKEN / HYPERLIQUID / DERIBIT / LIGHTER). Stocks and ETFs return the listing market (US / HK / KR / JP)</value>
+        /// <value>Trading venue (&#x60;BINANCE&#x60;, &#x60;OKX&#x60;, &#x60;GATE&#x60;, &#x60;BYBIT&#x60;, &#x60;KRAKEN&#x60;, &#x60;HYPERLIQUID&#x60;, &#x60;DERIBIT&#x60;, &#x60;LIGHTER&#x60;, or &#x60;ASTER&#x60;). For stocks and ETFs, returns the listing market (&#x60;US&#x60;, &#x60;HK&#x60;, &#x60;KR&#x60;, or &#x60;JP&#x60;).</value>
         [DataMember(Name="exchange_type")]
         
         public string ExchangeType { get; set; }
@@ -116,9 +116,9 @@ namespace Io.Gate.GateApi.Model
         public string BusinessType { get; set; }
 
         /// <summary>
-        /// Status (&#x60;live&#x60; running / &#x60;suspend&#x60; paused).
+        /// Trading status (&#x60;live&#x60;: active, &#x60;suspend&#x60;: suspended, &#x60;rebase&#x60;: contract position adjustment has started)
         /// </summary>
-        /// <value>Status (&#x60;live&#x60; running / &#x60;suspend&#x60; paused).</value>
+        /// <value>Trading status (&#x60;live&#x60;: active, &#x60;suspend&#x60;: suspended, &#x60;rebase&#x60;: contract position adjustment has started)</value>
         [DataMember(Name="state")]
         
         public string State { get; set; }
@@ -156,9 +156,9 @@ namespace Io.Gate.GateApi.Model
         public string TickSize { get; set; }
 
         /// <summary>
-        /// maximumopen orderamount
+        /// Maximum number of open orders
         /// </summary>
-        /// <value>maximumopen orderamount</value>
+        /// <value>Maximum number of open orders</value>
         [DataMember(Name="max_num_orders")]
         
         public string MaxNumOrders { get; set; }

@@ -36,15 +36,17 @@ namespace Io.Gate.GateApi.Model
         /// <param name="id">Fill ID.</param>
         /// <param name="createTime">Fill Time.</param>
         /// <param name="createTimeMs">Trade time, with millisecond precision to 3 decimal places.</param>
+        /// <param name="createTimeUs">Trade time as a Unix timestamp in microseconds. Returned only when the &#x60;timeUnit&#x60; request header is &#x60;microsecond&#x60;; otherwise omitted.</param>
         /// <param name="contract">Futures contract.</param>
         /// <param name="size">Trading size.</param>
         /// <param name="price">Trade price (quote currency).</param>
         /// <param name="isInternal">Deprecated.</param>
-        public FuturesTrade(long id = default(long), double createTime = default(double), double createTimeMs = default(double), string contract = default(string), string size = default(string), string price = default(string), bool isInternal = default(bool))
+        public FuturesTrade(long id = default(long), double createTime = default(double), double createTimeMs = default(double), long createTimeUs = default(long), string contract = default(string), string size = default(string), string price = default(string), bool isInternal = default(bool))
         {
             this.Id = id;
             this.CreateTime = createTime;
             this.CreateTimeMs = createTimeMs;
+            this.CreateTimeUs = createTimeUs;
             this.Contract = contract;
             this.Size = size;
             this.Price = price;
@@ -74,6 +76,14 @@ namespace Io.Gate.GateApi.Model
         [DataMember(Name="create_time_ms")]
         
         public double CreateTimeMs { get; set; }
+
+        /// <summary>
+        /// Trade time as a Unix timestamp in microseconds. Returned only when the &#x60;timeUnit&#x60; request header is &#x60;microsecond&#x60;; otherwise omitted
+        /// </summary>
+        /// <value>Trade time as a Unix timestamp in microseconds. Returned only when the &#x60;timeUnit&#x60; request header is &#x60;microsecond&#x60;; otherwise omitted</value>
+        [DataMember(Name="create_time_us")]
+        
+        public long CreateTimeUs { get; set; }
 
         /// <summary>
         /// Futures contract
@@ -118,6 +128,7 @@ namespace Io.Gate.GateApi.Model
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  CreateTime: ").Append(CreateTime).Append("\n");
             sb.Append("  CreateTimeMs: ").Append(CreateTimeMs).Append("\n");
+            sb.Append("  CreateTimeUs: ").Append(CreateTimeUs).Append("\n");
             sb.Append("  Contract: ").Append(Contract).Append("\n");
             sb.Append("  Size: ").Append(Size).Append("\n");
             sb.Append("  Price: ").Append(Price).Append("\n");
@@ -169,6 +180,10 @@ namespace Io.Gate.GateApi.Model
                     this.CreateTimeMs.Equals(input.CreateTimeMs)
                 ) && 
                 (
+                    this.CreateTimeUs == input.CreateTimeUs ||
+                    this.CreateTimeUs.Equals(input.CreateTimeUs)
+                ) && 
+                (
                     this.Contract == input.Contract ||
                     (this.Contract != null &&
                     this.Contract.Equals(input.Contract))
@@ -201,6 +216,7 @@ namespace Io.Gate.GateApi.Model
                 hashCode = hashCode * 59 + this.Id.GetHashCode();
                 hashCode = hashCode * 59 + this.CreateTime.GetHashCode();
                 hashCode = hashCode * 59 + this.CreateTimeMs.GetHashCode();
+                hashCode = hashCode * 59 + this.CreateTimeUs.GetHashCode();
                 if (this.Contract != null)
                     hashCode = hashCode * 59 + this.Contract.GetHashCode();
                 if (this.Size != null)

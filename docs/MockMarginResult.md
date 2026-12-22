@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** | Position combination type &#x60;original_position&#x60; - Original position &#x60;long_delta_original_position&#x60; - Positive delta + Original position &#x60;short_delta_original_position&#x60; - Negative delta + Original position | [optional] 
 **ProfitLossRanges** | [**List&lt;ProfitLossRange&gt;**](ProfitLossRange.md) | Results of 33 stress scenarios for MR1 | [optional] 
-**MaxLoss** | [**ProfitLossRange**](.md) | 最大损失 | [optional] 
+**MaxLoss** | [**ProfitLossRange**](.md) | Maximum loss | [optional] 
 **Mr1** | **string** | Stress testing | [optional] 
 **Mr2** | **string** | Basis spread risk | [optional] 
 **Mr3** | **string** | Volatility spread risk | [optional] 

@@ -31,7 +31,7 @@ namespace Io.Gate.GateApi.Api
         /// Query all currency information
         /// </summary>
         /// <remarks>
-        /// When a currency is associated with multiple blockchains, use &#x60;chains&#x60; to view information about each chain, such as deposit and withdrawal status and chain identifiers.
+        /// &#x60;chains&#x60; lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>List&lt;Currency&gt;</returns>
@@ -41,7 +41,7 @@ namespace Io.Gate.GateApi.Api
         /// Query all currency information
         /// </summary>
         /// <remarks>
-        /// When a currency is associated with multiple blockchains, use &#x60;chains&#x60; to view information about each chain, such as deposit and withdrawal status and chain identifiers.
+        /// &#x60;chains&#x60; lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of List&lt;Currency&gt;</returns>
@@ -50,7 +50,7 @@ namespace Io.Gate.GateApi.Api
         /// Query single currency information
         /// </summary>
         /// <remarks>
-        /// 
+        /// &#x60;chains&#x60; lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Currency name</param>
@@ -61,7 +61,7 @@ namespace Io.Gate.GateApi.Api
         /// Query single currency information
         /// </summary>
         /// <remarks>
-        /// 
+        /// &#x60;chains&#x60; lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Currency name</param>
@@ -346,7 +346,7 @@ namespace Io.Gate.GateApi.Api
         /// Batch place orders
         /// </summary>
         /// <remarks>
-        /// Batch order requirements:  1. Custom order field &#x60;text&#x60; must be specified 2. Up to 4 currency pairs per request, with up to 10 orders per currency pair 3. Spot orders and margin orders cannot be mixed; all &#x60;account&#x60; fields in the same request must be identical
+        /// Batch order requirements:  1. Set the custom order field &#x60;text&#x60; for every order. 2. Submit at most four currency pairs per request and ten orders per currency pair. 3. Use the same &#x60;account&#x60; for all orders in the request. Spot and margin orders cannot be combined.  Batch order placement does not support &#x60;rpi_taker_access&#x60;.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="order"></param>
@@ -358,7 +358,7 @@ namespace Io.Gate.GateApi.Api
         /// Batch place orders
         /// </summary>
         /// <remarks>
-        /// Batch order requirements:  1. Custom order field &#x60;text&#x60; must be specified 2. Up to 4 currency pairs per request, with up to 10 orders per currency pair 3. Spot orders and margin orders cannot be mixed; all &#x60;account&#x60; fields in the same request must be identical
+        /// Batch order requirements:  1. Set the custom order field &#x60;text&#x60; for every order. 2. Submit at most four currency pairs per request and ten orders per currency pair. 3. Use the same &#x60;account&#x60; for all orders in the request. Spot and margin orders cannot be combined.  Batch order placement does not support &#x60;rpi_taker_access&#x60;.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="order"></param>
@@ -419,7 +419,7 @@ namespace Io.Gate.GateApi.Api
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currencyPair">Query by specified currency pair. Required for open orders, optional for filled orders</param>
-        /// <param name="status">List orders based on status  &#x60;open&#x60; - order is waiting to be filled &#x60;finished&#x60; - order has been filled or cancelled </param>
+        /// <param name="status">List orders based on status  &#x60;open&#x60; - order is waiting to be filled &#x60;finished&#x60; - order has been filled or cancelled</param>
         /// <param name="page">Page number (optional, default to 1)</param>
         /// <param name="limit">Maximum number of records to be returned. If &#x60;status&#x60; is &#x60;open&#x60;, maximum of &#x60;limit&#x60; is 100 (optional, default to 100)</param>
         /// <param name="account">Specify query account (optional)</param>
@@ -437,7 +437,7 @@ namespace Io.Gate.GateApi.Api
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currencyPair">Query by specified currency pair. Required for open orders, optional for filled orders</param>
-        /// <param name="status">List orders based on status  &#x60;open&#x60; - order is waiting to be filled &#x60;finished&#x60; - order has been filled or cancelled </param>
+        /// <param name="status">List orders based on status  &#x60;open&#x60; - order is waiting to be filled &#x60;finished&#x60; - order has been filled or cancelled</param>
         /// <param name="page">Page number (optional, default to 1)</param>
         /// <param name="limit">Maximum number of records to be returned. If &#x60;status&#x60; is &#x60;open&#x60;, maximum of &#x60;limit&#x60; is 100 (optional, default to 100)</param>
         /// <param name="account">Specify query account (optional)</param>
@@ -453,10 +453,10 @@ namespace Io.Gate.GateApi.Api
         /// Supports placing orders from spot, margin, leveraged, and cross-margin accounts. Use the &#x60;account&#x60; field to select the account type. The default is &#x60;spot&#x60;, which places an order from the spot account. For a &#x60;unified&#x60; account, orders use the unified account by default.  When trading with a margin account by setting &#x60;account&#x60; to &#x60;margin&#x60;, you can set &#x60;auto_borrow&#x60; to &#x60;true&#x60;. If the account balance is insufficient, the system automatically calls &#x60;POST /margin/uni/loans&#x60; to borrow the shortfall. Whether assets received from a filled margin order are automatically used to repay an isolated-margin loan depends on the automatic repayment setting of the user&#39;s isolated-margin **account**. Use &#x60;/margin/auto_repay&#x60; to query or update this account-level automatic repayment setting.  When trading with a unified account by setting &#x60;account&#x60; to &#x60;unified&#x60;, &#x60;auto_borrow&#x60; can likewise be enabled to borrow any shortfall. Unlike an isolated-margin account, whether a unified-account order repays automatically depends on the order&#39;s &#x60;auto_repay&#x60; setting. This setting applies only to the current order, so only assets received when that order is filled are used to repay the cross-margin loan. Unified-account orders currently support enabling both &#x60;auto_borrow&#x60; and &#x60;auto_repay&#x60;.  Automatic repayment is triggered when the order finishes, that is, when &#x60;status&#x60; becomes &#x60;cancelled&#x60; or &#x60;closed&#x60;.  **Order status**  A resting order remains &#x60;open&#x60; until its entire quantity is filled. Once fully filled, the order finishes and its status becomes &#x60;closed&#x60;. If the order is cancelled before being fully filled, its status becomes &#x60;cancelled&#x60; regardless of whether it was partially filled.  **Iceberg orders**  Use &#x60;iceberg&#x60; to set the displayed quantity of an iceberg order. Fully hidden orders are not supported. Note that fills against the hidden portion are charged at the taker fee rate.  **Self-trade prevention**  Set &#x60;stp_act&#x60; to select the self-trade prevention action.  **Unified market**  A unified market supports matching orders that use different quote currencies. Specify the actual quote currency through &#x60;trade_quote&#x60;. For example, the BTC_USD market can match orders quoted in USDC, RLUSD, and other supported quote currencies. Query &#x60;GET /spot/currency_pairs&#x60; for the quote currencies supported by each unified market.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="order"></param>
+        /// <param name="createSpotOrder"></param>
         /// <param name="xGateExptime">Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)</param>
         /// <returns>Order</returns>
-        Order CreateOrder (Order order, string xGateExptime = default(string));
+        Order CreateOrder (CreateSpotOrder createSpotOrder, string xGateExptime = default(string));
 
         /// <summary>
         /// Create order
@@ -465,10 +465,10 @@ namespace Io.Gate.GateApi.Api
         /// Supports placing orders from spot, margin, leveraged, and cross-margin accounts. Use the &#x60;account&#x60; field to select the account type. The default is &#x60;spot&#x60;, which places an order from the spot account. For a &#x60;unified&#x60; account, orders use the unified account by default.  When trading with a margin account by setting &#x60;account&#x60; to &#x60;margin&#x60;, you can set &#x60;auto_borrow&#x60; to &#x60;true&#x60;. If the account balance is insufficient, the system automatically calls &#x60;POST /margin/uni/loans&#x60; to borrow the shortfall. Whether assets received from a filled margin order are automatically used to repay an isolated-margin loan depends on the automatic repayment setting of the user&#39;s isolated-margin **account**. Use &#x60;/margin/auto_repay&#x60; to query or update this account-level automatic repayment setting.  When trading with a unified account by setting &#x60;account&#x60; to &#x60;unified&#x60;, &#x60;auto_borrow&#x60; can likewise be enabled to borrow any shortfall. Unlike an isolated-margin account, whether a unified-account order repays automatically depends on the order&#39;s &#x60;auto_repay&#x60; setting. This setting applies only to the current order, so only assets received when that order is filled are used to repay the cross-margin loan. Unified-account orders currently support enabling both &#x60;auto_borrow&#x60; and &#x60;auto_repay&#x60;.  Automatic repayment is triggered when the order finishes, that is, when &#x60;status&#x60; becomes &#x60;cancelled&#x60; or &#x60;closed&#x60;.  **Order status**  A resting order remains &#x60;open&#x60; until its entire quantity is filled. Once fully filled, the order finishes and its status becomes &#x60;closed&#x60;. If the order is cancelled before being fully filled, its status becomes &#x60;cancelled&#x60; regardless of whether it was partially filled.  **Iceberg orders**  Use &#x60;iceberg&#x60; to set the displayed quantity of an iceberg order. Fully hidden orders are not supported. Note that fills against the hidden portion are charged at the taker fee rate.  **Self-trade prevention**  Set &#x60;stp_act&#x60; to select the self-trade prevention action.  **Unified market**  A unified market supports matching orders that use different quote currencies. Specify the actual quote currency through &#x60;trade_quote&#x60;. For example, the BTC_USD market can match orders quoted in USDC, RLUSD, and other supported quote currencies. Query &#x60;GET /spot/currency_pairs&#x60; for the quote currencies supported by each unified market.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="order"></param>
+        /// <param name="createSpotOrder"></param>
         /// <param name="xGateExptime">Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)</param>
         /// <returns>ApiResponse of Order</returns>
-        ApiResponse<Order> CreateOrderWithHttpInfo (Order order, string xGateExptime = default(string));
+        ApiResponse<Order> CreateOrderWithHttpInfo (CreateSpotOrder createSpotOrder, string xGateExptime = default(string));
         /// <summary>
         /// Cancel &#x60;open&#x60; orders in bulk, optionally filtered by currency pair
         /// </summary>
@@ -974,7 +974,7 @@ namespace Io.Gate.GateApi.Api
         /// Query all currency information
         /// </summary>
         /// <remarks>
-        /// When a currency is associated with multiple blockchains, use &#x60;chains&#x60; to view information about each chain, such as deposit and withdrawal status and chain identifiers.
+        /// &#x60;chains&#x60; lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of List&lt;Currency&gt;</returns>
@@ -984,7 +984,7 @@ namespace Io.Gate.GateApi.Api
         /// Query all currency information
         /// </summary>
         /// <remarks>
-        /// When a currency is associated with multiple blockchains, use &#x60;chains&#x60; to view information about each chain, such as deposit and withdrawal status and chain identifiers.
+        /// &#x60;chains&#x60; lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of ApiResponse (List&lt;Currency&gt;)</returns>
@@ -993,7 +993,7 @@ namespace Io.Gate.GateApi.Api
         /// Query single currency information
         /// </summary>
         /// <remarks>
-        /// 
+        /// &#x60;chains&#x60; lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Currency name</param>
@@ -1004,7 +1004,7 @@ namespace Io.Gate.GateApi.Api
         /// Query single currency information
         /// </summary>
         /// <remarks>
-        /// 
+        /// &#x60;chains&#x60; lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Currency name</param>
@@ -1289,7 +1289,7 @@ namespace Io.Gate.GateApi.Api
         /// Batch place orders
         /// </summary>
         /// <remarks>
-        /// Batch order requirements:  1. Custom order field &#x60;text&#x60; must be specified 2. Up to 4 currency pairs per request, with up to 10 orders per currency pair 3. Spot orders and margin orders cannot be mixed; all &#x60;account&#x60; fields in the same request must be identical
+        /// Batch order requirements:  1. Set the custom order field &#x60;text&#x60; for every order. 2. Submit at most four currency pairs per request and ten orders per currency pair. 3. Use the same &#x60;account&#x60; for all orders in the request. Spot and margin orders cannot be combined.  Batch order placement does not support &#x60;rpi_taker_access&#x60;.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="order"></param>
@@ -1301,7 +1301,7 @@ namespace Io.Gate.GateApi.Api
         /// Batch place orders
         /// </summary>
         /// <remarks>
-        /// Batch order requirements:  1. Custom order field &#x60;text&#x60; must be specified 2. Up to 4 currency pairs per request, with up to 10 orders per currency pair 3. Spot orders and margin orders cannot be mixed; all &#x60;account&#x60; fields in the same request must be identical
+        /// Batch order requirements:  1. Set the custom order field &#x60;text&#x60; for every order. 2. Submit at most four currency pairs per request and ten orders per currency pair. 3. Use the same &#x60;account&#x60; for all orders in the request. Spot and margin orders cannot be combined.  Batch order placement does not support &#x60;rpi_taker_access&#x60;.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="order"></param>
@@ -1362,7 +1362,7 @@ namespace Io.Gate.GateApi.Api
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currencyPair">Query by specified currency pair. Required for open orders, optional for filled orders</param>
-        /// <param name="status">List orders based on status  &#x60;open&#x60; - order is waiting to be filled &#x60;finished&#x60; - order has been filled or cancelled </param>
+        /// <param name="status">List orders based on status  &#x60;open&#x60; - order is waiting to be filled &#x60;finished&#x60; - order has been filled or cancelled</param>
         /// <param name="page">Page number (optional, default to 1)</param>
         /// <param name="limit">Maximum number of records to be returned. If &#x60;status&#x60; is &#x60;open&#x60;, maximum of &#x60;limit&#x60; is 100 (optional, default to 100)</param>
         /// <param name="account">Specify query account (optional)</param>
@@ -1380,7 +1380,7 @@ namespace Io.Gate.GateApi.Api
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currencyPair">Query by specified currency pair. Required for open orders, optional for filled orders</param>
-        /// <param name="status">List orders based on status  &#x60;open&#x60; - order is waiting to be filled &#x60;finished&#x60; - order has been filled or cancelled </param>
+        /// <param name="status">List orders based on status  &#x60;open&#x60; - order is waiting to be filled &#x60;finished&#x60; - order has been filled or cancelled</param>
         /// <param name="page">Page number (optional, default to 1)</param>
         /// <param name="limit">Maximum number of records to be returned. If &#x60;status&#x60; is &#x60;open&#x60;, maximum of &#x60;limit&#x60; is 100 (optional, default to 100)</param>
         /// <param name="account">Specify query account (optional)</param>
@@ -1396,10 +1396,10 @@ namespace Io.Gate.GateApi.Api
         /// Supports placing orders from spot, margin, leveraged, and cross-margin accounts. Use the &#x60;account&#x60; field to select the account type. The default is &#x60;spot&#x60;, which places an order from the spot account. For a &#x60;unified&#x60; account, orders use the unified account by default.  When trading with a margin account by setting &#x60;account&#x60; to &#x60;margin&#x60;, you can set &#x60;auto_borrow&#x60; to &#x60;true&#x60;. If the account balance is insufficient, the system automatically calls &#x60;POST /margin/uni/loans&#x60; to borrow the shortfall. Whether assets received from a filled margin order are automatically used to repay an isolated-margin loan depends on the automatic repayment setting of the user&#39;s isolated-margin **account**. Use &#x60;/margin/auto_repay&#x60; to query or update this account-level automatic repayment setting.  When trading with a unified account by setting &#x60;account&#x60; to &#x60;unified&#x60;, &#x60;auto_borrow&#x60; can likewise be enabled to borrow any shortfall. Unlike an isolated-margin account, whether a unified-account order repays automatically depends on the order&#39;s &#x60;auto_repay&#x60; setting. This setting applies only to the current order, so only assets received when that order is filled are used to repay the cross-margin loan. Unified-account orders currently support enabling both &#x60;auto_borrow&#x60; and &#x60;auto_repay&#x60;.  Automatic repayment is triggered when the order finishes, that is, when &#x60;status&#x60; becomes &#x60;cancelled&#x60; or &#x60;closed&#x60;.  **Order status**  A resting order remains &#x60;open&#x60; until its entire quantity is filled. Once fully filled, the order finishes and its status becomes &#x60;closed&#x60;. If the order is cancelled before being fully filled, its status becomes &#x60;cancelled&#x60; regardless of whether it was partially filled.  **Iceberg orders**  Use &#x60;iceberg&#x60; to set the displayed quantity of an iceberg order. Fully hidden orders are not supported. Note that fills against the hidden portion are charged at the taker fee rate.  **Self-trade prevention**  Set &#x60;stp_act&#x60; to select the self-trade prevention action.  **Unified market**  A unified market supports matching orders that use different quote currencies. Specify the actual quote currency through &#x60;trade_quote&#x60;. For example, the BTC_USD market can match orders quoted in USDC, RLUSD, and other supported quote currencies. Query &#x60;GET /spot/currency_pairs&#x60; for the quote currencies supported by each unified market.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="order"></param>
+        /// <param name="createSpotOrder"></param>
         /// <param name="xGateExptime">Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)</param>
         /// <returns>Task of Order</returns>
-        Task<Order> CreateOrderAsync (Order order, string xGateExptime = default(string));
+        Task<Order> CreateOrderAsync (CreateSpotOrder createSpotOrder, string xGateExptime = default(string));
 
         /// <summary>
         /// Create order
@@ -1408,10 +1408,10 @@ namespace Io.Gate.GateApi.Api
         /// Supports placing orders from spot, margin, leveraged, and cross-margin accounts. Use the &#x60;account&#x60; field to select the account type. The default is &#x60;spot&#x60;, which places an order from the spot account. For a &#x60;unified&#x60; account, orders use the unified account by default.  When trading with a margin account by setting &#x60;account&#x60; to &#x60;margin&#x60;, you can set &#x60;auto_borrow&#x60; to &#x60;true&#x60;. If the account balance is insufficient, the system automatically calls &#x60;POST /margin/uni/loans&#x60; to borrow the shortfall. Whether assets received from a filled margin order are automatically used to repay an isolated-margin loan depends on the automatic repayment setting of the user&#39;s isolated-margin **account**. Use &#x60;/margin/auto_repay&#x60; to query or update this account-level automatic repayment setting.  When trading with a unified account by setting &#x60;account&#x60; to &#x60;unified&#x60;, &#x60;auto_borrow&#x60; can likewise be enabled to borrow any shortfall. Unlike an isolated-margin account, whether a unified-account order repays automatically depends on the order&#39;s &#x60;auto_repay&#x60; setting. This setting applies only to the current order, so only assets received when that order is filled are used to repay the cross-margin loan. Unified-account orders currently support enabling both &#x60;auto_borrow&#x60; and &#x60;auto_repay&#x60;.  Automatic repayment is triggered when the order finishes, that is, when &#x60;status&#x60; becomes &#x60;cancelled&#x60; or &#x60;closed&#x60;.  **Order status**  A resting order remains &#x60;open&#x60; until its entire quantity is filled. Once fully filled, the order finishes and its status becomes &#x60;closed&#x60;. If the order is cancelled before being fully filled, its status becomes &#x60;cancelled&#x60; regardless of whether it was partially filled.  **Iceberg orders**  Use &#x60;iceberg&#x60; to set the displayed quantity of an iceberg order. Fully hidden orders are not supported. Note that fills against the hidden portion are charged at the taker fee rate.  **Self-trade prevention**  Set &#x60;stp_act&#x60; to select the self-trade prevention action.  **Unified market**  A unified market supports matching orders that use different quote currencies. Specify the actual quote currency through &#x60;trade_quote&#x60;. For example, the BTC_USD market can match orders quoted in USDC, RLUSD, and other supported quote currencies. Query &#x60;GET /spot/currency_pairs&#x60; for the quote currencies supported by each unified market.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="order"></param>
+        /// <param name="createSpotOrder"></param>
         /// <param name="xGateExptime">Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)</param>
         /// <returns>Task of ApiResponse (Order)</returns>
-        Task<ApiResponse<Order>> CreateOrderAsyncWithHttpInfo (Order order, string xGateExptime = default(string));
+        Task<ApiResponse<Order>> CreateOrderAsyncWithHttpInfo (CreateSpotOrder createSpotOrder, string xGateExptime = default(string));
         /// <summary>
         /// Cancel &#x60;open&#x60; orders in bulk, optionally filtered by currency pair
         /// </summary>
@@ -2025,7 +2025,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query all currency information When a currency is associated with multiple blockchains, use &#x60;chains&#x60; to view information about each chain, such as deposit and withdrawal status and chain identifiers.
+        /// Query all currency information &#x60;chains&#x60; lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>List&lt;Currency&gt;</returns>
@@ -2036,7 +2036,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query all currency information When a currency is associated with multiple blockchains, use &#x60;chains&#x60; to view information about each chain, such as deposit and withdrawal status and chain identifiers.
+        /// Query all currency information &#x60;chains&#x60; lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of List&lt;Currency&gt;</returns>
@@ -2073,7 +2073,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query all currency information When a currency is associated with multiple blockchains, use &#x60;chains&#x60; to view information about each chain, such as deposit and withdrawal status and chain identifiers.
+        /// Query all currency information &#x60;chains&#x60; lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of List&lt;Currency&gt;</returns>
@@ -2085,7 +2085,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query all currency information When a currency is associated with multiple blockchains, use &#x60;chains&#x60; to view information about each chain, such as deposit and withdrawal status and chain identifiers.
+        /// Query all currency information &#x60;chains&#x60; lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Task of ApiResponse (List&lt;Currency&gt;)</returns>
@@ -2124,7 +2124,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query single currency information 
+        /// Query single currency information &#x60;chains&#x60; lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Currency name</param>
@@ -2136,7 +2136,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query single currency information 
+        /// Query single currency information &#x60;chains&#x60; lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Currency name</param>
@@ -2179,7 +2179,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query single currency information 
+        /// Query single currency information &#x60;chains&#x60; lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Currency name</param>
@@ -2192,7 +2192,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query single currency information 
+        /// Query single currency information &#x60;chains&#x60; lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [&#x60;GET /wallet/currency_chains&#x60;](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currency">Currency name</param>
@@ -3750,7 +3750,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Batch place orders Batch order requirements:  1. Custom order field &#x60;text&#x60; must be specified 2. Up to 4 currency pairs per request, with up to 10 orders per currency pair 3. Spot orders and margin orders cannot be mixed; all &#x60;account&#x60; fields in the same request must be identical
+        /// Batch place orders Batch order requirements:  1. Set the custom order field &#x60;text&#x60; for every order. 2. Submit at most four currency pairs per request and ten orders per currency pair. 3. Use the same &#x60;account&#x60; for all orders in the request. Spot and margin orders cannot be combined.  Batch order placement does not support &#x60;rpi_taker_access&#x60;.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="order"></param>
@@ -3763,7 +3763,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Batch place orders Batch order requirements:  1. Custom order field &#x60;text&#x60; must be specified 2. Up to 4 currency pairs per request, with up to 10 orders per currency pair 3. Spot orders and margin orders cannot be mixed; all &#x60;account&#x60; fields in the same request must be identical
+        /// Batch place orders Batch order requirements:  1. Set the custom order field &#x60;text&#x60; for every order. 2. Submit at most four currency pairs per request and ten orders per currency pair. 3. Use the same &#x60;account&#x60; for all orders in the request. Spot and margin orders cannot be combined.  Batch order placement does not support &#x60;rpi_taker_access&#x60;.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="order"></param>
@@ -3814,7 +3814,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Batch place orders Batch order requirements:  1. Custom order field &#x60;text&#x60; must be specified 2. Up to 4 currency pairs per request, with up to 10 orders per currency pair 3. Spot orders and margin orders cannot be mixed; all &#x60;account&#x60; fields in the same request must be identical
+        /// Batch place orders Batch order requirements:  1. Set the custom order field &#x60;text&#x60; for every order. 2. Submit at most four currency pairs per request and ten orders per currency pair. 3. Use the same &#x60;account&#x60; for all orders in the request. Spot and margin orders cannot be combined.  Batch order placement does not support &#x60;rpi_taker_access&#x60;.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="order"></param>
@@ -3828,7 +3828,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Batch place orders Batch order requirements:  1. Custom order field &#x60;text&#x60; must be specified 2. Up to 4 currency pairs per request, with up to 10 orders per currency pair 3. Spot orders and margin orders cannot be mixed; all &#x60;account&#x60; fields in the same request must be identical
+        /// Batch place orders Batch order requirements:  1. Set the custom order field &#x60;text&#x60; for every order. 2. Submit at most four currency pairs per request and ten orders per currency pair. 3. Use the same &#x60;account&#x60; for all orders in the request. Spot and margin orders cannot be combined.  Batch order placement does not support &#x60;rpi_taker_access&#x60;.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="order"></param>
@@ -4143,7 +4143,7 @@ namespace Io.Gate.GateApi.Api
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currencyPair">Query by specified currency pair. Required for open orders, optional for filled orders</param>
-        /// <param name="status">List orders based on status  &#x60;open&#x60; - order is waiting to be filled &#x60;finished&#x60; - order has been filled or cancelled </param>
+        /// <param name="status">List orders based on status  &#x60;open&#x60; - order is waiting to be filled &#x60;finished&#x60; - order has been filled or cancelled</param>
         /// <param name="page">Page number (optional, default to 1)</param>
         /// <param name="limit">Maximum number of records to be returned. If &#x60;status&#x60; is &#x60;open&#x60;, maximum of &#x60;limit&#x60; is 100 (optional, default to 100)</param>
         /// <param name="account">Specify query account (optional)</param>
@@ -4162,7 +4162,7 @@ namespace Io.Gate.GateApi.Api
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currencyPair">Query by specified currency pair. Required for open orders, optional for filled orders</param>
-        /// <param name="status">List orders based on status  &#x60;open&#x60; - order is waiting to be filled &#x60;finished&#x60; - order has been filled or cancelled </param>
+        /// <param name="status">List orders based on status  &#x60;open&#x60; - order is waiting to be filled &#x60;finished&#x60; - order has been filled or cancelled</param>
         /// <param name="page">Page number (optional, default to 1)</param>
         /// <param name="limit">Maximum number of records to be returned. If &#x60;status&#x60; is &#x60;open&#x60;, maximum of &#x60;limit&#x60; is 100 (optional, default to 100)</param>
         /// <param name="account">Specify query account (optional)</param>
@@ -4243,7 +4243,7 @@ namespace Io.Gate.GateApi.Api
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currencyPair">Query by specified currency pair. Required for open orders, optional for filled orders</param>
-        /// <param name="status">List orders based on status  &#x60;open&#x60; - order is waiting to be filled &#x60;finished&#x60; - order has been filled or cancelled </param>
+        /// <param name="status">List orders based on status  &#x60;open&#x60; - order is waiting to be filled &#x60;finished&#x60; - order has been filled or cancelled</param>
         /// <param name="page">Page number (optional, default to 1)</param>
         /// <param name="limit">Maximum number of records to be returned. If &#x60;status&#x60; is &#x60;open&#x60;, maximum of &#x60;limit&#x60; is 100 (optional, default to 100)</param>
         /// <param name="account">Specify query account (optional)</param>
@@ -4263,7 +4263,7 @@ namespace Io.Gate.GateApi.Api
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="currencyPair">Query by specified currency pair. Required for open orders, optional for filled orders</param>
-        /// <param name="status">List orders based on status  &#x60;open&#x60; - order is waiting to be filled &#x60;finished&#x60; - order has been filled or cancelled </param>
+        /// <param name="status">List orders based on status  &#x60;open&#x60; - order is waiting to be filled &#x60;finished&#x60; - order has been filled or cancelled</param>
         /// <param name="page">Page number (optional, default to 1)</param>
         /// <param name="limit">Maximum number of records to be returned. If &#x60;status&#x60; is &#x60;open&#x60;, maximum of &#x60;limit&#x60; is 100 (optional, default to 100)</param>
         /// <param name="account">Specify query account (optional)</param>
@@ -4345,12 +4345,12 @@ namespace Io.Gate.GateApi.Api
         /// Create order Supports placing orders from spot, margin, leveraged, and cross-margin accounts. Use the &#x60;account&#x60; field to select the account type. The default is &#x60;spot&#x60;, which places an order from the spot account. For a &#x60;unified&#x60; account, orders use the unified account by default.  When trading with a margin account by setting &#x60;account&#x60; to &#x60;margin&#x60;, you can set &#x60;auto_borrow&#x60; to &#x60;true&#x60;. If the account balance is insufficient, the system automatically calls &#x60;POST /margin/uni/loans&#x60; to borrow the shortfall. Whether assets received from a filled margin order are automatically used to repay an isolated-margin loan depends on the automatic repayment setting of the user&#39;s isolated-margin **account**. Use &#x60;/margin/auto_repay&#x60; to query or update this account-level automatic repayment setting.  When trading with a unified account by setting &#x60;account&#x60; to &#x60;unified&#x60;, &#x60;auto_borrow&#x60; can likewise be enabled to borrow any shortfall. Unlike an isolated-margin account, whether a unified-account order repays automatically depends on the order&#39;s &#x60;auto_repay&#x60; setting. This setting applies only to the current order, so only assets received when that order is filled are used to repay the cross-margin loan. Unified-account orders currently support enabling both &#x60;auto_borrow&#x60; and &#x60;auto_repay&#x60;.  Automatic repayment is triggered when the order finishes, that is, when &#x60;status&#x60; becomes &#x60;cancelled&#x60; or &#x60;closed&#x60;.  **Order status**  A resting order remains &#x60;open&#x60; until its entire quantity is filled. Once fully filled, the order finishes and its status becomes &#x60;closed&#x60;. If the order is cancelled before being fully filled, its status becomes &#x60;cancelled&#x60; regardless of whether it was partially filled.  **Iceberg orders**  Use &#x60;iceberg&#x60; to set the displayed quantity of an iceberg order. Fully hidden orders are not supported. Note that fills against the hidden portion are charged at the taker fee rate.  **Self-trade prevention**  Set &#x60;stp_act&#x60; to select the self-trade prevention action.  **Unified market**  A unified market supports matching orders that use different quote currencies. Specify the actual quote currency through &#x60;trade_quote&#x60;. For example, the BTC_USD market can match orders quoted in USDC, RLUSD, and other supported quote currencies. Query &#x60;GET /spot/currency_pairs&#x60; for the quote currencies supported by each unified market.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="order"></param>
+        /// <param name="createSpotOrder"></param>
         /// <param name="xGateExptime">Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)</param>
         /// <returns>Order</returns>
-        public Order CreateOrder (Order order, string xGateExptime = default(string))
+        public Order CreateOrder (CreateSpotOrder createSpotOrder, string xGateExptime = default(string))
         {
-             ApiResponse<Order> localVarResponse = CreateOrderWithHttpInfo(order, xGateExptime);
+             ApiResponse<Order> localVarResponse = CreateOrderWithHttpInfo(createSpotOrder, xGateExptime);
              return localVarResponse.Data;
         }
 
@@ -4358,14 +4358,14 @@ namespace Io.Gate.GateApi.Api
         /// Create order Supports placing orders from spot, margin, leveraged, and cross-margin accounts. Use the &#x60;account&#x60; field to select the account type. The default is &#x60;spot&#x60;, which places an order from the spot account. For a &#x60;unified&#x60; account, orders use the unified account by default.  When trading with a margin account by setting &#x60;account&#x60; to &#x60;margin&#x60;, you can set &#x60;auto_borrow&#x60; to &#x60;true&#x60;. If the account balance is insufficient, the system automatically calls &#x60;POST /margin/uni/loans&#x60; to borrow the shortfall. Whether assets received from a filled margin order are automatically used to repay an isolated-margin loan depends on the automatic repayment setting of the user&#39;s isolated-margin **account**. Use &#x60;/margin/auto_repay&#x60; to query or update this account-level automatic repayment setting.  When trading with a unified account by setting &#x60;account&#x60; to &#x60;unified&#x60;, &#x60;auto_borrow&#x60; can likewise be enabled to borrow any shortfall. Unlike an isolated-margin account, whether a unified-account order repays automatically depends on the order&#39;s &#x60;auto_repay&#x60; setting. This setting applies only to the current order, so only assets received when that order is filled are used to repay the cross-margin loan. Unified-account orders currently support enabling both &#x60;auto_borrow&#x60; and &#x60;auto_repay&#x60;.  Automatic repayment is triggered when the order finishes, that is, when &#x60;status&#x60; becomes &#x60;cancelled&#x60; or &#x60;closed&#x60;.  **Order status**  A resting order remains &#x60;open&#x60; until its entire quantity is filled. Once fully filled, the order finishes and its status becomes &#x60;closed&#x60;. If the order is cancelled before being fully filled, its status becomes &#x60;cancelled&#x60; regardless of whether it was partially filled.  **Iceberg orders**  Use &#x60;iceberg&#x60; to set the displayed quantity of an iceberg order. Fully hidden orders are not supported. Note that fills against the hidden portion are charged at the taker fee rate.  **Self-trade prevention**  Set &#x60;stp_act&#x60; to select the self-trade prevention action.  **Unified market**  A unified market supports matching orders that use different quote currencies. Specify the actual quote currency through &#x60;trade_quote&#x60;. For example, the BTC_USD market can match orders quoted in USDC, RLUSD, and other supported quote currencies. Query &#x60;GET /spot/currency_pairs&#x60; for the quote currencies supported by each unified market.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="order"></param>
+        /// <param name="createSpotOrder"></param>
         /// <param name="xGateExptime">Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)</param>
         /// <returns>ApiResponse of Order</returns>
-        public ApiResponse<Order> CreateOrderWithHttpInfo (Order order, string xGateExptime = default(string))
+        public ApiResponse<Order> CreateOrderWithHttpInfo (CreateSpotOrder createSpotOrder, string xGateExptime = default(string))
         {
-            // verify the required parameter 'order' is set
-            if (order == null)
-                throw new ApiException(400, "Missing required parameter 'order' when calling SpotApi->CreateOrder");
+            // verify the required parameter 'createSpotOrder' is set
+            if (createSpotOrder == null)
+                throw new ApiException(400, "Missing required parameter 'createSpotOrder' when calling SpotApi->CreateOrder");
 
             RequestOptions localVarRequestOptions = new RequestOptions();
 
@@ -4388,7 +4388,7 @@ namespace Io.Gate.GateApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("x-gate-exptime", ClientUtils.ParameterToString(xGateExptime)); // header parameter
             }
-            localVarRequestOptions.Data = order;
+            localVarRequestOptions.Data = createSpotOrder;
 
             // authentication (apiv4) required
             localVarRequestOptions.RequireApiV4Auth = true;
@@ -4409,12 +4409,12 @@ namespace Io.Gate.GateApi.Api
         /// Create order Supports placing orders from spot, margin, leveraged, and cross-margin accounts. Use the &#x60;account&#x60; field to select the account type. The default is &#x60;spot&#x60;, which places an order from the spot account. For a &#x60;unified&#x60; account, orders use the unified account by default.  When trading with a margin account by setting &#x60;account&#x60; to &#x60;margin&#x60;, you can set &#x60;auto_borrow&#x60; to &#x60;true&#x60;. If the account balance is insufficient, the system automatically calls &#x60;POST /margin/uni/loans&#x60; to borrow the shortfall. Whether assets received from a filled margin order are automatically used to repay an isolated-margin loan depends on the automatic repayment setting of the user&#39;s isolated-margin **account**. Use &#x60;/margin/auto_repay&#x60; to query or update this account-level automatic repayment setting.  When trading with a unified account by setting &#x60;account&#x60; to &#x60;unified&#x60;, &#x60;auto_borrow&#x60; can likewise be enabled to borrow any shortfall. Unlike an isolated-margin account, whether a unified-account order repays automatically depends on the order&#39;s &#x60;auto_repay&#x60; setting. This setting applies only to the current order, so only assets received when that order is filled are used to repay the cross-margin loan. Unified-account orders currently support enabling both &#x60;auto_borrow&#x60; and &#x60;auto_repay&#x60;.  Automatic repayment is triggered when the order finishes, that is, when &#x60;status&#x60; becomes &#x60;cancelled&#x60; or &#x60;closed&#x60;.  **Order status**  A resting order remains &#x60;open&#x60; until its entire quantity is filled. Once fully filled, the order finishes and its status becomes &#x60;closed&#x60;. If the order is cancelled before being fully filled, its status becomes &#x60;cancelled&#x60; regardless of whether it was partially filled.  **Iceberg orders**  Use &#x60;iceberg&#x60; to set the displayed quantity of an iceberg order. Fully hidden orders are not supported. Note that fills against the hidden portion are charged at the taker fee rate.  **Self-trade prevention**  Set &#x60;stp_act&#x60; to select the self-trade prevention action.  **Unified market**  A unified market supports matching orders that use different quote currencies. Specify the actual quote currency through &#x60;trade_quote&#x60;. For example, the BTC_USD market can match orders quoted in USDC, RLUSD, and other supported quote currencies. Query &#x60;GET /spot/currency_pairs&#x60; for the quote currencies supported by each unified market.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="order"></param>
+        /// <param name="createSpotOrder"></param>
         /// <param name="xGateExptime">Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)</param>
         /// <returns>Task of Order</returns>
-        public async Task<Order> CreateOrderAsync (Order order, string xGateExptime = default(string))
+        public async Task<Order> CreateOrderAsync (CreateSpotOrder createSpotOrder, string xGateExptime = default(string))
         {
-             Io.Gate.GateApi.Client.ApiResponse<Order> localVarResponse = await CreateOrderAsyncWithHttpInfo(order, xGateExptime);
+             Io.Gate.GateApi.Client.ApiResponse<Order> localVarResponse = await CreateOrderAsyncWithHttpInfo(createSpotOrder, xGateExptime);
              return localVarResponse.Data;
 
         }
@@ -4423,14 +4423,14 @@ namespace Io.Gate.GateApi.Api
         /// Create order Supports placing orders from spot, margin, leveraged, and cross-margin accounts. Use the &#x60;account&#x60; field to select the account type. The default is &#x60;spot&#x60;, which places an order from the spot account. For a &#x60;unified&#x60; account, orders use the unified account by default.  When trading with a margin account by setting &#x60;account&#x60; to &#x60;margin&#x60;, you can set &#x60;auto_borrow&#x60; to &#x60;true&#x60;. If the account balance is insufficient, the system automatically calls &#x60;POST /margin/uni/loans&#x60; to borrow the shortfall. Whether assets received from a filled margin order are automatically used to repay an isolated-margin loan depends on the automatic repayment setting of the user&#39;s isolated-margin **account**. Use &#x60;/margin/auto_repay&#x60; to query or update this account-level automatic repayment setting.  When trading with a unified account by setting &#x60;account&#x60; to &#x60;unified&#x60;, &#x60;auto_borrow&#x60; can likewise be enabled to borrow any shortfall. Unlike an isolated-margin account, whether a unified-account order repays automatically depends on the order&#39;s &#x60;auto_repay&#x60; setting. This setting applies only to the current order, so only assets received when that order is filled are used to repay the cross-margin loan. Unified-account orders currently support enabling both &#x60;auto_borrow&#x60; and &#x60;auto_repay&#x60;.  Automatic repayment is triggered when the order finishes, that is, when &#x60;status&#x60; becomes &#x60;cancelled&#x60; or &#x60;closed&#x60;.  **Order status**  A resting order remains &#x60;open&#x60; until its entire quantity is filled. Once fully filled, the order finishes and its status becomes &#x60;closed&#x60;. If the order is cancelled before being fully filled, its status becomes &#x60;cancelled&#x60; regardless of whether it was partially filled.  **Iceberg orders**  Use &#x60;iceberg&#x60; to set the displayed quantity of an iceberg order. Fully hidden orders are not supported. Note that fills against the hidden portion are charged at the taker fee rate.  **Self-trade prevention**  Set &#x60;stp_act&#x60; to select the self-trade prevention action.  **Unified market**  A unified market supports matching orders that use different quote currencies. Specify the actual quote currency through &#x60;trade_quote&#x60;. For example, the BTC_USD market can match orders quoted in USDC, RLUSD, and other supported quote currencies. Query &#x60;GET /spot/currency_pairs&#x60; for the quote currencies supported by each unified market.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="order"></param>
+        /// <param name="createSpotOrder"></param>
         /// <param name="xGateExptime">Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)</param>
         /// <returns>Task of ApiResponse (Order)</returns>
-        public async Task<ApiResponse<Order>> CreateOrderAsyncWithHttpInfo (Order order, string xGateExptime = default(string))
+        public async Task<ApiResponse<Order>> CreateOrderAsyncWithHttpInfo (CreateSpotOrder createSpotOrder, string xGateExptime = default(string))
         {
-            // verify the required parameter 'order' is set
-            if (order == null)
-                throw new ApiException(400, "Missing required parameter 'order' when calling SpotApi->CreateOrder");
+            // verify the required parameter 'createSpotOrder' is set
+            if (createSpotOrder == null)
+                throw new ApiException(400, "Missing required parameter 'createSpotOrder' when calling SpotApi->CreateOrder");
 
 
             RequestOptions localVarRequestOptions = new RequestOptions();
@@ -4454,7 +4454,7 @@ namespace Io.Gate.GateApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("x-gate-exptime", ClientUtils.ParameterToString(xGateExptime)); // header parameter
             }
-            localVarRequestOptions.Data = order;
+            localVarRequestOptions.Data = createSpotOrder;
 
             // authentication (apiv4) required
             localVarRequestOptions.RequireApiV4Auth = true;

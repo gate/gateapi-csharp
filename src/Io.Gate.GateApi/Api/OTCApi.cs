@@ -411,6 +411,27 @@ namespace Io.Gate.GateApi.Api
         /// <returns>ApiResponse of OtcStableCoinOrderListResponse</returns>
         ApiResponse<OtcStableCoinOrderListResponse> ListStableCoinOrdersWithHttpInfo (string pageSize = default(string), string pageNumber = default(string), string coinName = default(string), string startTime = default(string), string endTime = default(string), string status = default(string));
         /// <summary>
+        /// Stablecoin order details
+        /// </summary>
+        /// <remarks>
+        /// Use the &#x60;data.lists[].id&#x60; returned by the stablecoin order list as &#x60;order_id&#x60; to retrieve one online stablecoin order. Only online orders are supported. &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are strings scaled by 10^8. Divide each detail value by 10^8 to recover its actual value. The order list returns display values. &#x60;status&#x60; is the order display status. &#x60;PROCESSING&#x60; means in progress, &#x60;DONE&#x60; means completed, and &#x60;FAILED&#x60; means failed. &#x60;transfer_status&#x60; retains the raw transfer status.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orderId">Online stablecoin order ID from the order list field data.lists[].id</param>
+        /// <returns>OtcStableCoinOrderDetailResponse</returns>
+        OtcStableCoinOrderDetailResponse GetStableCoinOrderDetail (long orderId);
+
+        /// <summary>
+        /// Stablecoin order details
+        /// </summary>
+        /// <remarks>
+        /// Use the &#x60;data.lists[].id&#x60; returned by the stablecoin order list as &#x60;order_id&#x60; to retrieve one online stablecoin order. Only online orders are supported. &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are strings scaled by 10^8. Divide each detail value by 10^8 to recover its actual value. The order list returns display values. &#x60;status&#x60; is the order display status. &#x60;PROCESSING&#x60; means in progress, &#x60;DONE&#x60; means completed, and &#x60;FAILED&#x60; means failed. &#x60;transfer_status&#x60; retains the raw transfer status.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orderId">Online stablecoin order ID from the order list field data.lists[].id</param>
+        /// <returns>ApiResponse of OtcStableCoinOrderDetailResponse</returns>
+        ApiResponse<OtcStableCoinOrderDetailResponse> GetStableCoinOrderDetailWithHttpInfo (long orderId);
+        /// <summary>
         /// Fiat order details
         /// </summary>
         /// <remarks>
@@ -823,6 +844,27 @@ namespace Io.Gate.GateApi.Api
         /// <param name="status">Status: PROCESSING: in progress / DONE：completed / FAILED: failed (optional)</param>
         /// <returns>Task of ApiResponse (OtcStableCoinOrderListResponse)</returns>
         Task<ApiResponse<OtcStableCoinOrderListResponse>> ListStableCoinOrdersAsyncWithHttpInfo (string pageSize = default(string), string pageNumber = default(string), string coinName = default(string), string startTime = default(string), string endTime = default(string), string status = default(string));
+        /// <summary>
+        /// Stablecoin order details
+        /// </summary>
+        /// <remarks>
+        /// Use the &#x60;data.lists[].id&#x60; returned by the stablecoin order list as &#x60;order_id&#x60; to retrieve one online stablecoin order. Only online orders are supported. &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are strings scaled by 10^8. Divide each detail value by 10^8 to recover its actual value. The order list returns display values. &#x60;status&#x60; is the order display status. &#x60;PROCESSING&#x60; means in progress, &#x60;DONE&#x60; means completed, and &#x60;FAILED&#x60; means failed. &#x60;transfer_status&#x60; retains the raw transfer status.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orderId">Online stablecoin order ID from the order list field data.lists[].id</param>
+        /// <returns>Task of OtcStableCoinOrderDetailResponse</returns>
+        Task<OtcStableCoinOrderDetailResponse> GetStableCoinOrderDetailAsync (long orderId);
+
+        /// <summary>
+        /// Stablecoin order details
+        /// </summary>
+        /// <remarks>
+        /// Use the &#x60;data.lists[].id&#x60; returned by the stablecoin order list as &#x60;order_id&#x60; to retrieve one online stablecoin order. Only online orders are supported. &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are strings scaled by 10^8. Divide each detail value by 10^8 to recover its actual value. The order list returns display values. &#x60;status&#x60; is the order display status. &#x60;PROCESSING&#x60; means in progress, &#x60;DONE&#x60; means completed, and &#x60;FAILED&#x60; means failed. &#x60;transfer_status&#x60; retains the raw transfer status.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orderId">Online stablecoin order ID from the order list field data.lists[].id</param>
+        /// <returns>Task of ApiResponse (OtcStableCoinOrderDetailResponse)</returns>
+        Task<ApiResponse<OtcStableCoinOrderDetailResponse>> GetStableCoinOrderDetailAsyncWithHttpInfo (long orderId);
         /// <summary>
         /// Fiat order details
         /// </summary>
@@ -3145,6 +3187,115 @@ namespace Io.Gate.GateApi.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ListStableCoinOrders", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Stablecoin order details Use the &#x60;data.lists[].id&#x60; returned by the stablecoin order list as &#x60;order_id&#x60; to retrieve one online stablecoin order. Only online orders are supported. &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are strings scaled by 10^8. Divide each detail value by 10^8 to recover its actual value. The order list returns display values. &#x60;status&#x60; is the order display status. &#x60;PROCESSING&#x60; means in progress, &#x60;DONE&#x60; means completed, and &#x60;FAILED&#x60; means failed. &#x60;transfer_status&#x60; retains the raw transfer status.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orderId">Online stablecoin order ID from the order list field data.lists[].id</param>
+        /// <returns>OtcStableCoinOrderDetailResponse</returns>
+        public OtcStableCoinOrderDetailResponse GetStableCoinOrderDetail (long orderId)
+        {
+             ApiResponse<OtcStableCoinOrderDetailResponse> localVarResponse = GetStableCoinOrderDetailWithHttpInfo(orderId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Stablecoin order details Use the &#x60;data.lists[].id&#x60; returned by the stablecoin order list as &#x60;order_id&#x60; to retrieve one online stablecoin order. Only online orders are supported. &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are strings scaled by 10^8. Divide each detail value by 10^8 to recover its actual value. The order list returns display values. &#x60;status&#x60; is the order display status. &#x60;PROCESSING&#x60; means in progress, &#x60;DONE&#x60; means completed, and &#x60;FAILED&#x60; means failed. &#x60;transfer_status&#x60; retains the raw transfer status.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orderId">Online stablecoin order ID from the order list field data.lists[].id</param>
+        /// <returns>ApiResponse of OtcStableCoinOrderDetailResponse</returns>
+        public ApiResponse<OtcStableCoinOrderDetailResponse> GetStableCoinOrderDetailWithHttpInfo (long orderId)
+        {
+            RequestOptions localVarRequestOptions = new RequestOptions();
+
+            string[] _contentTypes = {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = {
+                "application/json"
+            };
+
+            var localVarContentType = ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "order_id", orderId));
+
+            // authentication (apiv4) required
+            localVarRequestOptions.RequireApiV4Auth = true;
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<OtcStableCoinOrderDetailResponse>("/otc/stable_coin/order/detail", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetStableCoinOrderDetail", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Stablecoin order details Use the &#x60;data.lists[].id&#x60; returned by the stablecoin order list as &#x60;order_id&#x60; to retrieve one online stablecoin order. Only online orders are supported. &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are strings scaled by 10^8. Divide each detail value by 10^8 to recover its actual value. The order list returns display values. &#x60;status&#x60; is the order display status. &#x60;PROCESSING&#x60; means in progress, &#x60;DONE&#x60; means completed, and &#x60;FAILED&#x60; means failed. &#x60;transfer_status&#x60; retains the raw transfer status.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orderId">Online stablecoin order ID from the order list field data.lists[].id</param>
+        /// <returns>Task of OtcStableCoinOrderDetailResponse</returns>
+        public async Task<OtcStableCoinOrderDetailResponse> GetStableCoinOrderDetailAsync (long orderId)
+        {
+             Io.Gate.GateApi.Client.ApiResponse<OtcStableCoinOrderDetailResponse> localVarResponse = await GetStableCoinOrderDetailAsyncWithHttpInfo(orderId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Stablecoin order details Use the &#x60;data.lists[].id&#x60; returned by the stablecoin order list as &#x60;order_id&#x60; to retrieve one online stablecoin order. Only online orders are supported. &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are strings scaled by 10^8. Divide each detail value by 10^8 to recover its actual value. The order list returns display values. &#x60;status&#x60; is the order display status. &#x60;PROCESSING&#x60; means in progress, &#x60;DONE&#x60; means completed, and &#x60;FAILED&#x60; means failed. &#x60;transfer_status&#x60; retains the raw transfer status.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orderId">Online stablecoin order ID from the order list field data.lists[].id</param>
+        /// <returns>Task of ApiResponse (OtcStableCoinOrderDetailResponse)</returns>
+        public async Task<ApiResponse<OtcStableCoinOrderDetailResponse>> GetStableCoinOrderDetailAsyncWithHttpInfo (long orderId)
+        {
+
+            RequestOptions localVarRequestOptions = new RequestOptions();
+
+            String[] _contentTypes = new String[] {
+            };
+
+            // to determine the Accept header
+            String[] _accepts = new String[] {
+                "application/json"
+            };
+
+            foreach (var _contentType in _contentTypes)
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", _contentType);
+
+            foreach (var _accept in _accepts)
+                localVarRequestOptions.HeaderParameters.Add("Accept", _accept);
+
+            localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "order_id", orderId));
+
+            // authentication (apiv4) required
+            localVarRequestOptions.RequireApiV4Auth = true;
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<OtcStableCoinOrderDetailResponse>("/otc/stable_coin/order/detail", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetStableCoinOrderDetail", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

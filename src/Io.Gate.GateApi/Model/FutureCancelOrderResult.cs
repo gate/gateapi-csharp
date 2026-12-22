@@ -37,12 +37,14 @@ namespace Io.Gate.GateApi.Model
         /// <param name="userId">User ID.</param>
         /// <param name="succeeded">Whether cancellation succeeded.</param>
         /// <param name="message">Error description when cancellation fails, empty if successful.</param>
-        public FutureCancelOrderResult(string id = default(string), long userId = default(long), bool succeeded = default(bool), string message = default(string))
+        /// <param name="contract">Futures contract identifier. Returned on successful cancellation. If cancellation fails, the field is empty or omitted..</param>
+        public FutureCancelOrderResult(string id = default(string), long userId = default(long), bool succeeded = default(bool), string message = default(string), string contract = default(string))
         {
             this.Id = id;
             this.UserId = userId;
             this.Succeeded = succeeded;
             this.Message = message;
+            this.Contract = contract;
         }
 
         /// <summary>
@@ -78,6 +80,14 @@ namespace Io.Gate.GateApi.Model
         public string Message { get; set; }
 
         /// <summary>
+        /// Futures contract identifier. Returned on successful cancellation. If cancellation fails, the field is empty or omitted.
+        /// </summary>
+        /// <value>Futures contract identifier. Returned on successful cancellation. If cancellation fails, the field is empty or omitted.</value>
+        [DataMember(Name="contract")]
+        
+        public string Contract { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -89,6 +99,7 @@ namespace Io.Gate.GateApi.Model
             sb.Append("  UserId: ").Append(UserId).Append("\n");
             sb.Append("  Succeeded: ").Append(Succeeded).Append("\n");
             sb.Append("  Message: ").Append(Message).Append("\n");
+            sb.Append("  Contract: ").Append(Contract).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -140,6 +151,11 @@ namespace Io.Gate.GateApi.Model
                     this.Message == input.Message ||
                     (this.Message != null &&
                     this.Message.Equals(input.Message))
+                ) && 
+                (
+                    this.Contract == input.Contract ||
+                    (this.Contract != null &&
+                    this.Contract.Equals(input.Contract))
                 );
         }
 
@@ -158,6 +174,8 @@ namespace Io.Gate.GateApi.Model
                 hashCode = hashCode * 59 + this.Succeeded.GetHashCode();
                 if (this.Message != null)
                     hashCode = hashCode * 59 + this.Message.GetHashCode();
+                if (this.Contract != null)
+                    hashCode = hashCode * 59 + this.Contract.GetHashCode();
                 return hashCode;
             }
         }

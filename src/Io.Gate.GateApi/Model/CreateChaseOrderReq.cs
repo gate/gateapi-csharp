@@ -41,7 +41,7 @@ namespace Io.Gate.GateApi.Model
         /// <param name="contract">Contract name; server-side converted to uppercase (required).</param>
         /// <param name="settle">Settle currency, overridden by the path parameter and converted to lowercase.</param>
         /// <param name="amount">Total order size in contracts, decimal string. Positive for buy, negative for sell. Cannot be 0 (required).</param>
-        /// <param name="priceLimit">最高追逐价，合法十进制字符串；未设置限价时请传 \&quot;0\&quot; (required).</param>
+        /// <param name="priceLimit">Maximum chase price as a valid decimal string. Pass \&quot;0\&quot; when no price limit is set. (required).</param>
         /// <param name="offsetLimit">Maximum chasing distance from the best price, mutually exclusive with price_limit.</param>
         /// <param name="reduceOnly">Whether reduce only.</param>
         /// <param name="text">Optional custom tag.</param>
@@ -96,9 +96,9 @@ namespace Io.Gate.GateApi.Model
         public string Amount { get; set; }
 
         /// <summary>
-        /// 最高追逐价，合法十进制字符串；未设置限价时请传 \&quot;0\&quot;
+        /// Maximum chase price as a valid decimal string. Pass \&quot;0\&quot; when no price limit is set.
         /// </summary>
-        /// <value>最高追逐价，合法十进制字符串；未设置限价时请传 \&quot;0\&quot;</value>
+        /// <value>Maximum chase price as a valid decimal string. Pass \&quot;0\&quot; when no price limit is set.</value>
         [DataMember(Name="price_limit")]
         
         public string PriceLimit { get; set; }

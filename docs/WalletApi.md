@@ -35,7 +35,7 @@ Method | HTTP request | Description
 
 Query chains supported for specified currency
 
-API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.
+API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.  **Note:** A currency can be enabled or disabled on a network, and deposit and withdrawal availability can change. Gate does not issue separate announcements for changes to the statuses returned by this endpoint. Before depositing or withdrawing, use this endpoint to check the current status for the currency on the selected network.
 
 ### Example
 ```csharp
@@ -105,6 +105,8 @@ No authorization required
 > DepositAddress GetDepositAddress (string currency)
 
 Get a currency deposit address
+
+**Note**: Deposit availability can change even after you obtain a deposit address. Gate does not issue separate announcements for these changes. Before depositing, use [`GET /wallet/currency_chains`](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that deposits are enabled for the currency on the selected network.
 
 ### Example
 ```csharp
@@ -177,7 +179,7 @@ Name | Type | Description  | Notes
 
 Get withdrawal records
 
-Record query time range cannot exceed 30 days
+The query time range must not exceed 30 days.  The `status` field shows the processing status of that transaction. Use [`GET /wallet/currency_chains`](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current deposit or withdrawal availability for the currency on the selected network.
 
 ### Example
 ```csharp
@@ -264,7 +266,7 @@ Name | Type | Description  | Notes
 
 Get deposit records
 
-Record query time range cannot exceed 30 days
+The query time range must not exceed 30 days.  The `status` field shows the processing status of that transaction. Use [`GET /wallet/currency_chains`](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current deposit or withdrawal availability for the currency on the selected network.
 
 ### Example
 ```csharp
@@ -793,7 +795,7 @@ Name | Type | Description  | Notes
 
 Get currency withdrawal fees and limits, optionally filtered by currency.
 
-API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.
+API operations are not supported for tokens with low liquidity or extremely low value. Please use the Web or App interface to query and process.  Withdrawal availability on individual networks can change, and Gate does not issue separate announcements for these changes. After checking fees and limits, use [`GET /wallet/currency_chains`](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to confirm that withdrawals are enabled for the currency on the selected network before submitting a withdrawal.
 
 ### Example
 ```csharp

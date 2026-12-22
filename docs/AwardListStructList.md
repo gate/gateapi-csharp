@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **Amount** | **string** | Amount | 
 **RewardCoin** | **string** | Reward currency | 
 **Interest** | **string** | Interest amount | 
-**Fee** | **string** | fee | 
+**Fee** | **string** | Fee | 
 **Status** | **int** | Status. 4 - success | 
 **BonusDate** | **string** | Date | 
 **ShouldBonusStamp** | **int** | Scheduled distribution timestamp | 

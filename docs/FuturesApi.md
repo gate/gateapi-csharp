@@ -530,7 +530,7 @@ No authorization required
 
 <a name="listfuturestrades"></a>
 # **ListFuturesTrades**
-> List&lt;FuturesTrade&gt; ListFuturesTrades (string settle, string contract, int? limit = null, int? offset = null, string lastId = null, long? from = null, long? to = null)
+> List&lt;FuturesTrade&gt; ListFuturesTrades (string settle, string contract, int? limit = null, int? offset = null, string lastId = null, long? from = null, long? to = null, string timeUnit = null)
 
 Futures market transaction records
 
@@ -556,13 +556,14 @@ namespace Example
             var limit = 100;  // int? | Maximum number of records returned in a single list (optional)  (default to 100)
             var offset = 0;  // int? | List offset, starting from 0 (optional)  (default to 0)
             var lastId = "12345";  // string | Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. Use `from` and `to` instead to limit time range (optional) 
-            var from = 1546905600;  // long? | Specify starting time in Unix seconds. If not specified, `to` and `limit` will be used to limit response items. If items between `from` and `to` are more than `limit`, only `limit` number will be returned.  (optional) 
+            var from = 1546905600;  // long? | Specify starting time in Unix seconds. If not specified, `to` and `limit` will be used to limit response items. If items between `from` and `to` are more than `limit`, only `limit` number will be returned. (optional) 
             var to = 1546935600;  // long? | Specify end time in Unix seconds, default to current time. (optional) 
+            var timeUnit = "microsecond";  // string | Set to `microsecond` to receive the `create_time_us` field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the `time_unit` query parameter. On trade endpoints that accept a time range, send `from` and `to` as Unix seconds. (optional) 
 
             try
             {
                 // Futures market transaction records
-                List<FuturesTrade> result = apiInstance.ListFuturesTrades(settle, contract, limit, offset, lastId, from, to);
+                List<FuturesTrade> result = apiInstance.ListFuturesTrades(settle, contract, limit, offset, lastId, from, to, timeUnit);
                 Debug.WriteLine(result);
             }
             catch (GateApiException e)
@@ -586,8 +587,9 @@ Name | Type | Description  | Notes
  **limit** | **int?**| Maximum number of records returned in a single list | [optional] [default to 100]
  **offset** | **int?**| List offset, starting from 0 | [optional] [default to 0]
  **lastId** | **string**| Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. Use &#x60;from&#x60; and &#x60;to&#x60; instead to limit time range | [optional] 
- **from** | **long?**| Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned.  | [optional] 
+ **from** | **long?**| Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned. | [optional] 
  **to** | **long?**| Specify end time in Unix seconds, default to current time. | [optional] 
+ **timeUnit** | **string**| Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. | [optional] 
 
 ### Return type
 
@@ -2838,7 +2840,7 @@ Name | Type | Description  | Notes
 
 <a name="createfuturesorder"></a>
 # **CreateFuturesOrder**
-> FuturesOrder CreateFuturesOrder (string settle, FuturesOrder futuresOrder, string xGateExptime = null)
+> FuturesOrder CreateFuturesOrder (string settle, CreateFuturesOrder createFuturesOrder, string xGateExptime = null)
 
 Place futures order
 
@@ -2864,13 +2866,13 @@ namespace Example
 
             var apiInstance = new FuturesApi(config);
             var settle = "usdt";  // string | Perpetual futures settlement currency
-            var futuresOrder = new FuturesOrder(); // FuturesOrder | 
+            var createFuturesOrder = new CreateFuturesOrder(); // CreateFuturesOrder | 
             var xGateExptime = "1689560679123";  // string | Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional) 
 
             try
             {
                 // Place futures order
-                FuturesOrder result = apiInstance.CreateFuturesOrder(settle, futuresOrder, xGateExptime);
+                FuturesOrder result = apiInstance.CreateFuturesOrder(settle, createFuturesOrder, xGateExptime);
                 Debug.WriteLine(result);
             }
             catch (GateApiException e)
@@ -2890,7 +2892,7 @@ namespace Example
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **settle** | **string**| Perpetual futures settlement currency | 
- **futuresOrder** | [**FuturesOrder**](FuturesOrder.md)|  | 
+ **createFuturesOrder** | [**CreateFuturesOrder**](CreateFuturesOrder.md)|  | 
  **xGateExptime** | **string**| Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected | [optional] 
 
 ### Return type
@@ -3004,6 +3006,8 @@ Name | Type | Description  | Notes
 
 Query futures order list by time range
 
+The optional `time_unit` query parameter sets the timestamp unit for `from` and `to`. Use `s` for seconds, `ms` for milliseconds, or `us` for microseconds. The default is Unix seconds. Other non-empty values cause a parameter error.  Milliseconds and microseconds apply only on order query paths that support them. For compatibility with all query paths, omit `time_unit` and send `from` and `to` as Unix seconds.
+
 ### Example
 ```csharp
 using System.Collections.Generic;
@@ -3085,7 +3089,7 @@ Name | Type | Description  | Notes
 
 Place batch futures orders
 
-- Up to 10 orders per request - If any of the order's parameters are missing or in the wrong format, all of them will not be executed, and a http status 400 error will be returned directly - If the parameters are checked and passed, all are executed. Even if there is a business logic error in the middle (such as insufficient funds), it will not affect other execution orders - The returned result is in array format, and the order corresponds to the orders in the request body - In the returned result, the `succeeded` field of type bool indicates whether the execution was successful or not - If the execution is successful, the normal order content is included; if the execution fails, the `label` field is included to indicate the cause of the error - In the rate limiting, each order is counted individually
+- This endpoint does not support `rpi_taker_access`. Omit it from every order; a batch request does not obtain RPI taker eligibility through this feature. - Up to 10 orders per request - If any of the order's parameters are missing or in the wrong format, all of them will not be executed, and a http status 400 error will be returned directly - If the parameters are checked and passed, all are executed. Even if there is a business logic error in the middle (such as insufficient funds), it will not affect other execution orders - The returned result is in array format, and the order corresponds to the orders in the request body - In the returned result, the `succeeded` field of type bool indicates whether the execution was successful or not - If the execution is successful, the normal order content is included; if the execution fails, the `label` field is included to indicate the cause of the error - In the rate limiting, each order is counted individually
 
 ### Example
 ```csharp
@@ -3389,7 +3393,7 @@ Name | Type | Description  | Notes
 
 <a name="getmytrades"></a>
 # **GetMyTrades**
-> List&lt;MyFuturesTrade&gt; GetMyTrades (string settle, string contract = null, long? order = null, int? limit = null, int? offset = null, string lastId = null)
+> List&lt;MyFuturesTrade&gt; GetMyTrades (string settle, string contract = null, long? order = null, int? limit = null, int? offset = null, string lastId = null, string timeUnit = null)
 
 Query personal trading records
 
@@ -3420,11 +3424,12 @@ namespace Example
             var limit = 100;  // int? | Maximum number of records returned in a single list (optional)  (default to 100)
             var offset = 0;  // int? | List offset, starting from 0 (optional)  (default to 0)
             var lastId = "12345";  // string | Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. If you need to iterate through and retrieve more records, we recommend using 'GET /futures/{settle}/my_trades_timerange'. (optional) 
+            var timeUnit = "microsecond";  // string | Set to `microsecond` to receive the `create_time_us` field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the `time_unit` query parameter. On trade endpoints that accept a time range, send `from` and `to` as Unix seconds. (optional) 
 
             try
             {
                 // Query personal trading records
-                List<MyFuturesTrade> result = apiInstance.GetMyTrades(settle, contract, order, limit, offset, lastId);
+                List<MyFuturesTrade> result = apiInstance.GetMyTrades(settle, contract, order, limit, offset, lastId, timeUnit);
                 Debug.WriteLine(result);
             }
             catch (GateApiException e)
@@ -3449,6 +3454,7 @@ Name | Type | Description  | Notes
  **limit** | **int?**| Maximum number of records returned in a single list | [optional] [default to 100]
  **offset** | **int?**| List offset, starting from 0 | [optional] [default to 0]
  **lastId** | **string**| Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. If you need to iterate through and retrieve more records, we recommend using &#39;GET /futures/{settle}/my_trades_timerange&#39;. | [optional] 
+ **timeUnit** | **string**| Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. | [optional] 
 
 ### Return type
 
@@ -3472,7 +3478,7 @@ Name | Type | Description  | Notes
 
 <a name="getmytradeswithtimerange"></a>
 # **GetMyTradesWithTimeRange**
-> List&lt;MyFuturesTradeTimeRange&gt; GetMyTradesWithTimeRange (string settle, string contract = null, long? from = null, long? to = null, int? limit = null, int? offset = null, string role = null)
+> List&lt;MyFuturesTradeTimeRange&gt; GetMyTradesWithTimeRange (string settle, string contract = null, long? from = null, long? to = null, int? limit = null, int? offset = null, string role = null, string timeUnit = null)
 
 Query personal trading records by time range
 
@@ -3502,11 +3508,12 @@ namespace Example
             var limit = 100;  // int? | Maximum number of records returned in a single list (optional)  (default to 100)
             var offset = 0;  // int? | List offset, starting from 0 (optional)  (default to 0)
             var role = "maker";  // string | Query role, maker or taker (optional) 
+            var timeUnit = "microsecond";  // string | Set to `microsecond` to receive the `create_time_us` field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the `time_unit` query parameter. On trade endpoints that accept a time range, send `from` and `to` as Unix seconds. (optional) 
 
             try
             {
                 // Query personal trading records by time range
-                List<MyFuturesTradeTimeRange> result = apiInstance.GetMyTradesWithTimeRange(settle, contract, from, to, limit, offset, role);
+                List<MyFuturesTradeTimeRange> result = apiInstance.GetMyTradesWithTimeRange(settle, contract, from, to, limit, offset, role, timeUnit);
                 Debug.WriteLine(result);
             }
             catch (GateApiException e)
@@ -3532,6 +3539,7 @@ Name | Type | Description  | Notes
  **limit** | **int?**| Maximum number of records returned in a single list | [optional] [default to 100]
  **offset** | **int?**| List offset, starting from 0 | [optional] [default to 0]
  **role** | **string**| Query role, maker or taker | [optional] 
+ **timeUnit** | **string**| Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. | [optional] 
 
 ### Return type
 

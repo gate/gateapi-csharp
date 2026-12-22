@@ -191,10 +191,11 @@ namespace Io.Gate.GateApi.Api
         /// <param name="limit">Maximum number of records returned in a single list (optional, default to 100)</param>
         /// <param name="offset">List offset, starting from 0 (optional, default to 0)</param>
         /// <param name="lastId">Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. Use &#x60;from&#x60; and &#x60;to&#x60; instead to limit time range (optional)</param>
-        /// <param name="from">Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned.  (optional)</param>
+        /// <param name="from">Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned. (optional)</param>
         /// <param name="to">Specify end time in Unix seconds, default to current time. (optional)</param>
+        /// <param name="timeUnit">Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)</param>
         /// <returns>List&lt;FuturesTrade&gt;</returns>
-        List<FuturesTrade> ListFuturesTrades (string settle, string contract, int? limit = default(int?), int? offset = default(int?), string lastId = default(string), long? from = default(long?), long? to = default(long?));
+        List<FuturesTrade> ListFuturesTrades (string settle, string contract, int? limit = default(int?), int? offset = default(int?), string lastId = default(string), long? from = default(long?), long? to = default(long?), string timeUnit = default(string));
 
         /// <summary>
         /// Futures market transaction records
@@ -208,10 +209,11 @@ namespace Io.Gate.GateApi.Api
         /// <param name="limit">Maximum number of records returned in a single list (optional, default to 100)</param>
         /// <param name="offset">List offset, starting from 0 (optional, default to 0)</param>
         /// <param name="lastId">Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. Use &#x60;from&#x60; and &#x60;to&#x60; instead to limit time range (optional)</param>
-        /// <param name="from">Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned.  (optional)</param>
+        /// <param name="from">Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned. (optional)</param>
         /// <param name="to">Specify end time in Unix seconds, default to current time. (optional)</param>
+        /// <param name="timeUnit">Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)</param>
         /// <returns>ApiResponse of List&lt;FuturesTrade&gt;</returns>
-        ApiResponse<List<FuturesTrade>> ListFuturesTradesWithHttpInfo (string settle, string contract, int? limit = default(int?), int? offset = default(int?), string lastId = default(string), long? from = default(long?), long? to = default(long?));
+        ApiResponse<List<FuturesTrade>> ListFuturesTradesWithHttpInfo (string settle, string contract, int? limit = default(int?), int? offset = default(int?), string lastId = default(string), long? from = default(long?), long? to = default(long?), string timeUnit = default(string));
         /// <summary>
         /// Futures market K-line chart
         /// </summary>
@@ -985,10 +987,10 @@ namespace Io.Gate.GateApi.Api
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
-        /// <param name="futuresOrder"></param>
+        /// <param name="createFuturesOrder"></param>
         /// <param name="xGateExptime">Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)</param>
         /// <returns>FuturesOrder</returns>
-        FuturesOrder CreateFuturesOrder (string settle, FuturesOrder futuresOrder, string xGateExptime = default(string));
+        FuturesOrder CreateFuturesOrder (string settle, CreateFuturesOrder createFuturesOrder, string xGateExptime = default(string));
 
         /// <summary>
         /// Place futures order
@@ -998,10 +1000,10 @@ namespace Io.Gate.GateApi.Api
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
-        /// <param name="futuresOrder"></param>
+        /// <param name="createFuturesOrder"></param>
         /// <param name="xGateExptime">Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)</param>
         /// <returns>ApiResponse of FuturesOrder</returns>
-        ApiResponse<FuturesOrder> CreateFuturesOrderWithHttpInfo (string settle, FuturesOrder futuresOrder, string xGateExptime = default(string));
+        ApiResponse<FuturesOrder> CreateFuturesOrderWithHttpInfo (string settle, CreateFuturesOrder createFuturesOrder, string xGateExptime = default(string));
         /// <summary>
         /// Cancel all orders with &#39;open&#39; status
         /// </summary>
@@ -1039,7 +1041,7 @@ namespace Io.Gate.GateApi.Api
         /// Query futures order list by time range
         /// </summary>
         /// <remarks>
-        /// 
+        /// The optional &#x60;time_unit&#x60; query parameter sets the timestamp unit for &#x60;from&#x60; and &#x60;to&#x60;. Use &#x60;s&#x60; for seconds, &#x60;ms&#x60; for milliseconds, or &#x60;us&#x60; for microseconds. The default is Unix seconds. Other non-empty values cause a parameter error.  Milliseconds and microseconds apply only on order query paths that support them. For compatibility with all query paths, omit &#x60;time_unit&#x60; and send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -1055,7 +1057,7 @@ namespace Io.Gate.GateApi.Api
         /// Query futures order list by time range
         /// </summary>
         /// <remarks>
-        /// 
+        /// The optional &#x60;time_unit&#x60; query parameter sets the timestamp unit for &#x60;from&#x60; and &#x60;to&#x60;. Use &#x60;s&#x60; for seconds, &#x60;ms&#x60; for milliseconds, or &#x60;us&#x60; for microseconds. The default is Unix seconds. Other non-empty values cause a parameter error.  Milliseconds and microseconds apply only on order query paths that support them. For compatibility with all query paths, omit &#x60;time_unit&#x60; and send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -1070,7 +1072,7 @@ namespace Io.Gate.GateApi.Api
         /// Place batch futures orders
         /// </summary>
         /// <remarks>
-        /// - Up to 10 orders per request - If any of the order&#39;s parameters are missing or in the wrong format, all of them will not be executed, and a http status 400 error will be returned directly - If the parameters are checked and passed, all are executed. Even if there is a business logic error in the middle (such as insufficient funds), it will not affect other execution orders - The returned result is in array format, and the order corresponds to the orders in the request body - In the returned result, the &#x60;succeeded&#x60; field of type bool indicates whether the execution was successful or not - If the execution is successful, the normal order content is included; if the execution fails, the &#x60;label&#x60; field is included to indicate the cause of the error - In the rate limiting, each order is counted individually
+        /// - This endpoint does not support &#x60;rpi_taker_access&#x60;. Omit it from every order; a batch request does not obtain RPI taker eligibility through this feature. - Up to 10 orders per request - If any of the order&#39;s parameters are missing or in the wrong format, all of them will not be executed, and a http status 400 error will be returned directly - If the parameters are checked and passed, all are executed. Even if there is a business logic error in the middle (such as insufficient funds), it will not affect other execution orders - The returned result is in array format, and the order corresponds to the orders in the request body - In the returned result, the &#x60;succeeded&#x60; field of type bool indicates whether the execution was successful or not - If the execution is successful, the normal order content is included; if the execution fails, the &#x60;label&#x60; field is included to indicate the cause of the error - In the rate limiting, each order is counted individually
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -1083,7 +1085,7 @@ namespace Io.Gate.GateApi.Api
         /// Place batch futures orders
         /// </summary>
         /// <remarks>
-        /// - Up to 10 orders per request - If any of the order&#39;s parameters are missing or in the wrong format, all of them will not be executed, and a http status 400 error will be returned directly - If the parameters are checked and passed, all are executed. Even if there is a business logic error in the middle (such as insufficient funds), it will not affect other execution orders - The returned result is in array format, and the order corresponds to the orders in the request body - In the returned result, the &#x60;succeeded&#x60; field of type bool indicates whether the execution was successful or not - If the execution is successful, the normal order content is included; if the execution fails, the &#x60;label&#x60; field is included to indicate the cause of the error - In the rate limiting, each order is counted individually
+        /// - This endpoint does not support &#x60;rpi_taker_access&#x60;. Omit it from every order; a batch request does not obtain RPI taker eligibility through this feature. - Up to 10 orders per request - If any of the order&#39;s parameters are missing or in the wrong format, all of them will not be executed, and a http status 400 error will be returned directly - If the parameters are checked and passed, all are executed. Even if there is a business logic error in the middle (such as insufficient funds), it will not affect other execution orders - The returned result is in array format, and the order corresponds to the orders in the request body - In the returned result, the &#x60;succeeded&#x60; field of type bool indicates whether the execution was successful or not - If the execution is successful, the normal order content is included; if the execution fails, the &#x60;label&#x60; field is included to indicate the cause of the error - In the rate limiting, each order is counted individually
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -1181,8 +1183,9 @@ namespace Io.Gate.GateApi.Api
         /// <param name="limit">Maximum number of records returned in a single list (optional, default to 100)</param>
         /// <param name="offset">List offset, starting from 0 (optional, default to 0)</param>
         /// <param name="lastId">Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. If you need to iterate through and retrieve more records, we recommend using &#39;GET /futures/{settle}/my_trades_timerange&#39;. (optional)</param>
+        /// <param name="timeUnit">Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)</param>
         /// <returns>List&lt;MyFuturesTrade&gt;</returns>
-        List<MyFuturesTrade> GetMyTrades (string settle, string contract = default(string), long? order = default(long?), int? limit = default(int?), int? offset = default(int?), string lastId = default(string));
+        List<MyFuturesTrade> GetMyTrades (string settle, string contract = default(string), long? order = default(long?), int? limit = default(int?), int? offset = default(int?), string lastId = default(string), string timeUnit = default(string));
 
         /// <summary>
         /// Query personal trading records
@@ -1197,8 +1200,9 @@ namespace Io.Gate.GateApi.Api
         /// <param name="limit">Maximum number of records returned in a single list (optional, default to 100)</param>
         /// <param name="offset">List offset, starting from 0 (optional, default to 0)</param>
         /// <param name="lastId">Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. If you need to iterate through and retrieve more records, we recommend using &#39;GET /futures/{settle}/my_trades_timerange&#39;. (optional)</param>
+        /// <param name="timeUnit">Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)</param>
         /// <returns>ApiResponse of List&lt;MyFuturesTrade&gt;</returns>
-        ApiResponse<List<MyFuturesTrade>> GetMyTradesWithHttpInfo (string settle, string contract = default(string), long? order = default(long?), int? limit = default(int?), int? offset = default(int?), string lastId = default(string));
+        ApiResponse<List<MyFuturesTrade>> GetMyTradesWithHttpInfo (string settle, string contract = default(string), long? order = default(long?), int? limit = default(int?), int? offset = default(int?), string lastId = default(string), string timeUnit = default(string));
         /// <summary>
         /// Query personal trading records by time range
         /// </summary>
@@ -1213,8 +1217,9 @@ namespace Io.Gate.GateApi.Api
         /// <param name="limit">Maximum number of records returned in a single list (optional, default to 100)</param>
         /// <param name="offset">List offset, starting from 0 (optional, default to 0)</param>
         /// <param name="role">Query role, maker or taker (optional)</param>
+        /// <param name="timeUnit">Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)</param>
         /// <returns>List&lt;MyFuturesTradeTimeRange&gt;</returns>
-        List<MyFuturesTradeTimeRange> GetMyTradesWithTimeRange (string settle, string contract = default(string), long? from = default(long?), long? to = default(long?), int? limit = default(int?), int? offset = default(int?), string role = default(string));
+        List<MyFuturesTradeTimeRange> GetMyTradesWithTimeRange (string settle, string contract = default(string), long? from = default(long?), long? to = default(long?), int? limit = default(int?), int? offset = default(int?), string role = default(string), string timeUnit = default(string));
 
         /// <summary>
         /// Query personal trading records by time range
@@ -1230,8 +1235,9 @@ namespace Io.Gate.GateApi.Api
         /// <param name="limit">Maximum number of records returned in a single list (optional, default to 100)</param>
         /// <param name="offset">List offset, starting from 0 (optional, default to 0)</param>
         /// <param name="role">Query role, maker or taker (optional)</param>
+        /// <param name="timeUnit">Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)</param>
         /// <returns>ApiResponse of List&lt;MyFuturesTradeTimeRange&gt;</returns>
-        ApiResponse<List<MyFuturesTradeTimeRange>> GetMyTradesWithTimeRangeWithHttpInfo (string settle, string contract = default(string), long? from = default(long?), long? to = default(long?), int? limit = default(int?), int? offset = default(int?), string role = default(string));
+        ApiResponse<List<MyFuturesTradeTimeRange>> GetMyTradesWithTimeRangeWithHttpInfo (string settle, string contract = default(string), long? from = default(long?), long? to = default(long?), int? limit = default(int?), int? offset = default(int?), string role = default(string), string timeUnit = default(string));
         /// <summary>
         /// Query position close history
         /// </summary>
@@ -2116,10 +2122,11 @@ namespace Io.Gate.GateApi.Api
         /// <param name="limit">Maximum number of records returned in a single list (optional, default to 100)</param>
         /// <param name="offset">List offset, starting from 0 (optional, default to 0)</param>
         /// <param name="lastId">Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. Use &#x60;from&#x60; and &#x60;to&#x60; instead to limit time range (optional)</param>
-        /// <param name="from">Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned.  (optional)</param>
+        /// <param name="from">Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned. (optional)</param>
         /// <param name="to">Specify end time in Unix seconds, default to current time. (optional)</param>
+        /// <param name="timeUnit">Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)</param>
         /// <returns>Task of List&lt;FuturesTrade&gt;</returns>
-        Task<List<FuturesTrade>> ListFuturesTradesAsync (string settle, string contract, int? limit = default(int?), int? offset = default(int?), string lastId = default(string), long? from = default(long?), long? to = default(long?));
+        Task<List<FuturesTrade>> ListFuturesTradesAsync (string settle, string contract, int? limit = default(int?), int? offset = default(int?), string lastId = default(string), long? from = default(long?), long? to = default(long?), string timeUnit = default(string));
 
         /// <summary>
         /// Futures market transaction records
@@ -2133,10 +2140,11 @@ namespace Io.Gate.GateApi.Api
         /// <param name="limit">Maximum number of records returned in a single list (optional, default to 100)</param>
         /// <param name="offset">List offset, starting from 0 (optional, default to 0)</param>
         /// <param name="lastId">Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. Use &#x60;from&#x60; and &#x60;to&#x60; instead to limit time range (optional)</param>
-        /// <param name="from">Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned.  (optional)</param>
+        /// <param name="from">Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned. (optional)</param>
         /// <param name="to">Specify end time in Unix seconds, default to current time. (optional)</param>
+        /// <param name="timeUnit">Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)</param>
         /// <returns>Task of ApiResponse (List&lt;FuturesTrade&gt;)</returns>
-        Task<ApiResponse<List<FuturesTrade>>> ListFuturesTradesAsyncWithHttpInfo (string settle, string contract, int? limit = default(int?), int? offset = default(int?), string lastId = default(string), long? from = default(long?), long? to = default(long?));
+        Task<ApiResponse<List<FuturesTrade>>> ListFuturesTradesAsyncWithHttpInfo (string settle, string contract, int? limit = default(int?), int? offset = default(int?), string lastId = default(string), long? from = default(long?), long? to = default(long?), string timeUnit = default(string));
         /// <summary>
         /// Futures market K-line chart
         /// </summary>
@@ -2910,10 +2918,10 @@ namespace Io.Gate.GateApi.Api
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
-        /// <param name="futuresOrder"></param>
+        /// <param name="createFuturesOrder"></param>
         /// <param name="xGateExptime">Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)</param>
         /// <returns>Task of FuturesOrder</returns>
-        Task<FuturesOrder> CreateFuturesOrderAsync (string settle, FuturesOrder futuresOrder, string xGateExptime = default(string));
+        Task<FuturesOrder> CreateFuturesOrderAsync (string settle, CreateFuturesOrder createFuturesOrder, string xGateExptime = default(string));
 
         /// <summary>
         /// Place futures order
@@ -2923,10 +2931,10 @@ namespace Io.Gate.GateApi.Api
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
-        /// <param name="futuresOrder"></param>
+        /// <param name="createFuturesOrder"></param>
         /// <param name="xGateExptime">Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)</param>
         /// <returns>Task of ApiResponse (FuturesOrder)</returns>
-        Task<ApiResponse<FuturesOrder>> CreateFuturesOrderAsyncWithHttpInfo (string settle, FuturesOrder futuresOrder, string xGateExptime = default(string));
+        Task<ApiResponse<FuturesOrder>> CreateFuturesOrderAsyncWithHttpInfo (string settle, CreateFuturesOrder createFuturesOrder, string xGateExptime = default(string));
         /// <summary>
         /// Cancel all orders with &#39;open&#39; status
         /// </summary>
@@ -2964,7 +2972,7 @@ namespace Io.Gate.GateApi.Api
         /// Query futures order list by time range
         /// </summary>
         /// <remarks>
-        /// 
+        /// The optional &#x60;time_unit&#x60; query parameter sets the timestamp unit for &#x60;from&#x60; and &#x60;to&#x60;. Use &#x60;s&#x60; for seconds, &#x60;ms&#x60; for milliseconds, or &#x60;us&#x60; for microseconds. The default is Unix seconds. Other non-empty values cause a parameter error.  Milliseconds and microseconds apply only on order query paths that support them. For compatibility with all query paths, omit &#x60;time_unit&#x60; and send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -2980,7 +2988,7 @@ namespace Io.Gate.GateApi.Api
         /// Query futures order list by time range
         /// </summary>
         /// <remarks>
-        /// 
+        /// The optional &#x60;time_unit&#x60; query parameter sets the timestamp unit for &#x60;from&#x60; and &#x60;to&#x60;. Use &#x60;s&#x60; for seconds, &#x60;ms&#x60; for milliseconds, or &#x60;us&#x60; for microseconds. The default is Unix seconds. Other non-empty values cause a parameter error.  Milliseconds and microseconds apply only on order query paths that support them. For compatibility with all query paths, omit &#x60;time_unit&#x60; and send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -2995,7 +3003,7 @@ namespace Io.Gate.GateApi.Api
         /// Place batch futures orders
         /// </summary>
         /// <remarks>
-        /// - Up to 10 orders per request - If any of the order&#39;s parameters are missing or in the wrong format, all of them will not be executed, and a http status 400 error will be returned directly - If the parameters are checked and passed, all are executed. Even if there is a business logic error in the middle (such as insufficient funds), it will not affect other execution orders - The returned result is in array format, and the order corresponds to the orders in the request body - In the returned result, the &#x60;succeeded&#x60; field of type bool indicates whether the execution was successful or not - If the execution is successful, the normal order content is included; if the execution fails, the &#x60;label&#x60; field is included to indicate the cause of the error - In the rate limiting, each order is counted individually
+        /// - This endpoint does not support &#x60;rpi_taker_access&#x60;. Omit it from every order; a batch request does not obtain RPI taker eligibility through this feature. - Up to 10 orders per request - If any of the order&#39;s parameters are missing or in the wrong format, all of them will not be executed, and a http status 400 error will be returned directly - If the parameters are checked and passed, all are executed. Even if there is a business logic error in the middle (such as insufficient funds), it will not affect other execution orders - The returned result is in array format, and the order corresponds to the orders in the request body - In the returned result, the &#x60;succeeded&#x60; field of type bool indicates whether the execution was successful or not - If the execution is successful, the normal order content is included; if the execution fails, the &#x60;label&#x60; field is included to indicate the cause of the error - In the rate limiting, each order is counted individually
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -3008,7 +3016,7 @@ namespace Io.Gate.GateApi.Api
         /// Place batch futures orders
         /// </summary>
         /// <remarks>
-        /// - Up to 10 orders per request - If any of the order&#39;s parameters are missing or in the wrong format, all of them will not be executed, and a http status 400 error will be returned directly - If the parameters are checked and passed, all are executed. Even if there is a business logic error in the middle (such as insufficient funds), it will not affect other execution orders - The returned result is in array format, and the order corresponds to the orders in the request body - In the returned result, the &#x60;succeeded&#x60; field of type bool indicates whether the execution was successful or not - If the execution is successful, the normal order content is included; if the execution fails, the &#x60;label&#x60; field is included to indicate the cause of the error - In the rate limiting, each order is counted individually
+        /// - This endpoint does not support &#x60;rpi_taker_access&#x60;. Omit it from every order; a batch request does not obtain RPI taker eligibility through this feature. - Up to 10 orders per request - If any of the order&#39;s parameters are missing or in the wrong format, all of them will not be executed, and a http status 400 error will be returned directly - If the parameters are checked and passed, all are executed. Even if there is a business logic error in the middle (such as insufficient funds), it will not affect other execution orders - The returned result is in array format, and the order corresponds to the orders in the request body - In the returned result, the &#x60;succeeded&#x60; field of type bool indicates whether the execution was successful or not - If the execution is successful, the normal order content is included; if the execution fails, the &#x60;label&#x60; field is included to indicate the cause of the error - In the rate limiting, each order is counted individually
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -3106,8 +3114,9 @@ namespace Io.Gate.GateApi.Api
         /// <param name="limit">Maximum number of records returned in a single list (optional, default to 100)</param>
         /// <param name="offset">List offset, starting from 0 (optional, default to 0)</param>
         /// <param name="lastId">Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. If you need to iterate through and retrieve more records, we recommend using &#39;GET /futures/{settle}/my_trades_timerange&#39;. (optional)</param>
+        /// <param name="timeUnit">Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)</param>
         /// <returns>Task of List&lt;MyFuturesTrade&gt;</returns>
-        Task<List<MyFuturesTrade>> GetMyTradesAsync (string settle, string contract = default(string), long? order = default(long?), int? limit = default(int?), int? offset = default(int?), string lastId = default(string));
+        Task<List<MyFuturesTrade>> GetMyTradesAsync (string settle, string contract = default(string), long? order = default(long?), int? limit = default(int?), int? offset = default(int?), string lastId = default(string), string timeUnit = default(string));
 
         /// <summary>
         /// Query personal trading records
@@ -3122,8 +3131,9 @@ namespace Io.Gate.GateApi.Api
         /// <param name="limit">Maximum number of records returned in a single list (optional, default to 100)</param>
         /// <param name="offset">List offset, starting from 0 (optional, default to 0)</param>
         /// <param name="lastId">Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. If you need to iterate through and retrieve more records, we recommend using &#39;GET /futures/{settle}/my_trades_timerange&#39;. (optional)</param>
+        /// <param name="timeUnit">Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)</param>
         /// <returns>Task of ApiResponse (List&lt;MyFuturesTrade&gt;)</returns>
-        Task<ApiResponse<List<MyFuturesTrade>>> GetMyTradesAsyncWithHttpInfo (string settle, string contract = default(string), long? order = default(long?), int? limit = default(int?), int? offset = default(int?), string lastId = default(string));
+        Task<ApiResponse<List<MyFuturesTrade>>> GetMyTradesAsyncWithHttpInfo (string settle, string contract = default(string), long? order = default(long?), int? limit = default(int?), int? offset = default(int?), string lastId = default(string), string timeUnit = default(string));
         /// <summary>
         /// Query personal trading records by time range
         /// </summary>
@@ -3138,8 +3148,9 @@ namespace Io.Gate.GateApi.Api
         /// <param name="limit">Maximum number of records returned in a single list (optional, default to 100)</param>
         /// <param name="offset">List offset, starting from 0 (optional, default to 0)</param>
         /// <param name="role">Query role, maker or taker (optional)</param>
+        /// <param name="timeUnit">Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)</param>
         /// <returns>Task of List&lt;MyFuturesTradeTimeRange&gt;</returns>
-        Task<List<MyFuturesTradeTimeRange>> GetMyTradesWithTimeRangeAsync (string settle, string contract = default(string), long? from = default(long?), long? to = default(long?), int? limit = default(int?), int? offset = default(int?), string role = default(string));
+        Task<List<MyFuturesTradeTimeRange>> GetMyTradesWithTimeRangeAsync (string settle, string contract = default(string), long? from = default(long?), long? to = default(long?), int? limit = default(int?), int? offset = default(int?), string role = default(string), string timeUnit = default(string));
 
         /// <summary>
         /// Query personal trading records by time range
@@ -3155,8 +3166,9 @@ namespace Io.Gate.GateApi.Api
         /// <param name="limit">Maximum number of records returned in a single list (optional, default to 100)</param>
         /// <param name="offset">List offset, starting from 0 (optional, default to 0)</param>
         /// <param name="role">Query role, maker or taker (optional)</param>
+        /// <param name="timeUnit">Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)</param>
         /// <returns>Task of ApiResponse (List&lt;MyFuturesTradeTimeRange&gt;)</returns>
-        Task<ApiResponse<List<MyFuturesTradeTimeRange>>> GetMyTradesWithTimeRangeAsyncWithHttpInfo (string settle, string contract = default(string), long? from = default(long?), long? to = default(long?), int? limit = default(int?), int? offset = default(int?), string role = default(string));
+        Task<ApiResponse<List<MyFuturesTradeTimeRange>>> GetMyTradesWithTimeRangeAsyncWithHttpInfo (string settle, string contract = default(string), long? from = default(long?), long? to = default(long?), int? limit = default(int?), int? offset = default(int?), string role = default(string), string timeUnit = default(string));
         /// <summary>
         /// Query position close history
         /// </summary>
@@ -4837,12 +4849,13 @@ namespace Io.Gate.GateApi.Api
         /// <param name="limit">Maximum number of records returned in a single list (optional, default to 100)</param>
         /// <param name="offset">List offset, starting from 0 (optional, default to 0)</param>
         /// <param name="lastId">Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. Use &#x60;from&#x60; and &#x60;to&#x60; instead to limit time range (optional)</param>
-        /// <param name="from">Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned.  (optional)</param>
+        /// <param name="from">Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned. (optional)</param>
         /// <param name="to">Specify end time in Unix seconds, default to current time. (optional)</param>
+        /// <param name="timeUnit">Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)</param>
         /// <returns>List&lt;FuturesTrade&gt;</returns>
-        public List<FuturesTrade> ListFuturesTrades (string settle, string contract, int? limit = default(int?), int? offset = default(int?), string lastId = default(string), long? from = default(long?), long? to = default(long?))
+        public List<FuturesTrade> ListFuturesTrades (string settle, string contract, int? limit = default(int?), int? offset = default(int?), string lastId = default(string), long? from = default(long?), long? to = default(long?), string timeUnit = default(string))
         {
-             ApiResponse<List<FuturesTrade>> localVarResponse = ListFuturesTradesWithHttpInfo(settle, contract, limit, offset, lastId, from, to);
+             ApiResponse<List<FuturesTrade>> localVarResponse = ListFuturesTradesWithHttpInfo(settle, contract, limit, offset, lastId, from, to, timeUnit);
              return localVarResponse.Data;
         }
 
@@ -4855,10 +4868,11 @@ namespace Io.Gate.GateApi.Api
         /// <param name="limit">Maximum number of records returned in a single list (optional, default to 100)</param>
         /// <param name="offset">List offset, starting from 0 (optional, default to 0)</param>
         /// <param name="lastId">Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. Use &#x60;from&#x60; and &#x60;to&#x60; instead to limit time range (optional)</param>
-        /// <param name="from">Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned.  (optional)</param>
+        /// <param name="from">Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned. (optional)</param>
         /// <param name="to">Specify end time in Unix seconds, default to current time. (optional)</param>
+        /// <param name="timeUnit">Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)</param>
         /// <returns>ApiResponse of List&lt;FuturesTrade&gt;</returns>
-        public ApiResponse<List<FuturesTrade>> ListFuturesTradesWithHttpInfo (string settle, string contract, int? limit = default(int?), int? offset = default(int?), string lastId = default(string), long? from = default(long?), long? to = default(long?))
+        public ApiResponse<List<FuturesTrade>> ListFuturesTradesWithHttpInfo (string settle, string contract, int? limit = default(int?), int? offset = default(int?), string lastId = default(string), long? from = default(long?), long? to = default(long?), string timeUnit = default(string))
         {
             // verify the required parameter 'settle' is set
             if (settle == null)
@@ -4906,6 +4920,10 @@ namespace Io.Gate.GateApi.Api
             {
                 localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "to", to));
             }
+            if (timeUnit != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("timeUnit", ClientUtils.ParameterToString(timeUnit)); // header parameter
+            }
 
 
             // make the HTTP request
@@ -4929,12 +4947,13 @@ namespace Io.Gate.GateApi.Api
         /// <param name="limit">Maximum number of records returned in a single list (optional, default to 100)</param>
         /// <param name="offset">List offset, starting from 0 (optional, default to 0)</param>
         /// <param name="lastId">Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. Use &#x60;from&#x60; and &#x60;to&#x60; instead to limit time range (optional)</param>
-        /// <param name="from">Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned.  (optional)</param>
+        /// <param name="from">Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned. (optional)</param>
         /// <param name="to">Specify end time in Unix seconds, default to current time. (optional)</param>
+        /// <param name="timeUnit">Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)</param>
         /// <returns>Task of List&lt;FuturesTrade&gt;</returns>
-        public async Task<List<FuturesTrade>> ListFuturesTradesAsync (string settle, string contract, int? limit = default(int?), int? offset = default(int?), string lastId = default(string), long? from = default(long?), long? to = default(long?))
+        public async Task<List<FuturesTrade>> ListFuturesTradesAsync (string settle, string contract, int? limit = default(int?), int? offset = default(int?), string lastId = default(string), long? from = default(long?), long? to = default(long?), string timeUnit = default(string))
         {
-             Io.Gate.GateApi.Client.ApiResponse<List<FuturesTrade>> localVarResponse = await ListFuturesTradesAsyncWithHttpInfo(settle, contract, limit, offset, lastId, from, to);
+             Io.Gate.GateApi.Client.ApiResponse<List<FuturesTrade>> localVarResponse = await ListFuturesTradesAsyncWithHttpInfo(settle, contract, limit, offset, lastId, from, to, timeUnit);
              return localVarResponse.Data;
 
         }
@@ -4948,10 +4967,11 @@ namespace Io.Gate.GateApi.Api
         /// <param name="limit">Maximum number of records returned in a single list (optional, default to 100)</param>
         /// <param name="offset">List offset, starting from 0 (optional, default to 0)</param>
         /// <param name="lastId">Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. Use &#x60;from&#x60; and &#x60;to&#x60; instead to limit time range (optional)</param>
-        /// <param name="from">Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned.  (optional)</param>
+        /// <param name="from">Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned. (optional)</param>
         /// <param name="to">Specify end time in Unix seconds, default to current time. (optional)</param>
+        /// <param name="timeUnit">Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)</param>
         /// <returns>Task of ApiResponse (List&lt;FuturesTrade&gt;)</returns>
-        public async Task<ApiResponse<List<FuturesTrade>>> ListFuturesTradesAsyncWithHttpInfo (string settle, string contract, int? limit = default(int?), int? offset = default(int?), string lastId = default(string), long? from = default(long?), long? to = default(long?))
+        public async Task<ApiResponse<List<FuturesTrade>>> ListFuturesTradesAsyncWithHttpInfo (string settle, string contract, int? limit = default(int?), int? offset = default(int?), string lastId = default(string), long? from = default(long?), long? to = default(long?), string timeUnit = default(string))
         {
             // verify the required parameter 'settle' is set
             if (settle == null)
@@ -4999,6 +5019,10 @@ namespace Io.Gate.GateApi.Api
             if (to != null)
             {
                 localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "to", to));
+            }
+            if (timeUnit != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("timeUnit", ClientUtils.ParameterToString(timeUnit)); // header parameter
             }
 
 
@@ -9373,12 +9397,12 @@ namespace Io.Gate.GateApi.Api
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
-        /// <param name="futuresOrder"></param>
+        /// <param name="createFuturesOrder"></param>
         /// <param name="xGateExptime">Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)</param>
         /// <returns>FuturesOrder</returns>
-        public FuturesOrder CreateFuturesOrder (string settle, FuturesOrder futuresOrder, string xGateExptime = default(string))
+        public FuturesOrder CreateFuturesOrder (string settle, CreateFuturesOrder createFuturesOrder, string xGateExptime = default(string))
         {
-             ApiResponse<FuturesOrder> localVarResponse = CreateFuturesOrderWithHttpInfo(settle, futuresOrder, xGateExptime);
+             ApiResponse<FuturesOrder> localVarResponse = CreateFuturesOrderWithHttpInfo(settle, createFuturesOrder, xGateExptime);
              return localVarResponse.Data;
         }
 
@@ -9387,18 +9411,18 @@ namespace Io.Gate.GateApi.Api
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
-        /// <param name="futuresOrder"></param>
+        /// <param name="createFuturesOrder"></param>
         /// <param name="xGateExptime">Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)</param>
         /// <returns>ApiResponse of FuturesOrder</returns>
-        public ApiResponse<FuturesOrder> CreateFuturesOrderWithHttpInfo (string settle, FuturesOrder futuresOrder, string xGateExptime = default(string))
+        public ApiResponse<FuturesOrder> CreateFuturesOrderWithHttpInfo (string settle, CreateFuturesOrder createFuturesOrder, string xGateExptime = default(string))
         {
             // verify the required parameter 'settle' is set
             if (settle == null)
                 throw new ApiException(400, "Missing required parameter 'settle' when calling FuturesApi->CreateFuturesOrder");
 
-            // verify the required parameter 'futuresOrder' is set
-            if (futuresOrder == null)
-                throw new ApiException(400, "Missing required parameter 'futuresOrder' when calling FuturesApi->CreateFuturesOrder");
+            // verify the required parameter 'createFuturesOrder' is set
+            if (createFuturesOrder == null)
+                throw new ApiException(400, "Missing required parameter 'createFuturesOrder' when calling FuturesApi->CreateFuturesOrder");
 
             RequestOptions localVarRequestOptions = new RequestOptions();
 
@@ -9422,7 +9446,7 @@ namespace Io.Gate.GateApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("x-gate-exptime", ClientUtils.ParameterToString(xGateExptime)); // header parameter
             }
-            localVarRequestOptions.Data = futuresOrder;
+            localVarRequestOptions.Data = createFuturesOrder;
 
             // authentication (apiv4) required
             localVarRequestOptions.RequireApiV4Auth = true;
@@ -9444,12 +9468,12 @@ namespace Io.Gate.GateApi.Api
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
-        /// <param name="futuresOrder"></param>
+        /// <param name="createFuturesOrder"></param>
         /// <param name="xGateExptime">Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)</param>
         /// <returns>Task of FuturesOrder</returns>
-        public async Task<FuturesOrder> CreateFuturesOrderAsync (string settle, FuturesOrder futuresOrder, string xGateExptime = default(string))
+        public async Task<FuturesOrder> CreateFuturesOrderAsync (string settle, CreateFuturesOrder createFuturesOrder, string xGateExptime = default(string))
         {
-             Io.Gate.GateApi.Client.ApiResponse<FuturesOrder> localVarResponse = await CreateFuturesOrderAsyncWithHttpInfo(settle, futuresOrder, xGateExptime);
+             Io.Gate.GateApi.Client.ApiResponse<FuturesOrder> localVarResponse = await CreateFuturesOrderAsyncWithHttpInfo(settle, createFuturesOrder, xGateExptime);
              return localVarResponse.Data;
 
         }
@@ -9459,18 +9483,18 @@ namespace Io.Gate.GateApi.Api
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
-        /// <param name="futuresOrder"></param>
+        /// <param name="createFuturesOrder"></param>
         /// <param name="xGateExptime">Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)</param>
         /// <returns>Task of ApiResponse (FuturesOrder)</returns>
-        public async Task<ApiResponse<FuturesOrder>> CreateFuturesOrderAsyncWithHttpInfo (string settle, FuturesOrder futuresOrder, string xGateExptime = default(string))
+        public async Task<ApiResponse<FuturesOrder>> CreateFuturesOrderAsyncWithHttpInfo (string settle, CreateFuturesOrder createFuturesOrder, string xGateExptime = default(string))
         {
             // verify the required parameter 'settle' is set
             if (settle == null)
                 throw new ApiException(400, "Missing required parameter 'settle' when calling FuturesApi->CreateFuturesOrder");
 
-            // verify the required parameter 'futuresOrder' is set
-            if (futuresOrder == null)
-                throw new ApiException(400, "Missing required parameter 'futuresOrder' when calling FuturesApi->CreateFuturesOrder");
+            // verify the required parameter 'createFuturesOrder' is set
+            if (createFuturesOrder == null)
+                throw new ApiException(400, "Missing required parameter 'createFuturesOrder' when calling FuturesApi->CreateFuturesOrder");
 
 
             RequestOptions localVarRequestOptions = new RequestOptions();
@@ -9495,7 +9519,7 @@ namespace Io.Gate.GateApi.Api
             {
                 localVarRequestOptions.HeaderParameters.Add("x-gate-exptime", ClientUtils.ParameterToString(xGateExptime)); // header parameter
             }
-            localVarRequestOptions.Data = futuresOrder;
+            localVarRequestOptions.Data = createFuturesOrder;
 
             // authentication (apiv4) required
             localVarRequestOptions.RequireApiV4Auth = true;
@@ -9703,7 +9727,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query futures order list by time range 
+        /// Query futures order list by time range The optional &#x60;time_unit&#x60; query parameter sets the timestamp unit for &#x60;from&#x60; and &#x60;to&#x60;. Use &#x60;s&#x60; for seconds, &#x60;ms&#x60; for milliseconds, or &#x60;us&#x60; for microseconds. The default is Unix seconds. Other non-empty values cause a parameter error.  Milliseconds and microseconds apply only on order query paths that support them. For compatibility with all query paths, omit &#x60;time_unit&#x60; and send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -9720,7 +9744,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query futures order list by time range 
+        /// Query futures order list by time range The optional &#x60;time_unit&#x60; query parameter sets the timestamp unit for &#x60;from&#x60; and &#x60;to&#x60;. Use &#x60;s&#x60; for seconds, &#x60;ms&#x60; for milliseconds, or &#x60;us&#x60; for microseconds. The default is Unix seconds. Other non-empty values cause a parameter error.  Milliseconds and microseconds apply only on order query paths that support them. For compatibility with all query paths, omit &#x60;time_unit&#x60; and send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -9790,7 +9814,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query futures order list by time range 
+        /// Query futures order list by time range The optional &#x60;time_unit&#x60; query parameter sets the timestamp unit for &#x60;from&#x60; and &#x60;to&#x60;. Use &#x60;s&#x60; for seconds, &#x60;ms&#x60; for milliseconds, or &#x60;us&#x60; for microseconds. The default is Unix seconds. Other non-empty values cause a parameter error.  Milliseconds and microseconds apply only on order query paths that support them. For compatibility with all query paths, omit &#x60;time_unit&#x60; and send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -9808,7 +9832,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query futures order list by time range 
+        /// Query futures order list by time range The optional &#x60;time_unit&#x60; query parameter sets the timestamp unit for &#x60;from&#x60; and &#x60;to&#x60;. Use &#x60;s&#x60; for seconds, &#x60;ms&#x60; for milliseconds, or &#x60;us&#x60; for microseconds. The default is Unix seconds. Other non-empty values cause a parameter error.  Milliseconds and microseconds apply only on order query paths that support them. For compatibility with all query paths, omit &#x60;time_unit&#x60; and send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -9880,7 +9904,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Place batch futures orders - Up to 10 orders per request - If any of the order&#39;s parameters are missing or in the wrong format, all of them will not be executed, and a http status 400 error will be returned directly - If the parameters are checked and passed, all are executed. Even if there is a business logic error in the middle (such as insufficient funds), it will not affect other execution orders - The returned result is in array format, and the order corresponds to the orders in the request body - In the returned result, the &#x60;succeeded&#x60; field of type bool indicates whether the execution was successful or not - If the execution is successful, the normal order content is included; if the execution fails, the &#x60;label&#x60; field is included to indicate the cause of the error - In the rate limiting, each order is counted individually
+        /// Place batch futures orders - This endpoint does not support &#x60;rpi_taker_access&#x60;. Omit it from every order; a batch request does not obtain RPI taker eligibility through this feature. - Up to 10 orders per request - If any of the order&#39;s parameters are missing or in the wrong format, all of them will not be executed, and a http status 400 error will be returned directly - If the parameters are checked and passed, all are executed. Even if there is a business logic error in the middle (such as insufficient funds), it will not affect other execution orders - The returned result is in array format, and the order corresponds to the orders in the request body - In the returned result, the &#x60;succeeded&#x60; field of type bool indicates whether the execution was successful or not - If the execution is successful, the normal order content is included; if the execution fails, the &#x60;label&#x60; field is included to indicate the cause of the error - In the rate limiting, each order is counted individually
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -9894,7 +9918,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Place batch futures orders - Up to 10 orders per request - If any of the order&#39;s parameters are missing or in the wrong format, all of them will not be executed, and a http status 400 error will be returned directly - If the parameters are checked and passed, all are executed. Even if there is a business logic error in the middle (such as insufficient funds), it will not affect other execution orders - The returned result is in array format, and the order corresponds to the orders in the request body - In the returned result, the &#x60;succeeded&#x60; field of type bool indicates whether the execution was successful or not - If the execution is successful, the normal order content is included; if the execution fails, the &#x60;label&#x60; field is included to indicate the cause of the error - In the rate limiting, each order is counted individually
+        /// Place batch futures orders - This endpoint does not support &#x60;rpi_taker_access&#x60;. Omit it from every order; a batch request does not obtain RPI taker eligibility through this feature. - Up to 10 orders per request - If any of the order&#39;s parameters are missing or in the wrong format, all of them will not be executed, and a http status 400 error will be returned directly - If the parameters are checked and passed, all are executed. Even if there is a business logic error in the middle (such as insufficient funds), it will not affect other execution orders - The returned result is in array format, and the order corresponds to the orders in the request body - In the returned result, the &#x60;succeeded&#x60; field of type bool indicates whether the execution was successful or not - If the execution is successful, the normal order content is included; if the execution fails, the &#x60;label&#x60; field is included to indicate the cause of the error - In the rate limiting, each order is counted individually
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -9951,7 +9975,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Place batch futures orders - Up to 10 orders per request - If any of the order&#39;s parameters are missing or in the wrong format, all of them will not be executed, and a http status 400 error will be returned directly - If the parameters are checked and passed, all are executed. Even if there is a business logic error in the middle (such as insufficient funds), it will not affect other execution orders - The returned result is in array format, and the order corresponds to the orders in the request body - In the returned result, the &#x60;succeeded&#x60; field of type bool indicates whether the execution was successful or not - If the execution is successful, the normal order content is included; if the execution fails, the &#x60;label&#x60; field is included to indicate the cause of the error - In the rate limiting, each order is counted individually
+        /// Place batch futures orders - This endpoint does not support &#x60;rpi_taker_access&#x60;. Omit it from every order; a batch request does not obtain RPI taker eligibility through this feature. - Up to 10 orders per request - If any of the order&#39;s parameters are missing or in the wrong format, all of them will not be executed, and a http status 400 error will be returned directly - If the parameters are checked and passed, all are executed. Even if there is a business logic error in the middle (such as insufficient funds), it will not affect other execution orders - The returned result is in array format, and the order corresponds to the orders in the request body - In the returned result, the &#x60;succeeded&#x60; field of type bool indicates whether the execution was successful or not - If the execution is successful, the normal order content is included; if the execution fails, the &#x60;label&#x60; field is included to indicate the cause of the error - In the rate limiting, each order is counted individually
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -9966,7 +9990,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Place batch futures orders - Up to 10 orders per request - If any of the order&#39;s parameters are missing or in the wrong format, all of them will not be executed, and a http status 400 error will be returned directly - If the parameters are checked and passed, all are executed. Even if there is a business logic error in the middle (such as insufficient funds), it will not affect other execution orders - The returned result is in array format, and the order corresponds to the orders in the request body - In the returned result, the &#x60;succeeded&#x60; field of type bool indicates whether the execution was successful or not - If the execution is successful, the normal order content is included; if the execution fails, the &#x60;label&#x60; field is included to indicate the cause of the error - In the rate limiting, each order is counted individually
+        /// Place batch futures orders - This endpoint does not support &#x60;rpi_taker_access&#x60;. Omit it from every order; a batch request does not obtain RPI taker eligibility through this feature. - Up to 10 orders per request - If any of the order&#39;s parameters are missing or in the wrong format, all of them will not be executed, and a http status 400 error will be returned directly - If the parameters are checked and passed, all are executed. Even if there is a business logic error in the middle (such as insufficient funds), it will not affect other execution orders - The returned result is in array format, and the order corresponds to the orders in the request body - In the returned result, the &#x60;succeeded&#x60; field of type bool indicates whether the execution was successful or not - If the execution is successful, the normal order content is included; if the execution fails, the &#x60;label&#x60; field is included to indicate the cause of the error - In the rate limiting, each order is counted individually
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="settle">Perpetual futures settlement currency</param>
@@ -10479,10 +10503,11 @@ namespace Io.Gate.GateApi.Api
         /// <param name="limit">Maximum number of records returned in a single list (optional, default to 100)</param>
         /// <param name="offset">List offset, starting from 0 (optional, default to 0)</param>
         /// <param name="lastId">Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. If you need to iterate through and retrieve more records, we recommend using &#39;GET /futures/{settle}/my_trades_timerange&#39;. (optional)</param>
+        /// <param name="timeUnit">Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)</param>
         /// <returns>List&lt;MyFuturesTrade&gt;</returns>
-        public List<MyFuturesTrade> GetMyTrades (string settle, string contract = default(string), long? order = default(long?), int? limit = default(int?), int? offset = default(int?), string lastId = default(string))
+        public List<MyFuturesTrade> GetMyTrades (string settle, string contract = default(string), long? order = default(long?), int? limit = default(int?), int? offset = default(int?), string lastId = default(string), string timeUnit = default(string))
         {
-             ApiResponse<List<MyFuturesTrade>> localVarResponse = GetMyTradesWithHttpInfo(settle, contract, order, limit, offset, lastId);
+             ApiResponse<List<MyFuturesTrade>> localVarResponse = GetMyTradesWithHttpInfo(settle, contract, order, limit, offset, lastId, timeUnit);
              return localVarResponse.Data;
         }
 
@@ -10496,8 +10521,9 @@ namespace Io.Gate.GateApi.Api
         /// <param name="limit">Maximum number of records returned in a single list (optional, default to 100)</param>
         /// <param name="offset">List offset, starting from 0 (optional, default to 0)</param>
         /// <param name="lastId">Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. If you need to iterate through and retrieve more records, we recommend using &#39;GET /futures/{settle}/my_trades_timerange&#39;. (optional)</param>
+        /// <param name="timeUnit">Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)</param>
         /// <returns>ApiResponse of List&lt;MyFuturesTrade&gt;</returns>
-        public ApiResponse<List<MyFuturesTrade>> GetMyTradesWithHttpInfo (string settle, string contract = default(string), long? order = default(long?), int? limit = default(int?), int? offset = default(int?), string lastId = default(string))
+        public ApiResponse<List<MyFuturesTrade>> GetMyTradesWithHttpInfo (string settle, string contract = default(string), long? order = default(long?), int? limit = default(int?), int? offset = default(int?), string lastId = default(string), string timeUnit = default(string))
         {
             // verify the required parameter 'settle' is set
             if (settle == null)
@@ -10540,6 +10566,10 @@ namespace Io.Gate.GateApi.Api
             {
                 localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "last_id", lastId));
             }
+            if (timeUnit != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("timeUnit", ClientUtils.ParameterToString(timeUnit)); // header parameter
+            }
 
             // authentication (apiv4) required
             localVarRequestOptions.RequireApiV4Auth = true;
@@ -10566,10 +10596,11 @@ namespace Io.Gate.GateApi.Api
         /// <param name="limit">Maximum number of records returned in a single list (optional, default to 100)</param>
         /// <param name="offset">List offset, starting from 0 (optional, default to 0)</param>
         /// <param name="lastId">Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. If you need to iterate through and retrieve more records, we recommend using &#39;GET /futures/{settle}/my_trades_timerange&#39;. (optional)</param>
+        /// <param name="timeUnit">Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)</param>
         /// <returns>Task of List&lt;MyFuturesTrade&gt;</returns>
-        public async Task<List<MyFuturesTrade>> GetMyTradesAsync (string settle, string contract = default(string), long? order = default(long?), int? limit = default(int?), int? offset = default(int?), string lastId = default(string))
+        public async Task<List<MyFuturesTrade>> GetMyTradesAsync (string settle, string contract = default(string), long? order = default(long?), int? limit = default(int?), int? offset = default(int?), string lastId = default(string), string timeUnit = default(string))
         {
-             Io.Gate.GateApi.Client.ApiResponse<List<MyFuturesTrade>> localVarResponse = await GetMyTradesAsyncWithHttpInfo(settle, contract, order, limit, offset, lastId);
+             Io.Gate.GateApi.Client.ApiResponse<List<MyFuturesTrade>> localVarResponse = await GetMyTradesAsyncWithHttpInfo(settle, contract, order, limit, offset, lastId, timeUnit);
              return localVarResponse.Data;
 
         }
@@ -10584,8 +10615,9 @@ namespace Io.Gate.GateApi.Api
         /// <param name="limit">Maximum number of records returned in a single list (optional, default to 100)</param>
         /// <param name="offset">List offset, starting from 0 (optional, default to 0)</param>
         /// <param name="lastId">Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. If you need to iterate through and retrieve more records, we recommend using &#39;GET /futures/{settle}/my_trades_timerange&#39;. (optional)</param>
+        /// <param name="timeUnit">Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)</param>
         /// <returns>Task of ApiResponse (List&lt;MyFuturesTrade&gt;)</returns>
-        public async Task<ApiResponse<List<MyFuturesTrade>>> GetMyTradesAsyncWithHttpInfo (string settle, string contract = default(string), long? order = default(long?), int? limit = default(int?), int? offset = default(int?), string lastId = default(string))
+        public async Task<ApiResponse<List<MyFuturesTrade>>> GetMyTradesAsyncWithHttpInfo (string settle, string contract = default(string), long? order = default(long?), int? limit = default(int?), int? offset = default(int?), string lastId = default(string), string timeUnit = default(string))
         {
             // verify the required parameter 'settle' is set
             if (settle == null)
@@ -10628,6 +10660,10 @@ namespace Io.Gate.GateApi.Api
             if (lastId != null)
             {
                 localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "last_id", lastId));
+            }
+            if (timeUnit != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("timeUnit", ClientUtils.ParameterToString(timeUnit)); // header parameter
             }
 
             // authentication (apiv4) required
@@ -10657,10 +10693,11 @@ namespace Io.Gate.GateApi.Api
         /// <param name="limit">Maximum number of records returned in a single list (optional, default to 100)</param>
         /// <param name="offset">List offset, starting from 0 (optional, default to 0)</param>
         /// <param name="role">Query role, maker or taker (optional)</param>
+        /// <param name="timeUnit">Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)</param>
         /// <returns>List&lt;MyFuturesTradeTimeRange&gt;</returns>
-        public List<MyFuturesTradeTimeRange> GetMyTradesWithTimeRange (string settle, string contract = default(string), long? from = default(long?), long? to = default(long?), int? limit = default(int?), int? offset = default(int?), string role = default(string))
+        public List<MyFuturesTradeTimeRange> GetMyTradesWithTimeRange (string settle, string contract = default(string), long? from = default(long?), long? to = default(long?), int? limit = default(int?), int? offset = default(int?), string role = default(string), string timeUnit = default(string))
         {
-             ApiResponse<List<MyFuturesTradeTimeRange>> localVarResponse = GetMyTradesWithTimeRangeWithHttpInfo(settle, contract, from, to, limit, offset, role);
+             ApiResponse<List<MyFuturesTradeTimeRange>> localVarResponse = GetMyTradesWithTimeRangeWithHttpInfo(settle, contract, from, to, limit, offset, role, timeUnit);
              return localVarResponse.Data;
         }
 
@@ -10675,8 +10712,9 @@ namespace Io.Gate.GateApi.Api
         /// <param name="limit">Maximum number of records returned in a single list (optional, default to 100)</param>
         /// <param name="offset">List offset, starting from 0 (optional, default to 0)</param>
         /// <param name="role">Query role, maker or taker (optional)</param>
+        /// <param name="timeUnit">Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)</param>
         /// <returns>ApiResponse of List&lt;MyFuturesTradeTimeRange&gt;</returns>
-        public ApiResponse<List<MyFuturesTradeTimeRange>> GetMyTradesWithTimeRangeWithHttpInfo (string settle, string contract = default(string), long? from = default(long?), long? to = default(long?), int? limit = default(int?), int? offset = default(int?), string role = default(string))
+        public ApiResponse<List<MyFuturesTradeTimeRange>> GetMyTradesWithTimeRangeWithHttpInfo (string settle, string contract = default(string), long? from = default(long?), long? to = default(long?), int? limit = default(int?), int? offset = default(int?), string role = default(string), string timeUnit = default(string))
         {
             // verify the required parameter 'settle' is set
             if (settle == null)
@@ -10723,6 +10761,10 @@ namespace Io.Gate.GateApi.Api
             {
                 localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "role", role));
             }
+            if (timeUnit != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("timeUnit", ClientUtils.ParameterToString(timeUnit)); // header parameter
+            }
 
             // authentication (apiv4) required
             localVarRequestOptions.RequireApiV4Auth = true;
@@ -10750,10 +10792,11 @@ namespace Io.Gate.GateApi.Api
         /// <param name="limit">Maximum number of records returned in a single list (optional, default to 100)</param>
         /// <param name="offset">List offset, starting from 0 (optional, default to 0)</param>
         /// <param name="role">Query role, maker or taker (optional)</param>
+        /// <param name="timeUnit">Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)</param>
         /// <returns>Task of List&lt;MyFuturesTradeTimeRange&gt;</returns>
-        public async Task<List<MyFuturesTradeTimeRange>> GetMyTradesWithTimeRangeAsync (string settle, string contract = default(string), long? from = default(long?), long? to = default(long?), int? limit = default(int?), int? offset = default(int?), string role = default(string))
+        public async Task<List<MyFuturesTradeTimeRange>> GetMyTradesWithTimeRangeAsync (string settle, string contract = default(string), long? from = default(long?), long? to = default(long?), int? limit = default(int?), int? offset = default(int?), string role = default(string), string timeUnit = default(string))
         {
-             Io.Gate.GateApi.Client.ApiResponse<List<MyFuturesTradeTimeRange>> localVarResponse = await GetMyTradesWithTimeRangeAsyncWithHttpInfo(settle, contract, from, to, limit, offset, role);
+             Io.Gate.GateApi.Client.ApiResponse<List<MyFuturesTradeTimeRange>> localVarResponse = await GetMyTradesWithTimeRangeAsyncWithHttpInfo(settle, contract, from, to, limit, offset, role, timeUnit);
              return localVarResponse.Data;
 
         }
@@ -10769,8 +10812,9 @@ namespace Io.Gate.GateApi.Api
         /// <param name="limit">Maximum number of records returned in a single list (optional, default to 100)</param>
         /// <param name="offset">List offset, starting from 0 (optional, default to 0)</param>
         /// <param name="role">Query role, maker or taker (optional)</param>
+        /// <param name="timeUnit">Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)</param>
         /// <returns>Task of ApiResponse (List&lt;MyFuturesTradeTimeRange&gt;)</returns>
-        public async Task<ApiResponse<List<MyFuturesTradeTimeRange>>> GetMyTradesWithTimeRangeAsyncWithHttpInfo (string settle, string contract = default(string), long? from = default(long?), long? to = default(long?), int? limit = default(int?), int? offset = default(int?), string role = default(string))
+        public async Task<ApiResponse<List<MyFuturesTradeTimeRange>>> GetMyTradesWithTimeRangeAsyncWithHttpInfo (string settle, string contract = default(string), long? from = default(long?), long? to = default(long?), int? limit = default(int?), int? offset = default(int?), string role = default(string), string timeUnit = default(string))
         {
             // verify the required parameter 'settle' is set
             if (settle == null)
@@ -10817,6 +10861,10 @@ namespace Io.Gate.GateApi.Api
             if (role != null)
             {
                 localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "role", role));
+            }
+            if (timeUnit != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("timeUnit", ClientUtils.ParameterToString(timeUnit)); // header parameter
             }
 
             // authentication (apiv4) required

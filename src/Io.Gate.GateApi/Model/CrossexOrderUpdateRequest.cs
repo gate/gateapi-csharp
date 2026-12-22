@@ -33,8 +33,8 @@ namespace Io.Gate.GateApi.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CrossexOrderUpdateRequest" /> class.
         /// </summary>
-        /// <param name="qty">modify amount.</param>
-        /// <param name="price">modify price.</param>
+        /// <param name="qty">New quantity. Omit this field or send &#x60;\&quot;0\&quot;&#x60; to keep the current quantity..</param>
+        /// <param name="price">New price. Omit this field or send &#x60;\&quot;0\&quot;&#x60; to keep the current price..</param>
         public CrossexOrderUpdateRequest(string qty = default(string), string price = default(string))
         {
             this.Qty = qty;
@@ -42,17 +42,17 @@ namespace Io.Gate.GateApi.Model
         }
 
         /// <summary>
-        /// modify amount
+        /// New quantity. Omit this field or send &#x60;\&quot;0\&quot;&#x60; to keep the current quantity.
         /// </summary>
-        /// <value>modify amount</value>
+        /// <value>New quantity. Omit this field or send &#x60;\&quot;0\&quot;&#x60; to keep the current quantity.</value>
         [DataMember(Name="qty")]
         
         public string Qty { get; set; }
 
         /// <summary>
-        /// modify price
+        /// New price. Omit this field or send &#x60;\&quot;0\&quot;&#x60; to keep the current price.
         /// </summary>
-        /// <value>modify price</value>
+        /// <value>New price. Omit this field or send &#x60;\&quot;0\&quot;&#x60; to keep the current price.</value>
         [DataMember(Name="price")]
         
         public string Price { get; set; }

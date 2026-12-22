@@ -45,8 +45,8 @@ namespace Io.Gate.GateApi.Model
         /// <param name="symbol">Unique trading pair identifiers, e.g. &#x60;BINANCE_SPOT_BTC_USDT&#x60;, &#x60;BINANCE_FUTURE_BTC_USDT&#x60;. (required).</param>
         /// <param name="side">Side (&#x60;BUY&#x60; buy / &#x60;SELL&#x60; sell). (required).</param>
         /// <param name="type">Order type (&#x60;LIMIT&#x60; limit / &#x60;MARKET&#x60; market). (required).</param>
-        /// <param name="attribute">Order attributes (&#x60;COMMON&#x60; normal / &#x60;LIQ&#x60; liquidation takeover / &#x60;REDUCE&#x60; liquidation reduction / &#x60;ADL&#x60; auto-deleverage / &#x60;SETTLEMENT&#x60; delisting settlement). (required).</param>
-        /// <param name="exchangeType">Exchange type (BINANCE / OKX / GATE / BYBIT / KRAKEN / HYPERLIQUID / DERIBIT / LIGHTER). Stocks and ETFs return the listing market (US / HK / KR / JP) (required).</param>
+        /// <param name="attribute">Order attribute (&#x60;COMMON&#x60;: regular order, &#x60;LIQ&#x60;: liquidation takeover order, &#x60;REDUCE&#x60;: position reduction during liquidation, &#x60;ADL&#x60;: auto-deleveraging order, &#x60;SETTLEMENT&#x60;: delisting settlement order, &#x60;REBASE&#x60;: system-generated rebase order).  When a contract rebase converts a position, the system creates one order that closes the original position and one that opens the adjusted position. Both orders have status &#x60;FILLED&#x60; and attribute &#x60;REBASE&#x60;.  If the venue&#39;s rules only allow the original position to be closed, CrossEx does not open a replacement position automatically. The closing order has status &#x60;FILLED&#x60; and attribute &#x60;SETTLEMENT&#x60;. (required).</param>
+        /// <param name="exchangeType">Trading venue (&#x60;BINANCE&#x60;, &#x60;OKX&#x60;, &#x60;GATE&#x60;, &#x60;BYBIT&#x60;, &#x60;KRAKEN&#x60;, &#x60;HYPERLIQUID&#x60;, &#x60;DERIBIT&#x60;, &#x60;LIGHTER&#x60;, or &#x60;ASTER&#x60;). For stocks and ETFs, returns the listing market (&#x60;US&#x60;, &#x60;HK&#x60;, &#x60;KR&#x60;, or &#x60;JP&#x60;). (required).</param>
         /// <param name="businessType">Business type (SPOT: spot / FUTURE: futures / MARGIN: margin / CONVERT: flash swap / STOCK: stocks / ETF: exchange-traded funds) (required).</param>
         /// <param name="qty">Order quantity in the base currency. (required).</param>
         /// <param name="quoteQty">Order quantity in the quote currency. (required).</param>
@@ -59,7 +59,7 @@ namespace Io.Gate.GateApi.Model
         /// <param name="fee">Fee amount. (required).</param>
         /// <param name="reduceOnly">Reduce-only order (&#x60;\&quot;true\&quot;&#x60; or &#x60;\&quot;false\&quot;&#x60;). (required).</param>
         /// <param name="leverage">Order leverage multiplier. (required).</param>
-        /// <param name="reason">Failure reason description. (required).</param>
+        /// <param name="reason">Reason for an order failure or cancellation. A system-generated &#x60;REBASE&#x60; order uses this field for the position adjustment ratio, such as &#x60;POSITION_REBASE_RATIO&#x3D;10&#x60;. (required).</param>
         /// <param name="lastExecutedQty">Base quantity of the latest fill. (required).</param>
         /// <param name="lastExecutedPrice">Price of the latest fill. Stocks and ETFs use the listing market currency (USD/HKD/KRW/JPY) (required).</param>
         /// <param name="lastExecutedAmount">Amount of the latest fill. Stocks and ETFs use the listing market currency (USD/HKD/KRW/JPY) (required).</param>
@@ -183,17 +183,17 @@ namespace Io.Gate.GateApi.Model
         public string Type { get; set; }
 
         /// <summary>
-        /// Order attributes (&#x60;COMMON&#x60; normal / &#x60;LIQ&#x60; liquidation takeover / &#x60;REDUCE&#x60; liquidation reduction / &#x60;ADL&#x60; auto-deleverage / &#x60;SETTLEMENT&#x60; delisting settlement).
+        /// Order attribute (&#x60;COMMON&#x60;: regular order, &#x60;LIQ&#x60;: liquidation takeover order, &#x60;REDUCE&#x60;: position reduction during liquidation, &#x60;ADL&#x60;: auto-deleveraging order, &#x60;SETTLEMENT&#x60;: delisting settlement order, &#x60;REBASE&#x60;: system-generated rebase order).  When a contract rebase converts a position, the system creates one order that closes the original position and one that opens the adjusted position. Both orders have status &#x60;FILLED&#x60; and attribute &#x60;REBASE&#x60;.  If the venue&#39;s rules only allow the original position to be closed, CrossEx does not open a replacement position automatically. The closing order has status &#x60;FILLED&#x60; and attribute &#x60;SETTLEMENT&#x60;.
         /// </summary>
-        /// <value>Order attributes (&#x60;COMMON&#x60; normal / &#x60;LIQ&#x60; liquidation takeover / &#x60;REDUCE&#x60; liquidation reduction / &#x60;ADL&#x60; auto-deleverage / &#x60;SETTLEMENT&#x60; delisting settlement).</value>
+        /// <value>Order attribute (&#x60;COMMON&#x60;: regular order, &#x60;LIQ&#x60;: liquidation takeover order, &#x60;REDUCE&#x60;: position reduction during liquidation, &#x60;ADL&#x60;: auto-deleveraging order, &#x60;SETTLEMENT&#x60;: delisting settlement order, &#x60;REBASE&#x60;: system-generated rebase order).  When a contract rebase converts a position, the system creates one order that closes the original position and one that opens the adjusted position. Both orders have status &#x60;FILLED&#x60; and attribute &#x60;REBASE&#x60;.  If the venue&#39;s rules only allow the original position to be closed, CrossEx does not open a replacement position automatically. The closing order has status &#x60;FILLED&#x60; and attribute &#x60;SETTLEMENT&#x60;.</value>
         [DataMember(Name="attribute")]
         
         public string Attribute { get; set; }
 
         /// <summary>
-        /// Exchange type (BINANCE / OKX / GATE / BYBIT / KRAKEN / HYPERLIQUID / DERIBIT / LIGHTER). Stocks and ETFs return the listing market (US / HK / KR / JP)
+        /// Trading venue (&#x60;BINANCE&#x60;, &#x60;OKX&#x60;, &#x60;GATE&#x60;, &#x60;BYBIT&#x60;, &#x60;KRAKEN&#x60;, &#x60;HYPERLIQUID&#x60;, &#x60;DERIBIT&#x60;, &#x60;LIGHTER&#x60;, or &#x60;ASTER&#x60;). For stocks and ETFs, returns the listing market (&#x60;US&#x60;, &#x60;HK&#x60;, &#x60;KR&#x60;, or &#x60;JP&#x60;).
         /// </summary>
-        /// <value>Exchange type (BINANCE / OKX / GATE / BYBIT / KRAKEN / HYPERLIQUID / DERIBIT / LIGHTER). Stocks and ETFs return the listing market (US / HK / KR / JP)</value>
+        /// <value>Trading venue (&#x60;BINANCE&#x60;, &#x60;OKX&#x60;, &#x60;GATE&#x60;, &#x60;BYBIT&#x60;, &#x60;KRAKEN&#x60;, &#x60;HYPERLIQUID&#x60;, &#x60;DERIBIT&#x60;, &#x60;LIGHTER&#x60;, or &#x60;ASTER&#x60;). For stocks and ETFs, returns the listing market (&#x60;US&#x60;, &#x60;HK&#x60;, &#x60;KR&#x60;, or &#x60;JP&#x60;).</value>
         [DataMember(Name="exchange_type")]
         
         public string ExchangeType { get; set; }
@@ -295,9 +295,9 @@ namespace Io.Gate.GateApi.Model
         public string Leverage { get; set; }
 
         /// <summary>
-        /// Failure reason description.
+        /// Reason for an order failure or cancellation. A system-generated &#x60;REBASE&#x60; order uses this field for the position adjustment ratio, such as &#x60;POSITION_REBASE_RATIO&#x3D;10&#x60;.
         /// </summary>
-        /// <value>Failure reason description.</value>
+        /// <value>Reason for an order failure or cancellation. A system-generated &#x60;REBASE&#x60; order uses this field for the position adjustment ratio, such as &#x60;POSITION_REBASE_RATIO&#x3D;10&#x60;.</value>
         [DataMember(Name="reason")]
         
         public string Reason { get; set; }

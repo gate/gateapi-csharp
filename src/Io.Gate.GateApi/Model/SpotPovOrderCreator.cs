@@ -75,7 +75,7 @@ namespace Io.Gate.GateApi.Model
         /// <param name="ttl">Time to live. Valid values: 1h, 6h, 12h, 1d, 2d, 3d, 4d, 5d, 6d, and 7d (required).</param>
         /// <param name="limitPrice">Limit price. If omitted, the market price is used.</param>
         /// <param name="triggerPrice">Trigger price. If omitted, the order is triggered immediately.</param>
-        /// <param name="text">Order custom information. Users can set custom ID with this field. Custom fields must meet the following conditions:  1. Must start with &#x60;t-&#x60; 2. Excluding &#x60;t-&#x60;, length cannot exceed 28 bytes 3. Can only contain numbers, letters, underscore(_), hyphen(-) or dot(.) .</param>
+        /// <param name="text">Order custom information. Users can set custom ID with this field. Custom fields must meet the following conditions:  1. Must start with &#x60;t-&#x60; 2. Excluding &#x60;t-&#x60;, length cannot exceed 28 bytes 3. Can only contain numbers, letters, underscore(_), hyphen(-) or dot(.).</param>
         public SpotPovOrderCreator(string currencyPair = default(string), SideEnum side = default(SideEnum), string amount = default(string), int participationRate = default(int), string ttl = default(string), string limitPrice = default(string), string triggerPrice = default(string), string text = default(string))
         {
             // to ensure "currencyPair" is required (not null)
@@ -140,9 +140,9 @@ namespace Io.Gate.GateApi.Model
         public string TriggerPrice { get; set; }
 
         /// <summary>
-        /// Order custom information. Users can set custom ID with this field. Custom fields must meet the following conditions:  1. Must start with &#x60;t-&#x60; 2. Excluding &#x60;t-&#x60;, length cannot exceed 28 bytes 3. Can only contain numbers, letters, underscore(_), hyphen(-) or dot(.) 
+        /// Order custom information. Users can set custom ID with this field. Custom fields must meet the following conditions:  1. Must start with &#x60;t-&#x60; 2. Excluding &#x60;t-&#x60;, length cannot exceed 28 bytes 3. Can only contain numbers, letters, underscore(_), hyphen(-) or dot(.)
         /// </summary>
-        /// <value>Order custom information. Users can set custom ID with this field. Custom fields must meet the following conditions:  1. Must start with &#x60;t-&#x60; 2. Excluding &#x60;t-&#x60;, length cannot exceed 28 bytes 3. Can only contain numbers, letters, underscore(_), hyphen(-) or dot(.) </value>
+        /// <value>Order custom information. Users can set custom ID with this field. Custom fields must meet the following conditions:  1. Must start with &#x60;t-&#x60; 2. Excluding &#x60;t-&#x60;, length cannot exceed 28 bytes 3. Can only contain numbers, letters, underscore(_), hyphen(-) or dot(.)</value>
         [DataMember(Name="text")]
         
         public string Text { get; set; }

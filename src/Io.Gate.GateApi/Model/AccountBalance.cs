@@ -25,7 +25,7 @@ using OpenAPIDateConverter = Io.Gate.GateApi.Client.OpenAPIDateConverter;
 namespace Io.Gate.GateApi.Model
 {
     /// <summary>
-    /// Total balances calculated with specified currency unit
+    /// Total account balance converted to the target currency
     /// </summary>
     [DataContract]
     public partial class AccountBalance :  IEquatable<AccountBalance>, IValidatableObject

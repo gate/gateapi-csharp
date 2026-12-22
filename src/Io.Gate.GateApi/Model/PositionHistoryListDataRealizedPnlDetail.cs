@@ -35,7 +35,7 @@ namespace Io.Gate.GateApi.Model
         /// </summary>
         /// <param name="closedPnl">Close Position P&amp;L.</param>
         /// <param name="swap">Swap fee.</param>
-        /// <param name="fee">fee.</param>
+        /// <param name="fee">Fee.</param>
         public PositionHistoryListDataRealizedPnlDetail(string closedPnl = default(string), string swap = default(string), string fee = default(string))
         {
             this.ClosedPnl = closedPnl;
@@ -60,9 +60,9 @@ namespace Io.Gate.GateApi.Model
         public string Swap { get; set; }
 
         /// <summary>
-        /// fee
+        /// Fee
         /// </summary>
-        /// <value>fee</value>
+        /// <value>Fee</value>
         [DataMember(Name="fee")]
         
         public string Fee { get; set; }

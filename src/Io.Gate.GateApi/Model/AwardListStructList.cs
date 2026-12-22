@@ -43,7 +43,7 @@ namespace Io.Gate.GateApi.Model
         /// <param name="amount">Amount (required).</param>
         /// <param name="rewardCoin">Reward currency (required).</param>
         /// <param name="interest">Interest amount (required).</param>
-        /// <param name="fee">fee (required).</param>
+        /// <param name="fee">Fee (required).</param>
         /// <param name="status">Status. 4 - success (required).</param>
         /// <param name="bonusDate">Date (required).</param>
         /// <param name="shouldBonusStamp">Scheduled distribution timestamp (required).</param>
@@ -107,9 +107,9 @@ namespace Io.Gate.GateApi.Model
         public string Interest { get; set; }
 
         /// <summary>
-        /// fee
+        /// Fee
         /// </summary>
-        /// <value>fee</value>
+        /// <value>Fee</value>
         [DataMember(Name="fee")]
         
         public string Fee { get; set; }

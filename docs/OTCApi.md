@@ -19,6 +19,7 @@ Method | HTTP request | Description
 [**CancelOtcOrder**](OTCApi.md#cancelotcorder) | **POST** /otc/order/cancel | Fiat order cancellation
 [**ListOtcOrders**](OTCApi.md#listotcorders) | **GET** /otc/order/list | Fiat order list
 [**ListStableCoinOrders**](OTCApi.md#liststablecoinorders) | **GET** /otc/stable_coin/order/list | Stablecoin order list
+[**GetStableCoinOrderDetail**](OTCApi.md#getstablecoinorderdetail) | **GET** /otc/stable_coin/order/detail | Stablecoin order details
 [**GetOtcOrderDetail**](OTCApi.md#getotcorderdetail) | **GET** /otc/order/detail | Fiat order details
 
 
@@ -1166,6 +1167,79 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**OtcStableCoinOrderListResponse**](OtcStableCoinOrderListResponse.md)
+
+### Authorization
+
+[apiv4](../README.md#apiv4)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Query successful |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a name="getstablecoinorderdetail"></a>
+# **GetStableCoinOrderDetail**
+> OtcStableCoinOrderDetailResponse GetStableCoinOrderDetail (long orderId)
+
+Stablecoin order details
+
+Use the `data.lists[].id` returned by the stablecoin order list as `order_id` to retrieve one online stablecoin order. Only online orders are supported. `pay_amount`, `get_amount`, `actual_get_amount` and `rate` are strings scaled by 10^8. Divide each detail value by 10^8 to recover its actual value. The order list returns display values. `status` is the order display status. `PROCESSING` means in progress, `DONE` means completed, and `FAILED` means failed. `transfer_status` retains the raw transfer status.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using Io.Gate.GateApi.Api;
+using Io.Gate.GateApi.Client;
+using Io.Gate.GateApi.Model;
+
+namespace Example
+{
+    public class GetStableCoinOrderDetailExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://api.gateio.ws/api/v4";
+            config.SetGateApiV4KeyPair("YOUR_API_KEY", "YOUR_API_SECRET");
+
+            var apiInstance = new OTCApi(config);
+            var orderId = 1;  // long | Online stablecoin order ID from the order list field data.lists[].id
+
+            try
+            {
+                // Stablecoin order details
+                OtcStableCoinOrderDetailResponse result = apiInstance.GetStableCoinOrderDetail(orderId);
+                Debug.WriteLine(result);
+            }
+            catch (GateApiException e)
+            {
+                Debug.Print("Exception when calling OTCApi.GetStableCoinOrderDetail: " + e.Message);
+                Debug.Print("Exception label: {0}, message: {1}", e.ErrorLabel, e.ErrorMessage);
+                Debug.Print("Status Code: "+ e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orderId** | **long**| Online stablecoin order ID from the order list field data.lists[].id | 
+
+### Return type
+
+[**OtcStableCoinOrderDetailResponse**](OtcStableCoinOrderDetailResponse.md)
 
 ### Authorization
 

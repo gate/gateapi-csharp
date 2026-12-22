@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **Type** | **string** | Type | 
 **Amount** | **string** | Size | 
 **PlanId** | **long** | Plan ID | 
-**Side** | **long** | direction | 
+**Side** | **long** | Direction | 
 **Asset** | **string** | Currency | 
 **RecordId** | **long** | Record ID | 
 **TotalMoney** | **string** | TotalAmount | 

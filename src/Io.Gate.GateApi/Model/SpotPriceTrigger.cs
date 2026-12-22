@@ -31,9 +31,9 @@ namespace Io.Gate.GateApi.Model
     public partial class SpotPriceTrigger :  IEquatable<SpotPriceTrigger>, IValidatableObject
     {
         /// <summary>
-        /// Price trigger condition  - &#x60;&gt;&#x3D;&#x60;: triggered when market price is greater than or equal to &#x60;price&#x60; - &#x60;&lt;&#x3D;&#x60;: triggered when market price is less than or equal to &#x60;price&#x60; 
+        /// Price trigger condition  - &#x60;&gt;&#x3D;&#x60;: triggered when market price is greater than or equal to &#x60;price&#x60; - &#x60;&lt;&#x3D;&#x60;: triggered when market price is less than or equal to &#x60;price&#x60;
         /// </summary>
-        /// <value>Price trigger condition  - &#x60;&gt;&#x3D;&#x60;: triggered when market price is greater than or equal to &#x60;price&#x60; - &#x60;&lt;&#x3D;&#x60;: triggered when market price is less than or equal to &#x60;price&#x60; </value>
+        /// <value>Price trigger condition  - &#x60;&gt;&#x3D;&#x60;: triggered when market price is greater than or equal to &#x60;price&#x60; - &#x60;&lt;&#x3D;&#x60;: triggered when market price is less than or equal to &#x60;price&#x60;</value>
         
         [JsonConverter(typeof(StringEnumConverter))]
         
@@ -54,9 +54,9 @@ namespace Io.Gate.GateApi.Model
         }
 
         /// <summary>
-        /// Price trigger condition  - &#x60;&gt;&#x3D;&#x60;: triggered when market price is greater than or equal to &#x60;price&#x60; - &#x60;&lt;&#x3D;&#x60;: triggered when market price is less than or equal to &#x60;price&#x60; 
+        /// Price trigger condition  - &#x60;&gt;&#x3D;&#x60;: triggered when market price is greater than or equal to &#x60;price&#x60; - &#x60;&lt;&#x3D;&#x60;: triggered when market price is less than or equal to &#x60;price&#x60;
         /// </summary>
-        /// <value>Price trigger condition  - &#x60;&gt;&#x3D;&#x60;: triggered when market price is greater than or equal to &#x60;price&#x60; - &#x60;&lt;&#x3D;&#x60;: triggered when market price is less than or equal to &#x60;price&#x60; </value>
+        /// <value>Price trigger condition  - &#x60;&gt;&#x3D;&#x60;: triggered when market price is greater than or equal to &#x60;price&#x60; - &#x60;&lt;&#x3D;&#x60;: triggered when market price is less than or equal to &#x60;price&#x60;</value>
         [DataMember(Name="rule")]
         
         public RuleEnum Rule { get; set; }
@@ -69,7 +69,7 @@ namespace Io.Gate.GateApi.Model
         /// Initializes a new instance of the <see cref="SpotPriceTrigger" /> class.
         /// </summary>
         /// <param name="price">Trigger price (required).</param>
-        /// <param name="rule">Price trigger condition  - &#x60;&gt;&#x3D;&#x60;: triggered when market price is greater than or equal to &#x60;price&#x60; - &#x60;&lt;&#x3D;&#x60;: triggered when market price is less than or equal to &#x60;price&#x60;  (required).</param>
+        /// <param name="rule">Price trigger condition  - &#x60;&gt;&#x3D;&#x60;: triggered when market price is greater than or equal to &#x60;price&#x60; - &#x60;&lt;&#x3D;&#x60;: triggered when market price is less than or equal to &#x60;price&#x60; (required).</param>
         /// <param name="expiration">Maximum wait time for trigger condition (in seconds). Order will be cancelled if timeout.</param>
         public SpotPriceTrigger(string price = default(string), RuleEnum rule = default(RuleEnum), int expiration = default(int))
         {

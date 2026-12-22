@@ -35,7 +35,7 @@ namespace Io.Gate.GateApi.Model
         /// </summary>
         /// <param name="positionMode">Futures position mode (SINGLE/DUAL).</param>
         /// <param name="accountMode">Account mode (CROSS_EXCHANGE/ISOLATED_EXCHANGE, default: CROSS_EXCHANGE).</param>
-        /// <param name="exchangeType">Exchange (&#x60;BINANCE&#x60; / &#x60;OKX&#x60; / &#x60;GATE&#x60; / &#x60;BYBIT&#x60; / &#x60;KRAKEN&#x60; / &#x60;HYPERLIQUID&#x60; / &#x60;DERIBIT&#x60; / &#x60;LIGHTER&#x60; / &#x60;CROSSEX&#x60;). When account mode is &#x60;ISOLATED_EXCHANGE&#x60;, the exchange must be specified to adjust futures position mode..</param>
+        /// <param name="exchangeType">Exchange whose futures position mode to change (&#x60;BINANCE&#x60;, &#x60;OKX&#x60;, &#x60;GATE&#x60;, &#x60;BYBIT&#x60;, &#x60;KRAKEN&#x60;, &#x60;HYPERLIQUID&#x60;, &#x60;DERIBIT&#x60;, &#x60;LIGHTER&#x60;, &#x60;ASTER&#x60;, or &#x60;CROSSEX&#x60;). This field is required for a position-mode change when the current account mode is &#x60;ISOLATED_EXCHANGE&#x60;..</param>
         public CrossexAccountUpdateRequest(string positionMode = default(string), string accountMode = default(string), string exchangeType = default(string))
         {
             this.PositionMode = positionMode;
@@ -60,9 +60,9 @@ namespace Io.Gate.GateApi.Model
         public string AccountMode { get; set; }
 
         /// <summary>
-        /// Exchange (&#x60;BINANCE&#x60; / &#x60;OKX&#x60; / &#x60;GATE&#x60; / &#x60;BYBIT&#x60; / &#x60;KRAKEN&#x60; / &#x60;HYPERLIQUID&#x60; / &#x60;DERIBIT&#x60; / &#x60;LIGHTER&#x60; / &#x60;CROSSEX&#x60;). When account mode is &#x60;ISOLATED_EXCHANGE&#x60;, the exchange must be specified to adjust futures position mode.
+        /// Exchange whose futures position mode to change (&#x60;BINANCE&#x60;, &#x60;OKX&#x60;, &#x60;GATE&#x60;, &#x60;BYBIT&#x60;, &#x60;KRAKEN&#x60;, &#x60;HYPERLIQUID&#x60;, &#x60;DERIBIT&#x60;, &#x60;LIGHTER&#x60;, &#x60;ASTER&#x60;, or &#x60;CROSSEX&#x60;). This field is required for a position-mode change when the current account mode is &#x60;ISOLATED_EXCHANGE&#x60;.
         /// </summary>
-        /// <value>Exchange (&#x60;BINANCE&#x60; / &#x60;OKX&#x60; / &#x60;GATE&#x60; / &#x60;BYBIT&#x60; / &#x60;KRAKEN&#x60; / &#x60;HYPERLIQUID&#x60; / &#x60;DERIBIT&#x60; / &#x60;LIGHTER&#x60; / &#x60;CROSSEX&#x60;). When account mode is &#x60;ISOLATED_EXCHANGE&#x60;, the exchange must be specified to adjust futures position mode.</value>
+        /// <value>Exchange whose futures position mode to change (&#x60;BINANCE&#x60;, &#x60;OKX&#x60;, &#x60;GATE&#x60;, &#x60;BYBIT&#x60;, &#x60;KRAKEN&#x60;, &#x60;HYPERLIQUID&#x60;, &#x60;DERIBIT&#x60;, &#x60;LIGHTER&#x60;, &#x60;ASTER&#x60;, or &#x60;CROSSEX&#x60;). This field is required for a position-mode change when the current account mode is &#x60;ISOLATED_EXCHANGE&#x60;.</value>
         [DataMember(Name="exchange_type")]
         
         public string ExchangeType { get; set; }

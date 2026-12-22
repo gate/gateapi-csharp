@@ -369,7 +369,7 @@ namespace Io.Gate.GateApi.Api
         /// <param name="beginTime">Start time (Unix timestamp, seconds). When both begin_time and end_time are provided, end_time must be &gt;&#x3D; begin_time, query range must not exceed 3 months. (optional)</param>
         /// <param name="endTime">End time (Unix timestamp, seconds). When both begin_time and end_time are provided, end_time must be &gt;&#x3D; begin_time, query range must not exceed 3 months. (optional)</param>
         /// <param name="refId">Business idempotent ID. When ref_id is provided, the server queries by ref_id, ignoring other parameters such as begin_time, end_time, type, page, page_size (optional)</param>
-        /// <param name="type">流水类型。 - deposit: 资金转入，从现货账户转入到股票账户。 - withdraw: 资金转出，从股票账户转出到现货账户。 - fee: 交易手续费。 - dividend: 分红派息。 - sell: 卖出股票入账。 - buy: 买入股票出账。 - award: 空投奖励。 - stock_transfer_in: 股票转入。 - stock_transfer_out: 股票转出。 (optional)</param>
+        /// <param name="type">Transaction type. - deposit: funds transferred from the spot account to the stock account. - withdraw: funds transferred from the stock account to the spot account. - fee: trading fee. - dividend: dividend payment. - sell: stock sale credit. - buy: stock purchase debit. - award: airdrop reward. - stock_transfer_in: stock transfer in. - stock_transfer_out: stock transfer out. (optional)</param>
         /// <param name="page">Page number, defaults to 1 (optional)</param>
         /// <param name="pageSize">Page size, defaults to 10, max 500; server caps at 500 (optional)</param>
         /// <returns>TransactionList2</returns>
@@ -385,7 +385,7 @@ namespace Io.Gate.GateApi.Api
         /// <param name="beginTime">Start time (Unix timestamp, seconds). When both begin_time and end_time are provided, end_time must be &gt;&#x3D; begin_time, query range must not exceed 3 months. (optional)</param>
         /// <param name="endTime">End time (Unix timestamp, seconds). When both begin_time and end_time are provided, end_time must be &gt;&#x3D; begin_time, query range must not exceed 3 months. (optional)</param>
         /// <param name="refId">Business idempotent ID. When ref_id is provided, the server queries by ref_id, ignoring other parameters such as begin_time, end_time, type, page, page_size (optional)</param>
-        /// <param name="type">流水类型。 - deposit: 资金转入，从现货账户转入到股票账户。 - withdraw: 资金转出，从股票账户转出到现货账户。 - fee: 交易手续费。 - dividend: 分红派息。 - sell: 卖出股票入账。 - buy: 买入股票出账。 - award: 空投奖励。 - stock_transfer_in: 股票转入。 - stock_transfer_out: 股票转出。 (optional)</param>
+        /// <param name="type">Transaction type. - deposit: funds transferred from the spot account to the stock account. - withdraw: funds transferred from the stock account to the spot account. - fee: trading fee. - dividend: dividend payment. - sell: stock sale credit. - buy: stock purchase debit. - award: airdrop reward. - stock_transfer_in: stock transfer in. - stock_transfer_out: stock transfer out. (optional)</param>
         /// <param name="page">Page number, defaults to 1 (optional)</param>
         /// <param name="pageSize">Page size, defaults to 10, max 500; server caps at 500 (optional)</param>
         /// <returns>ApiResponse of TransactionList2</returns>
@@ -839,7 +839,7 @@ namespace Io.Gate.GateApi.Api
         /// <param name="beginTime">Start time (Unix timestamp, seconds). When both begin_time and end_time are provided, end_time must be &gt;&#x3D; begin_time, query range must not exceed 3 months. (optional)</param>
         /// <param name="endTime">End time (Unix timestamp, seconds). When both begin_time and end_time are provided, end_time must be &gt;&#x3D; begin_time, query range must not exceed 3 months. (optional)</param>
         /// <param name="refId">Business idempotent ID. When ref_id is provided, the server queries by ref_id, ignoring other parameters such as begin_time, end_time, type, page, page_size (optional)</param>
-        /// <param name="type">流水类型。 - deposit: 资金转入，从现货账户转入到股票账户。 - withdraw: 资金转出，从股票账户转出到现货账户。 - fee: 交易手续费。 - dividend: 分红派息。 - sell: 卖出股票入账。 - buy: 买入股票出账。 - award: 空投奖励。 - stock_transfer_in: 股票转入。 - stock_transfer_out: 股票转出。 (optional)</param>
+        /// <param name="type">Transaction type. - deposit: funds transferred from the spot account to the stock account. - withdraw: funds transferred from the stock account to the spot account. - fee: trading fee. - dividend: dividend payment. - sell: stock sale credit. - buy: stock purchase debit. - award: airdrop reward. - stock_transfer_in: stock transfer in. - stock_transfer_out: stock transfer out. (optional)</param>
         /// <param name="page">Page number, defaults to 1 (optional)</param>
         /// <param name="pageSize">Page size, defaults to 10, max 500; server caps at 500 (optional)</param>
         /// <returns>Task of TransactionList2</returns>
@@ -855,7 +855,7 @@ namespace Io.Gate.GateApi.Api
         /// <param name="beginTime">Start time (Unix timestamp, seconds). When both begin_time and end_time are provided, end_time must be &gt;&#x3D; begin_time, query range must not exceed 3 months. (optional)</param>
         /// <param name="endTime">End time (Unix timestamp, seconds). When both begin_time and end_time are provided, end_time must be &gt;&#x3D; begin_time, query range must not exceed 3 months. (optional)</param>
         /// <param name="refId">Business idempotent ID. When ref_id is provided, the server queries by ref_id, ignoring other parameters such as begin_time, end_time, type, page, page_size (optional)</param>
-        /// <param name="type">流水类型。 - deposit: 资金转入，从现货账户转入到股票账户。 - withdraw: 资金转出，从股票账户转出到现货账户。 - fee: 交易手续费。 - dividend: 分红派息。 - sell: 卖出股票入账。 - buy: 买入股票出账。 - award: 空投奖励。 - stock_transfer_in: 股票转入。 - stock_transfer_out: 股票转出。 (optional)</param>
+        /// <param name="type">Transaction type. - deposit: funds transferred from the spot account to the stock account. - withdraw: funds transferred from the stock account to the spot account. - fee: trading fee. - dividend: dividend payment. - sell: stock sale credit. - buy: stock purchase debit. - award: airdrop reward. - stock_transfer_in: stock transfer in. - stock_transfer_out: stock transfer out. (optional)</param>
         /// <param name="page">Page number, defaults to 1 (optional)</param>
         /// <param name="pageSize">Page size, defaults to 10, max 500; server caps at 500 (optional)</param>
         /// <returns>Task of ApiResponse (TransactionList2)</returns>
@@ -2911,7 +2911,7 @@ namespace Io.Gate.GateApi.Api
         /// <param name="beginTime">Start time (Unix timestamp, seconds). When both begin_time and end_time are provided, end_time must be &gt;&#x3D; begin_time, query range must not exceed 3 months. (optional)</param>
         /// <param name="endTime">End time (Unix timestamp, seconds). When both begin_time and end_time are provided, end_time must be &gt;&#x3D; begin_time, query range must not exceed 3 months. (optional)</param>
         /// <param name="refId">Business idempotent ID. When ref_id is provided, the server queries by ref_id, ignoring other parameters such as begin_time, end_time, type, page, page_size (optional)</param>
-        /// <param name="type">流水类型。 - deposit: 资金转入，从现货账户转入到股票账户。 - withdraw: 资金转出，从股票账户转出到现货账户。 - fee: 交易手续费。 - dividend: 分红派息。 - sell: 卖出股票入账。 - buy: 买入股票出账。 - award: 空投奖励。 - stock_transfer_in: 股票转入。 - stock_transfer_out: 股票转出。 (optional)</param>
+        /// <param name="type">Transaction type. - deposit: funds transferred from the spot account to the stock account. - withdraw: funds transferred from the stock account to the spot account. - fee: trading fee. - dividend: dividend payment. - sell: stock sale credit. - buy: stock purchase debit. - award: airdrop reward. - stock_transfer_in: stock transfer in. - stock_transfer_out: stock transfer out. (optional)</param>
         /// <param name="page">Page number, defaults to 1 (optional)</param>
         /// <param name="pageSize">Page size, defaults to 10, max 500; server caps at 500 (optional)</param>
         /// <returns>TransactionList2</returns>
@@ -2928,7 +2928,7 @@ namespace Io.Gate.GateApi.Api
         /// <param name="beginTime">Start time (Unix timestamp, seconds). When both begin_time and end_time are provided, end_time must be &gt;&#x3D; begin_time, query range must not exceed 3 months. (optional)</param>
         /// <param name="endTime">End time (Unix timestamp, seconds). When both begin_time and end_time are provided, end_time must be &gt;&#x3D; begin_time, query range must not exceed 3 months. (optional)</param>
         /// <param name="refId">Business idempotent ID. When ref_id is provided, the server queries by ref_id, ignoring other parameters such as begin_time, end_time, type, page, page_size (optional)</param>
-        /// <param name="type">流水类型。 - deposit: 资金转入，从现货账户转入到股票账户。 - withdraw: 资金转出，从股票账户转出到现货账户。 - fee: 交易手续费。 - dividend: 分红派息。 - sell: 卖出股票入账。 - buy: 买入股票出账。 - award: 空投奖励。 - stock_transfer_in: 股票转入。 - stock_transfer_out: 股票转出。 (optional)</param>
+        /// <param name="type">Transaction type. - deposit: funds transferred from the spot account to the stock account. - withdraw: funds transferred from the stock account to the spot account. - fee: trading fee. - dividend: dividend payment. - sell: stock sale credit. - buy: stock purchase debit. - award: airdrop reward. - stock_transfer_in: stock transfer in. - stock_transfer_out: stock transfer out. (optional)</param>
         /// <param name="page">Page number, defaults to 1 (optional)</param>
         /// <param name="pageSize">Page size, defaults to 10, max 500; server caps at 500 (optional)</param>
         /// <returns>ApiResponse of TransactionList2</returns>
@@ -2997,7 +2997,7 @@ namespace Io.Gate.GateApi.Api
         /// <param name="beginTime">Start time (Unix timestamp, seconds). When both begin_time and end_time are provided, end_time must be &gt;&#x3D; begin_time, query range must not exceed 3 months. (optional)</param>
         /// <param name="endTime">End time (Unix timestamp, seconds). When both begin_time and end_time are provided, end_time must be &gt;&#x3D; begin_time, query range must not exceed 3 months. (optional)</param>
         /// <param name="refId">Business idempotent ID. When ref_id is provided, the server queries by ref_id, ignoring other parameters such as begin_time, end_time, type, page, page_size (optional)</param>
-        /// <param name="type">流水类型。 - deposit: 资金转入，从现货账户转入到股票账户。 - withdraw: 资金转出，从股票账户转出到现货账户。 - fee: 交易手续费。 - dividend: 分红派息。 - sell: 卖出股票入账。 - buy: 买入股票出账。 - award: 空投奖励。 - stock_transfer_in: 股票转入。 - stock_transfer_out: 股票转出。 (optional)</param>
+        /// <param name="type">Transaction type. - deposit: funds transferred from the spot account to the stock account. - withdraw: funds transferred from the stock account to the spot account. - fee: trading fee. - dividend: dividend payment. - sell: stock sale credit. - buy: stock purchase debit. - award: airdrop reward. - stock_transfer_in: stock transfer in. - stock_transfer_out: stock transfer out. (optional)</param>
         /// <param name="page">Page number, defaults to 1 (optional)</param>
         /// <param name="pageSize">Page size, defaults to 10, max 500; server caps at 500 (optional)</param>
         /// <returns>Task of TransactionList2</returns>
@@ -3015,7 +3015,7 @@ namespace Io.Gate.GateApi.Api
         /// <param name="beginTime">Start time (Unix timestamp, seconds). When both begin_time and end_time are provided, end_time must be &gt;&#x3D; begin_time, query range must not exceed 3 months. (optional)</param>
         /// <param name="endTime">End time (Unix timestamp, seconds). When both begin_time and end_time are provided, end_time must be &gt;&#x3D; begin_time, query range must not exceed 3 months. (optional)</param>
         /// <param name="refId">Business idempotent ID. When ref_id is provided, the server queries by ref_id, ignoring other parameters such as begin_time, end_time, type, page, page_size (optional)</param>
-        /// <param name="type">流水类型。 - deposit: 资金转入，从现货账户转入到股票账户。 - withdraw: 资金转出，从股票账户转出到现货账户。 - fee: 交易手续费。 - dividend: 分红派息。 - sell: 卖出股票入账。 - buy: 买入股票出账。 - award: 空投奖励。 - stock_transfer_in: 股票转入。 - stock_transfer_out: 股票转出。 (optional)</param>
+        /// <param name="type">Transaction type. - deposit: funds transferred from the spot account to the stock account. - withdraw: funds transferred from the stock account to the spot account. - fee: trading fee. - dividend: dividend payment. - sell: stock sale credit. - buy: stock purchase debit. - award: airdrop reward. - stock_transfer_in: stock transfer in. - stock_transfer_out: stock transfer out. (optional)</param>
         /// <param name="page">Page number, defaults to 1 (optional)</param>
         /// <param name="pageSize">Page size, defaults to 10, max 500; server caps at 500 (optional)</param>
         /// <returns>Task of ApiResponse (TransactionList2)</returns>

@@ -39,7 +39,7 @@ namespace Io.Gate.GateApi.Model
         /// <param name="change">Amount changed. Positive value means transferring in, while negative out.</param>
         /// <param name="balance">Balance after change.</param>
         /// <param name="type">Account change type; deprecated (see &#x60;code&#x60; for account change type encoding).</param>
-        /// <param name="code">Account change code, see [Asset Record Code] (Asset Record Code).</param>
+        /// <param name="code">Account change code. See [Account book codes](https://www.gate.com/docs/developers/apiv4/en/#accountbook-code)..</param>
         /// <param name="text">Additional information.</param>
         public SpotAccountBook(string id = default(string), long time = default(long), string currency = default(string), string change = default(string), string balance = default(string), string type = default(string), string code = default(string), string text = default(string))
         {
@@ -102,9 +102,9 @@ namespace Io.Gate.GateApi.Model
         public string Type { get; set; }
 
         /// <summary>
-        /// Account change code, see [Asset Record Code] (Asset Record Code)
+        /// Account change code. See [Account book codes](https://www.gate.com/docs/developers/apiv4/en/#accountbook-code).
         /// </summary>
-        /// <value>Account change code, see [Asset Record Code] (Asset Record Code)</value>
+        /// <value>Account change code. See [Account book codes](https://www.gate.com/docs/developers/apiv4/en/#accountbook-code).</value>
         [DataMember(Name="code")]
         
         public string Code { get; set; }

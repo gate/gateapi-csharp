@@ -39,7 +39,7 @@ namespace Io.Gate.GateApi.Model
         /// Initializes a new instance of the <see cref="ListActivityTypesResponse" /> class.
         /// </summary>
         /// <param name="code">Response status code, 0 means success (required).</param>
-        /// <param name="message">响应消息，成功时为 \&quot;success\&quot; (required).</param>
+        /// <param name="message">Response message. Returns \&quot;success\&quot; on success. (required).</param>
         /// <param name="data">data (required).</param>
         /// <param name="timestamp">Server timestamp (milliseconds) (required).</param>
         public ListActivityTypesResponse(int code = default(int), string message = default(string), ListActivityTypesResponseData data = default(ListActivityTypesResponseData), long timestamp = default(long))
@@ -61,9 +61,9 @@ namespace Io.Gate.GateApi.Model
         public int Code { get; set; }
 
         /// <summary>
-        /// 响应消息，成功时为 \&quot;success\&quot;
+        /// Response message. Returns \&quot;success\&quot; on success.
         /// </summary>
-        /// <value>响应消息，成功时为 \&quot;success\&quot;</value>
+        /// <value>Response message. Returns \&quot;success\&quot; on success.</value>
         [DataMember(Name="message")]
         
         public string Message { get; set; }

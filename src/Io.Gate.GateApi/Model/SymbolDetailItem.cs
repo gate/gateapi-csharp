@@ -355,7 +355,8 @@ namespace Io.Gate.GateApi.Model
         /// <param name="shortMm">Maintenance margin ratio for short positions.</param>
         /// <param name="longBorrowingRate">Annual margin financing interest rate. An empty string indicates that no valid rate is currently available..</param>
         /// <param name="shortBorrowingRate">Annual securities borrowing interest rate. An empty string indicates that no valid rate is currently available..</param>
-        public SymbolDetailItem(string symbol = default(string), ExchangeEnum? exchange = default(ExchangeEnum?), string exchangeDesc = default(string), string quoteCurrency = default(string), int quoteCurrencyPrecision = default(int), string fxRate = default(string), string symbolDesc = default(string), CategoryEnum? category = default(CategoryEnum?), AssetTypeEnum? assetType = default(AssetTypeEnum?), string settlementCurrency = default(string), string maxOrderVolume = default(string), string stepOrderVolume = default(string), string minOrderVolume = default(string), int pricePrecision = default(int), int volumePrecision = default(int), bool isIpo = default(bool), string ipoPrice = default(string), string priceProtection = default(string), string sellPriceProtection = default(string), string buyPriceProtection = default(string), string slippageRate = default(string), string commissionRate = default(string), TradeStatusEnum? tradeStatus = default(TradeStatusEnum?), TradeModeEnum? tradeMode = default(TradeModeEnum?), OrderFillTimingEnum? orderFillTiming = default(OrderFillTimingEnum?), List<SymbolDetailItemSymbolDescs> symbolDescs = default(List<SymbolDetailItemSymbolDescs>), string iconLink = default(string), MarginModeEnum? marginMode = default(MarginModeEnum?), string longIm = default(string), string longMm = default(string), string shortIm = default(string), string shortMm = default(string), string longBorrowingRate = default(string), string shortBorrowingRate = default(string))
+        /// <param name="isin">International Securities Identification Number (ISIN).</param>
+        public SymbolDetailItem(string symbol = default(string), ExchangeEnum? exchange = default(ExchangeEnum?), string exchangeDesc = default(string), string quoteCurrency = default(string), int quoteCurrencyPrecision = default(int), string fxRate = default(string), string symbolDesc = default(string), CategoryEnum? category = default(CategoryEnum?), AssetTypeEnum? assetType = default(AssetTypeEnum?), string settlementCurrency = default(string), string maxOrderVolume = default(string), string stepOrderVolume = default(string), string minOrderVolume = default(string), int pricePrecision = default(int), int volumePrecision = default(int), bool isIpo = default(bool), string ipoPrice = default(string), string priceProtection = default(string), string sellPriceProtection = default(string), string buyPriceProtection = default(string), string slippageRate = default(string), string commissionRate = default(string), TradeStatusEnum? tradeStatus = default(TradeStatusEnum?), TradeModeEnum? tradeMode = default(TradeModeEnum?), OrderFillTimingEnum? orderFillTiming = default(OrderFillTimingEnum?), List<SymbolDetailItemSymbolDescs> symbolDescs = default(List<SymbolDetailItemSymbolDescs>), string iconLink = default(string), MarginModeEnum? marginMode = default(MarginModeEnum?), string longIm = default(string), string longMm = default(string), string shortIm = default(string), string shortMm = default(string), string longBorrowingRate = default(string), string shortBorrowingRate = default(string), string isin = default(string))
         {
             this.Symbol = symbol;
             this.Exchange = exchange;
@@ -391,6 +392,7 @@ namespace Io.Gate.GateApi.Model
             this.ShortMm = shortMm;
             this.LongBorrowingRate = longBorrowingRate;
             this.ShortBorrowingRate = shortBorrowingRate;
+            this.Isin = isin;
         }
 
         /// <summary>
@@ -610,6 +612,14 @@ namespace Io.Gate.GateApi.Model
         public string ShortBorrowingRate { get; set; }
 
         /// <summary>
+        /// International Securities Identification Number (ISIN)
+        /// </summary>
+        /// <value>International Securities Identification Number (ISIN)</value>
+        [DataMember(Name="isin")]
+        
+        public string Isin { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -651,6 +661,7 @@ namespace Io.Gate.GateApi.Model
             sb.Append("  ShortMm: ").Append(ShortMm).Append("\n");
             sb.Append("  LongBorrowingRate: ").Append(LongBorrowingRate).Append("\n");
             sb.Append("  ShortBorrowingRate: ").Append(ShortBorrowingRate).Append("\n");
+            sb.Append("  Isin: ").Append(Isin).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -844,6 +855,11 @@ namespace Io.Gate.GateApi.Model
                     this.ShortBorrowingRate == input.ShortBorrowingRate ||
                     (this.ShortBorrowingRate != null &&
                     this.ShortBorrowingRate.Equals(input.ShortBorrowingRate))
+                ) && 
+                (
+                    this.Isin == input.Isin ||
+                    (this.Isin != null &&
+                    this.Isin.Equals(input.Isin))
                 );
         }
 
@@ -913,6 +929,8 @@ namespace Io.Gate.GateApi.Model
                     hashCode = hashCode * 59 + this.LongBorrowingRate.GetHashCode();
                 if (this.ShortBorrowingRate != null)
                     hashCode = hashCode * 59 + this.ShortBorrowingRate.GetHashCode();
+                if (this.Isin != null)
+                    hashCode = hashCode * 59 + this.Isin.GetHashCode();
                 return hashCode;
             }
         }

@@ -65,6 +65,7 @@ namespace Io.Gate.GateApi.Model
         /// </summary>
         /// <param name="id">Fill ID.</param>
         /// <param name="createTime">Fill Time.</param>
+        /// <param name="createTimeUs">Trade creation time, Unix timestamp in microseconds. Returned only when the header is set to &#x60;microsecond&#x60;, the account uses Futures 3.0, and the query path supports microsecond timestamps.</param>
         /// <param name="contract">Futures contract.</param>
         /// <param name="orderId">Related order ID.</param>
         /// <param name="size">Trading size.</param>
@@ -75,10 +76,11 @@ namespace Io.Gate.GateApi.Model
         /// <param name="fee">Trade fee.</param>
         /// <param name="pointFee">Points used to deduct trade fee.</param>
         /// <param name="tradeValue">trade value.</param>
-        public MyFuturesTrade(long id = default(long), double createTime = default(double), string contract = default(string), string orderId = default(string), string size = default(string), string closeSize = default(string), string price = default(string), RoleEnum? role = default(RoleEnum?), string text = default(string), string fee = default(string), string pointFee = default(string), string tradeValue = default(string))
+        public MyFuturesTrade(long id = default(long), double createTime = default(double), long createTimeUs = default(long), string contract = default(string), string orderId = default(string), string size = default(string), string closeSize = default(string), string price = default(string), RoleEnum? role = default(RoleEnum?), string text = default(string), string fee = default(string), string pointFee = default(string), string tradeValue = default(string))
         {
             this.Id = id;
             this.CreateTime = createTime;
+            this.CreateTimeUs = createTimeUs;
             this.Contract = contract;
             this.OrderId = orderId;
             this.Size = size;
@@ -106,6 +108,14 @@ namespace Io.Gate.GateApi.Model
         [DataMember(Name="create_time")]
         
         public double CreateTime { get; set; }
+
+        /// <summary>
+        /// Trade creation time, Unix timestamp in microseconds. Returned only when the header is set to &#x60;microsecond&#x60;, the account uses Futures 3.0, and the query path supports microsecond timestamps
+        /// </summary>
+        /// <value>Trade creation time, Unix timestamp in microseconds. Returned only when the header is set to &#x60;microsecond&#x60;, the account uses Futures 3.0, and the query path supports microsecond timestamps</value>
+        [DataMember(Name="create_time_us")]
+        
+        public long CreateTimeUs { get; set; }
 
         /// <summary>
         /// Futures contract
@@ -189,6 +199,7 @@ namespace Io.Gate.GateApi.Model
             sb.Append("class MyFuturesTrade {\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  CreateTime: ").Append(CreateTime).Append("\n");
+            sb.Append("  CreateTimeUs: ").Append(CreateTimeUs).Append("\n");
             sb.Append("  Contract: ").Append(Contract).Append("\n");
             sb.Append("  OrderId: ").Append(OrderId).Append("\n");
             sb.Append("  Size: ").Append(Size).Append("\n");
@@ -240,6 +251,10 @@ namespace Io.Gate.GateApi.Model
                 (
                     this.CreateTime == input.CreateTime ||
                     this.CreateTime.Equals(input.CreateTime)
+                ) && 
+                (
+                    this.CreateTimeUs == input.CreateTimeUs ||
+                    this.CreateTimeUs.Equals(input.CreateTimeUs)
                 ) && 
                 (
                     this.Contract == input.Contract ||
@@ -303,6 +318,7 @@ namespace Io.Gate.GateApi.Model
                 int hashCode = 41;
                 hashCode = hashCode * 59 + this.Id.GetHashCode();
                 hashCode = hashCode * 59 + this.CreateTime.GetHashCode();
+                hashCode = hashCode * 59 + this.CreateTimeUs.GetHashCode();
                 if (this.Contract != null)
                     hashCode = hashCode * 59 + this.Contract.GetHashCode();
                 if (this.OrderId != null)

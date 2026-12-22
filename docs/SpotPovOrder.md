@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 **ExpireTimeMs** | **long** | Order expiration time in milliseconds | [optional] [readonly] 
 **CreateTimeMs** | **long** | Creation time of order (in milliseconds) | [readonly] 
 **UpdateTimeMs** | **long** | Last modification time of order (in milliseconds) | [optional] [readonly] 
-**Text** | **string** | Order custom information. Users can set custom ID with this field. Custom fields must meet the following conditions:  1. Must start with &#x60;t-&#x60; 2. Excluding &#x60;t-&#x60;, length cannot exceed 28 bytes 3. Can only contain numbers, letters, underscore(_), hyphen(-) or dot(.)  | [optional] 
+**Text** | **string** | Order custom information. Users can set custom ID with this field. Custom fields must meet the following conditions:  1. Must start with &#x60;t-&#x60; 2. Excluding &#x60;t-&#x60;, length cannot exceed 28 bytes 3. Can only contain numbers, letters, underscore(_), hyphen(-) or dot(.) | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to API list]](../README.md#documentation-for-api-endpoints)

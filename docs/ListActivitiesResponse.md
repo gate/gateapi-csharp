@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Code** | **int** | Response status code, 0 means success | 
-**Message** | **string** | 响应消息，成功时为 \&quot;success\&quot; | 
+**Message** | **string** | Response message. Returns \&quot;success\&quot; on success. | 
 **Data** | [**ListActivitiesResponseData**](ListActivitiesResponseData.md) |  | 
 **Timestamp** | **long** | Server timestamp (milliseconds) | 
 
