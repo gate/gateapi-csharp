@@ -1,7 +1,7 @@
 
 # Io.Gate.GateApi.Model.OrderResponse
 
-Order response
+Order details
 
 ## Properties
 

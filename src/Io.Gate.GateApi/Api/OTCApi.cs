@@ -31,7 +31,7 @@ namespace Io.Gate.GateApi.Api
         /// Fiat and stablecoin quote
         /// </summary>
         /// <remarks>
-        /// Create fiat and stablecoin quotes, supporting both PAY and GET directions
+        /// Get a fiat or stablecoin quote. Supports PAY and GET. When Global compliance is enabled, a fiat quote checks the bank account only if create_quote_token&#x3D;1 and the settlement method requires a bank account. If bank_id is omitted or set to 0, the server may check the default bank account it selects.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcQuoteRequest"></param>
@@ -42,7 +42,7 @@ namespace Io.Gate.GateApi.Api
         /// Fiat and stablecoin quote
         /// </summary>
         /// <remarks>
-        /// Create fiat and stablecoin quotes, supporting both PAY and GET directions
+        /// Get a fiat or stablecoin quote. Supports PAY and GET. When Global compliance is enabled, a fiat quote checks the bank account only if create_quote_token&#x3D;1 and the settlement method requires a bank account. If bank_id is omitted or set to 0, the server may check the default bank account it selects.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcQuoteRequest"></param>
@@ -52,28 +52,28 @@ namespace Io.Gate.GateApi.Api
         /// Create fiat order
         /// </summary>
         /// <remarks>
-        /// Create a fiat order, supporting BUY for on-ramp and SELL for off-ramp
+        /// Create a fiat order. Use BUY for deposits and SELL for withdrawals. The optional &#x60;merchant_order_id&#x60; is case-sensitive and unique per user within each order category. Fiat and stablecoin orders can use the same ID. Omit the field to use the existing order flow. An empty value or an invalid character returns &#x60;10010400&#x60;. After a network timeout, look up the order by merchant order ID or retry with the same ID and identical parameters, including the original &#x60;quote_token&#x60; and amount strings. If the order already exists, the retry returns the original creation &#x60;data&#x60;. Query the order details for its current status. Code &#x60;71100049&#x60; means that processing is in progress or the request rate is too high. Check again later. If FX confirmation times out, look up the order using the original ID. Do not place another order with a new ID while the outcome is unknown. Reusing an ID with different parameters in the same order category returns &#x60;71100051&#x60;. Bank eligibility is checked again when required. If the account has been replaced and the bank details are unchanged, you can still use the previous ID. Otherwise, select the account again and request a new quote.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcOrderRequest"></param>
-        /// <returns>OtcActionResponse</returns>
-        OtcActionResponse CreateOtcOrder (OtcOrderRequest otcOrderRequest);
+        /// <returns>OtcOrderCreateResponse</returns>
+        OtcOrderCreateResponse CreateOtcOrder (OtcOrderRequest otcOrderRequest);
 
         /// <summary>
         /// Create fiat order
         /// </summary>
         /// <remarks>
-        /// Create a fiat order, supporting BUY for on-ramp and SELL for off-ramp
+        /// Create a fiat order. Use BUY for deposits and SELL for withdrawals. The optional &#x60;merchant_order_id&#x60; is case-sensitive and unique per user within each order category. Fiat and stablecoin orders can use the same ID. Omit the field to use the existing order flow. An empty value or an invalid character returns &#x60;10010400&#x60;. After a network timeout, look up the order by merchant order ID or retry with the same ID and identical parameters, including the original &#x60;quote_token&#x60; and amount strings. If the order already exists, the retry returns the original creation &#x60;data&#x60;. Query the order details for its current status. Code &#x60;71100049&#x60; means that processing is in progress or the request rate is too high. Check again later. If FX confirmation times out, look up the order using the original ID. Do not place another order with a new ID while the outcome is unknown. Reusing an ID with different parameters in the same order category returns &#x60;71100051&#x60;. Bank eligibility is checked again when required. If the account has been replaced and the bank details are unchanged, you can still use the previous ID. Otherwise, select the account again and request a new quote.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcOrderRequest"></param>
-        /// <returns>ApiResponse of OtcActionResponse</returns>
-        ApiResponse<OtcActionResponse> CreateOtcOrderWithHttpInfo (OtcOrderRequest otcOrderRequest);
+        /// <returns>ApiResponse of OtcOrderCreateResponse</returns>
+        ApiResponse<OtcOrderCreateResponse> CreateOtcOrderWithHttpInfo (OtcOrderRequest otcOrderRequest);
         /// <summary>
         /// Create stablecoin order
         /// </summary>
         /// <remarks>
-        /// Create a stablecoin order. All request body fields except &#x60;promotion_code&#x60; are required.
+        /// Create a stablecoin order. All request body fields except &#x60;promotion_code&#x60; and &#x60;merchant_order_id&#x60; are required. The optional &#x60;merchant_order_id&#x60; is case-sensitive and unique per user within each order category. Fiat and stablecoin orders can use the same ID. Omit the field to use the existing order flow. An empty value or an invalid character returns &#x60;10010400&#x60;. After a network timeout, look up the order by merchant order ID or retry with the same ID and identical parameters, including the original &#x60;quote_token&#x60; and amount strings. If the order already exists, the retry returns the original creation &#x60;data&#x60;. Query the order details for its current status. Code &#x60;71100049&#x60; means that processing is in progress or the request rate is too high. Check again later. Do not place another order with a new ID while the outcome is unknown. Reusing an ID with different parameters in the same order category returns &#x60;71100051&#x60;.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcStableCoinOrderRequest"></param>
@@ -84,7 +84,7 @@ namespace Io.Gate.GateApi.Api
         /// Create stablecoin order
         /// </summary>
         /// <remarks>
-        /// Create a stablecoin order. All request body fields except &#x60;promotion_code&#x60; are required.
+        /// Create a stablecoin order. All request body fields except &#x60;promotion_code&#x60; and &#x60;merchant_order_id&#x60; are required. The optional &#x60;merchant_order_id&#x60; is case-sensitive and unique per user within each order category. Fiat and stablecoin orders can use the same ID. Omit the field to use the existing order flow. An empty value or an invalid character returns &#x60;10010400&#x60;. After a network timeout, look up the order by merchant order ID or retry with the same ID and identical parameters, including the original &#x60;quote_token&#x60; and amount strings. If the order already exists, the retry returns the original creation &#x60;data&#x60;. Query the order details for its current status. Code &#x60;71100049&#x60; means that processing is in progress or the request rate is too high. Check again later. Do not place another order with a new ID while the outcome is unknown. Reusing an ID with different parameters in the same order category returns &#x60;71100051&#x60;.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcStableCoinOrderRequest"></param>
@@ -94,29 +94,35 @@ namespace Io.Gate.GateApi.Api
         /// Get user bank card list
         /// </summary>
         /// <remarks>
-        /// List the user&#39;s bank cards for selecting a card when placing an order. **Default card**: use the &#x60;is_default&#x60; field in each list item (&#x60;1&#x60; indicates the default). The deprecated standalone default-bank-card endpoint is no longer required.
+        /// List the bank cards you can select when placing an order. The list includes review status, available actions and limits. Query the bank account details to view attachments. Filter by full IBAN or bank name. If you specify both, a card must match both filters. Blank values are ignored. If no cards match, &#x60;data.lists&#x60; is an empty array. Use &#x60;is_same_name_account&#x60; to filter by whether the account holder name matches. **Default card**: The &#x60;is_default&#x60; field identifies the default card (1). No separate call to the deprecated default card endpoint is needed.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="iban">Full IBAN, up to 128 bytes. Matching ignores whitespace and case. (optional)</param>
+        /// <param name="bankName">Bank name substring, up to 255 characters. Matching ignores case and leading or trailing whitespace. (optional)</param>
+        /// <param name="isSameNameAccount">0&#x3D;non-same-name only; 1&#x3D;same-name only; omitted&#x3D;all. (optional)</param>
         /// <returns>OtcBankListResponse</returns>
-        OtcBankListResponse GetBankListInnerPath ();
+        OtcBankListResponse GetBankListInnerPath (string iban = default(string), string bankName = default(string), int? isSameNameAccount = default(int?));
 
         /// <summary>
         /// Get user bank card list
         /// </summary>
         /// <remarks>
-        /// List the user&#39;s bank cards for selecting a card when placing an order. **Default card**: use the &#x60;is_default&#x60; field in each list item (&#x60;1&#x60; indicates the default). The deprecated standalone default-bank-card endpoint is no longer required.
+        /// List the bank cards you can select when placing an order. The list includes review status, available actions and limits. Query the bank account details to view attachments. Filter by full IBAN or bank name. If you specify both, a card must match both filters. Blank values are ignored. If no cards match, &#x60;data.lists&#x60; is an empty array. Use &#x60;is_same_name_account&#x60; to filter by whether the account holder name matches. **Default card**: The &#x60;is_default&#x60; field identifies the default card (1). No separate call to the deprecated default card endpoint is needed.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="iban">Full IBAN, up to 128 bytes. Matching ignores whitespace and case. (optional)</param>
+        /// <param name="bankName">Bank name substring, up to 255 characters. Matching ignores case and leading or trailing whitespace. (optional)</param>
+        /// <param name="isSameNameAccount">0&#x3D;non-same-name only; 1&#x3D;same-name only; omitted&#x3D;all. (optional)</param>
         /// <returns>ApiResponse of OtcBankListResponse</returns>
-        ApiResponse<OtcBankListResponse> GetBankListInnerPathWithHttpInfo ();
+        ApiResponse<OtcBankListResponse> GetBankListInnerPathWithHttpInfo (string iban = default(string), string bankName = default(string), int? isSameNameAccount = default(int?));
         /// <summary>
         /// Create bank card
         /// </summary>
         /// <remarks>
-        /// Bind a bank card. Under the Global entity, non-same-name accounts may enter manual review (&#x60;status&#x60; pending) and require supplementary materials later. Corresponds to Inner: &#x60;POST /bank/create&#x60;. Fields and protocol follow the live form/gateway; &#x60;bank_account_name&#x60; may be Base64-encoded in some environments—see integration notes.  Account-opening proof supports two methods (choose one):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;) to obtain a temporary-bucket Policy and upload directly to S3, then pass &#x60;documentation_file_key&#x60; + &#x60;file_type&#x60; in this endpoint; 2. **Multipart direct upload**: pass the &#x60;documentation_file&#x60; file field; the server writes directly to the production bucket.  When using pre-upload, the server validates object existence and that the uid in the &#x60;file_key&#x60; path matches the caller; after validation, the object is moved to the production bucket and persisted. Cross-user references return &#x60;Invalid parameters file_key&#x60;; incomplete direct upload returns &#x60;Invalid parameters file not uploaded&#x60;.
+        /// Same-name accounts require proof of account opening and statements for the last three months. API linking requires no proof of address or liveness check. Omit agreement fields when the placeholder requires no confirmation.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="bankAccountName"></param>
+        /// <param name="bankAccountName">Bank account holder name in plain UTF-8.</param>
         /// <param name="bankName"></param>
         /// <param name="bankCountry"></param>
         /// <param name="bankAddress"></param>
@@ -128,17 +134,24 @@ namespace Io.Gate.GateApi.Api
         /// <param name="documentationFile">Multipart direct upload; mutually exclusive with documentation_file_key (optional)</param>
         /// <param name="documentationFileKey">Pre-upload mode; file_key returned by pre_upload (plaintext or base64 accepted) (optional)</param>
         /// <param name="fileType">Required when using documentation_file_key; plaintext MIME or its base64 (optional)</param>
+        /// <param name="requestId">Action idempotency key. The same key and payload replay the original result; a changed payload conflicts. (optional)</param>
+        /// <param name="materialSchemaVersion">2&#x3D;categorized material schema. (optional)</param>
+        /// <param name="bankMaterials">JSON object text containing categorized key/file_type references. An empty object does not clear all categories. (optional)</param>
+        /// <param name="bindingReason">Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)</param>
+        /// <param name="withdrawalRelationship">Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)</param>
+        /// <param name="agreementVersion">Send agreement.version only when requires_confirmation&#x3D;true. (optional)</param>
+        /// <param name="agreementAccepted">Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)</param>
         /// <returns>OtcBankCreateResponse</returns>
-        OtcBankCreateResponse CreateOtcBank (string bankAccountName, string bankName, string bankCountry, string bankAddress, string iban, string swift, string remittanceLineNumber = default(string), string agentBankName = default(string), string agentBankSwift = default(string), string documentationFile = default(string), string documentationFileKey = default(string), string fileType = default(string));
+        OtcBankCreateResponse CreateOtcBank (string bankAccountName, string bankName, string bankCountry, string bankAddress, string iban, string swift, string remittanceLineNumber = default(string), string agentBankName = default(string), string agentBankSwift = default(string), string documentationFile = default(string), string documentationFileKey = default(string), string fileType = default(string), string requestId = default(string), int? materialSchemaVersion = default(int?), string bankMaterials = default(string), string bindingReason = default(string), string withdrawalRelationship = default(string), string agreementVersion = default(string), bool? agreementAccepted = default(bool?));
 
         /// <summary>
         /// Create bank card
         /// </summary>
         /// <remarks>
-        /// Bind a bank card. Under the Global entity, non-same-name accounts may enter manual review (&#x60;status&#x60; pending) and require supplementary materials later. Corresponds to Inner: &#x60;POST /bank/create&#x60;. Fields and protocol follow the live form/gateway; &#x60;bank_account_name&#x60; may be Base64-encoded in some environments—see integration notes.  Account-opening proof supports two methods (choose one):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;) to obtain a temporary-bucket Policy and upload directly to S3, then pass &#x60;documentation_file_key&#x60; + &#x60;file_type&#x60; in this endpoint; 2. **Multipart direct upload**: pass the &#x60;documentation_file&#x60; file field; the server writes directly to the production bucket.  When using pre-upload, the server validates object existence and that the uid in the &#x60;file_key&#x60; path matches the caller; after validation, the object is moved to the production bucket and persisted. Cross-user references return &#x60;Invalid parameters file_key&#x60;; incomplete direct upload returns &#x60;Invalid parameters file not uploaded&#x60;.
+        /// Same-name accounts require proof of account opening and statements for the last three months. API linking requires no proof of address or liveness check. Omit agreement fields when the placeholder requires no confirmation.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="bankAccountName"></param>
+        /// <param name="bankAccountName">Bank account holder name in plain UTF-8.</param>
         /// <param name="bankName"></param>
         /// <param name="bankCountry"></param>
         /// <param name="bankAddress"></param>
@@ -150,13 +163,20 @@ namespace Io.Gate.GateApi.Api
         /// <param name="documentationFile">Multipart direct upload; mutually exclusive with documentation_file_key (optional)</param>
         /// <param name="documentationFileKey">Pre-upload mode; file_key returned by pre_upload (plaintext or base64 accepted) (optional)</param>
         /// <param name="fileType">Required when using documentation_file_key; plaintext MIME or its base64 (optional)</param>
+        /// <param name="requestId">Action idempotency key. The same key and payload replay the original result; a changed payload conflicts. (optional)</param>
+        /// <param name="materialSchemaVersion">2&#x3D;categorized material schema. (optional)</param>
+        /// <param name="bankMaterials">JSON object text containing categorized key/file_type references. An empty object does not clear all categories. (optional)</param>
+        /// <param name="bindingReason">Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)</param>
+        /// <param name="withdrawalRelationship">Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)</param>
+        /// <param name="agreementVersion">Send agreement.version only when requires_confirmation&#x3D;true. (optional)</param>
+        /// <param name="agreementAccepted">Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)</param>
         /// <returns>ApiResponse of OtcBankCreateResponse</returns>
-        ApiResponse<OtcBankCreateResponse> CreateOtcBankWithHttpInfo (string bankAccountName, string bankName, string bankCountry, string bankAddress, string iban, string swift, string remittanceLineNumber = default(string), string agentBankName = default(string), string agentBankSwift = default(string), string documentationFile = default(string), string documentationFileKey = default(string), string fileType = default(string));
+        ApiResponse<OtcBankCreateResponse> CreateOtcBankWithHttpInfo (string bankAccountName, string bankName, string bankCountry, string bankAddress, string iban, string swift, string remittanceLineNumber = default(string), string agentBankName = default(string), string agentBankSwift = default(string), string documentationFile = default(string), string documentationFileKey = default(string), string fileType = default(string), string requestId = default(string), int? materialSchemaVersion = default(int?), string bankMaterials = default(string), string bindingReason = default(string), string withdrawalRelationship = default(string), string agreementVersion = default(string), bool? agreementAccepted = default(bool?));
         /// <summary>
         /// Delete bank card
         /// </summary>
         /// <remarks>
-        /// Delete the specified bank card. Corresponds to Inner: &#x60;POST /bank/delete&#x60;.
+        /// Delete a bank account when permitted, including the default account.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcBankIdRequest"></param>
@@ -167,7 +187,7 @@ namespace Io.Gate.GateApi.Api
         /// Delete bank card
         /// </summary>
         /// <remarks>
-        /// Delete the specified bank card. Corresponds to Inner: &#x60;POST /bank/delete&#x60;.
+        /// Delete a bank account when permitted, including the default account.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcBankIdRequest"></param>
@@ -177,7 +197,7 @@ namespace Io.Gate.GateApi.Api
         /// Set default bank card
         /// </summary>
         /// <remarks>
-        /// Set the specified bank card as default. Corresponds to Inner: &#x60;POST /bank/set_default&#x60;.
+        /// Set a bank account as the default if allowed_actions includes set_default.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcBankIdRequest"></param>
@@ -188,7 +208,7 @@ namespace Io.Gate.GateApi.Api
         /// Set default bank card
         /// </summary>
         /// <remarks>
-        /// Set the specified bank card as default. Corresponds to Inner: &#x60;POST /bank/set_default&#x60;.
+        /// Set a bank account as the default if allowed_actions includes set_default.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcBankIdRequest"></param>
@@ -198,28 +218,30 @@ namespace Io.Gate.GateApi.Api
         /// Query the checklist of materials to supplement for a bank card
         /// </summary>
         /// <remarks>
-        /// **①** &#x60;bank_id&#x60; must be specified. After verifying that the card belongs to the current user and its status allows supplementary documents, the endpoint returns the required items based on the user&#39;s **approved advanced verification type** (personal/enterprise); each item&#39;s &#x60;description&#x60; states the submission requirements. Corresponding Inner endpoint: &#x60;GET /bank/bank_supplement_checklist&#x60;.
+        /// Get the required documents by original bank_id. Use user_type to select the personal or enterprise endpoint.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="bankId">Bank card ID (otc_rds / the id returned by the list endpoint).</param>
+        /// <param name="bankId">ID of the original bank account, from the id field in the bank account list.</param>
+        /// <param name="supplementType"> (optional)</param>
         /// <returns>OtcBankSupplementChecklistResponse</returns>
-        OtcBankSupplementChecklistResponse GetOtcBankSupplementChecklist (string bankId);
+        OtcBankSupplementChecklistResponse GetOtcBankSupplementChecklist (string bankId, string supplementType = default(string));
 
         /// <summary>
         /// Query the checklist of materials to supplement for a bank card
         /// </summary>
         /// <remarks>
-        /// **①** &#x60;bank_id&#x60; must be specified. After verifying that the card belongs to the current user and its status allows supplementary documents, the endpoint returns the required items based on the user&#39;s **approved advanced verification type** (personal/enterprise); each item&#39;s &#x60;description&#x60; states the submission requirements. Corresponding Inner endpoint: &#x60;GET /bank/bank_supplement_checklist&#x60;.
+        /// Get the required documents by original bank_id. Use user_type to select the personal or enterprise endpoint.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="bankId">Bank card ID (otc_rds / the id returned by the list endpoint).</param>
+        /// <param name="bankId">ID of the original bank account, from the id field in the bank account list.</param>
+        /// <param name="supplementType"> (optional)</param>
         /// <returns>ApiResponse of OtcBankSupplementChecklistResponse</returns>
-        ApiResponse<OtcBankSupplementChecklistResponse> GetOtcBankSupplementChecklistWithHttpInfo (string bankId);
+        ApiResponse<OtcBankSupplementChecklistResponse> GetOtcBankSupplementChecklistWithHttpInfo (string bankId, string supplementType = default(string));
         /// <summary>
         /// Submit Bank Card Supplement Materials (Personal)
         /// </summary>
         /// <remarks>
-        /// **Personal professional verification (type&#x3D;1)** users submit non-same-person/supplementary materials. Must match &#x60;user_type&#x3D;personal&#x60; from &#x60;GET /otc/bank/bank_supplement_checklist?bank_id&#x3D;&#x60;; otherwise rejected.  Two submission methods (can be mixed):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;) to upload to the temporary bucket, then fill file items by category in the &#x60;relationship_proof&#x60; JSON; pass **&#x60;key&#x60; as plaintext** object path (&#x60;base64_decode(pre_upload.file_key)&#x60;, e.g. &#x60;otc_temp/{uid}/bank/xxx.png&#x60;), and &#x60;file_type&#x60; as plaintext MIME; the server base64-encodes before persistence—do not pass base64 &#x60;file_key&#x60; directly; 2. **Multipart direct upload**: one file field per material item; field names match checklist &#x60;code&#x60; (&#x60;id_document_front&#x60;, &#x60;id_document_back&#x60;, &#x60;address_proof&#x60;).
+        /// Submit documents for a personal bank account as listed in the checklist. Use relationship_proof for ordinary requests and bank_materials for compliance supplements.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bankId"></param>
@@ -227,14 +249,22 @@ namespace Io.Gate.GateApi.Api
         /// <param name="idDocumentBack">ID document back-side file content (multipart file field, binary/Base64) (optional)</param>
         /// <param name="addressProof">Proof-of-address file content (multipart file field, binary/Base64) (optional)</param>
         /// <param name="relationshipProof">Optional. JSON string of relationship_proof. (optional)</param>
+        /// <param name="supplementType">material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)</param>
+        /// <param name="requestId">Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)</param>
+        /// <param name="materialSchemaVersion">2&#x3D;categorized material schema. (optional)</param>
+        /// <param name="bindingReason">Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)</param>
+        /// <param name="withdrawalRelationship">Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)</param>
+        /// <param name="agreementVersion">Send agreement.version only when requires_confirmation&#x3D;true. (optional)</param>
+        /// <param name="agreementAccepted">Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)</param>
+        /// <param name="bankMaterials">JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)</param>
         /// <returns>OtcActionResponse</returns>
-        OtcActionResponse SubmitOtcBankPersonalSupplement (string bankId, string idDocumentFront = default(string), string idDocumentBack = default(string), string addressProof = default(string), string relationshipProof = default(string));
+        OtcActionResponse SubmitOtcBankPersonalSupplement (string bankId, string idDocumentFront = default(string), string idDocumentBack = default(string), string addressProof = default(string), string relationshipProof = default(string), string supplementType = default(string), string requestId = default(string), int? materialSchemaVersion = default(int?), string bindingReason = default(string), string withdrawalRelationship = default(string), string agreementVersion = default(string), bool? agreementAccepted = default(bool?), string bankMaterials = default(string));
 
         /// <summary>
         /// Submit Bank Card Supplement Materials (Personal)
         /// </summary>
         /// <remarks>
-        /// **Personal professional verification (type&#x3D;1)** users submit non-same-person/supplementary materials. Must match &#x60;user_type&#x3D;personal&#x60; from &#x60;GET /otc/bank/bank_supplement_checklist?bank_id&#x3D;&#x60;; otherwise rejected.  Two submission methods (can be mixed):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;) to upload to the temporary bucket, then fill file items by category in the &#x60;relationship_proof&#x60; JSON; pass **&#x60;key&#x60; as plaintext** object path (&#x60;base64_decode(pre_upload.file_key)&#x60;, e.g. &#x60;otc_temp/{uid}/bank/xxx.png&#x60;), and &#x60;file_type&#x60; as plaintext MIME; the server base64-encodes before persistence—do not pass base64 &#x60;file_key&#x60; directly; 2. **Multipart direct upload**: one file field per material item; field names match checklist &#x60;code&#x60; (&#x60;id_document_front&#x60;, &#x60;id_document_back&#x60;, &#x60;address_proof&#x60;).
+        /// Submit documents for a personal bank account as listed in the checklist. Use relationship_proof for ordinary requests and bank_materials for compliance supplements.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bankId"></param>
@@ -242,13 +272,21 @@ namespace Io.Gate.GateApi.Api
         /// <param name="idDocumentBack">ID document back-side file content (multipart file field, binary/Base64) (optional)</param>
         /// <param name="addressProof">Proof-of-address file content (multipart file field, binary/Base64) (optional)</param>
         /// <param name="relationshipProof">Optional. JSON string of relationship_proof. (optional)</param>
+        /// <param name="supplementType">material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)</param>
+        /// <param name="requestId">Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)</param>
+        /// <param name="materialSchemaVersion">2&#x3D;categorized material schema. (optional)</param>
+        /// <param name="bindingReason">Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)</param>
+        /// <param name="withdrawalRelationship">Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)</param>
+        /// <param name="agreementVersion">Send agreement.version only when requires_confirmation&#x3D;true. (optional)</param>
+        /// <param name="agreementAccepted">Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)</param>
+        /// <param name="bankMaterials">JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)</param>
         /// <returns>ApiResponse of OtcActionResponse</returns>
-        ApiResponse<OtcActionResponse> SubmitOtcBankPersonalSupplementWithHttpInfo (string bankId, string idDocumentFront = default(string), string idDocumentBack = default(string), string addressProof = default(string), string relationshipProof = default(string));
+        ApiResponse<OtcActionResponse> SubmitOtcBankPersonalSupplementWithHttpInfo (string bankId, string idDocumentFront = default(string), string idDocumentBack = default(string), string addressProof = default(string), string relationshipProof = default(string), string supplementType = default(string), string requestId = default(string), int? materialSchemaVersion = default(int?), string bindingReason = default(string), string withdrawalRelationship = default(string), string agreementVersion = default(string), bool? agreementAccepted = default(bool?), string bankMaterials = default(string));
         /// <summary>
         /// Submit Bank Card Supplement Materials (Enterprise)
         /// </summary>
         /// <remarks>
-        /// **Enterprise professional verification (type&#x3D;2)** users submit supplementary materials. Must match &#x60;user_type&#x3D;enterprise&#x60; from the checklist.  Two submission methods (can be mixed):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;), fill file items by category in &#x60;relationship_proof&#x60;; pass **&#x60;key&#x60; as plaintext** object path (&#x60;base64_decode(pre_upload.file_key)&#x60;), and &#x60;file_type&#x60; as plaintext MIME; 2. **Multipart direct upload**: file field names &#x60;certificate&#x60;, &#x60;share_holders&#x60;, &#x60;passport&#x60;, &#x60;share_holding_structure&#x60;; optional &#x60;funds_statement&#x60;, &#x60;additional&#x60;.
+        /// Submit documents for an enterprise bank account as listed in the checklist. Use relationship_proof for ordinary requests and bank_materials for compliance supplements.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bankId"></param>
@@ -260,14 +298,22 @@ namespace Io.Gate.GateApi.Api
         /// <param name="fundsStatement">Proof-of-funds file content (multipart file field, binary/Base64, optional) (optional)</param>
         /// <param name="additional">Other supplementary material file content (multipart file field, binary/Base64, optional) (optional)</param>
         /// <param name="relationshipProof">Optional. JSON string of relationship_proof. (optional)</param>
+        /// <param name="supplementType">material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)</param>
+        /// <param name="requestId">Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)</param>
+        /// <param name="materialSchemaVersion">2&#x3D;categorized material schema. (optional)</param>
+        /// <param name="bindingReason">Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)</param>
+        /// <param name="withdrawalRelationship">Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)</param>
+        /// <param name="agreementVersion">Send agreement.version only when requires_confirmation&#x3D;true. (optional)</param>
+        /// <param name="agreementAccepted">Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)</param>
+        /// <param name="bankMaterials">JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)</param>
         /// <returns>OtcActionResponse</returns>
-        OtcActionResponse SubmitOtcBankEnterpriseSupplement (string bankId, string uid = default(string), string certificate = default(string), string shareHolders = default(string), string passport = default(string), string shareHoldingStructure = default(string), string fundsStatement = default(string), string additional = default(string), string relationshipProof = default(string));
+        OtcActionResponse SubmitOtcBankEnterpriseSupplement (string bankId, string uid = default(string), string certificate = default(string), string shareHolders = default(string), string passport = default(string), string shareHoldingStructure = default(string), string fundsStatement = default(string), string additional = default(string), string relationshipProof = default(string), string supplementType = default(string), string requestId = default(string), int? materialSchemaVersion = default(int?), string bindingReason = default(string), string withdrawalRelationship = default(string), string agreementVersion = default(string), bool? agreementAccepted = default(bool?), string bankMaterials = default(string));
 
         /// <summary>
         /// Submit Bank Card Supplement Materials (Enterprise)
         /// </summary>
         /// <remarks>
-        /// **Enterprise professional verification (type&#x3D;2)** users submit supplementary materials. Must match &#x60;user_type&#x3D;enterprise&#x60; from the checklist.  Two submission methods (can be mixed):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;), fill file items by category in &#x60;relationship_proof&#x60;; pass **&#x60;key&#x60; as plaintext** object path (&#x60;base64_decode(pre_upload.file_key)&#x60;), and &#x60;file_type&#x60; as plaintext MIME; 2. **Multipart direct upload**: file field names &#x60;certificate&#x60;, &#x60;share_holders&#x60;, &#x60;passport&#x60;, &#x60;share_holding_structure&#x60;; optional &#x60;funds_statement&#x60;, &#x60;additional&#x60;.
+        /// Submit documents for an enterprise bank account as listed in the checklist. Use relationship_proof for ordinary requests and bank_materials for compliance supplements.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bankId"></param>
@@ -279,13 +325,126 @@ namespace Io.Gate.GateApi.Api
         /// <param name="fundsStatement">Proof-of-funds file content (multipart file field, binary/Base64, optional) (optional)</param>
         /// <param name="additional">Other supplementary material file content (multipart file field, binary/Base64, optional) (optional)</param>
         /// <param name="relationshipProof">Optional. JSON string of relationship_proof. (optional)</param>
+        /// <param name="supplementType">material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)</param>
+        /// <param name="requestId">Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)</param>
+        /// <param name="materialSchemaVersion">2&#x3D;categorized material schema. (optional)</param>
+        /// <param name="bindingReason">Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)</param>
+        /// <param name="withdrawalRelationship">Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)</param>
+        /// <param name="agreementVersion">Send agreement.version only when requires_confirmation&#x3D;true. (optional)</param>
+        /// <param name="agreementAccepted">Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)</param>
+        /// <param name="bankMaterials">JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)</param>
         /// <returns>ApiResponse of OtcActionResponse</returns>
-        ApiResponse<OtcActionResponse> SubmitOtcBankEnterpriseSupplementWithHttpInfo (string bankId, string uid = default(string), string certificate = default(string), string shareHolders = default(string), string passport = default(string), string shareHoldingStructure = default(string), string fundsStatement = default(string), string additional = default(string), string relationshipProof = default(string));
+        ApiResponse<OtcActionResponse> SubmitOtcBankEnterpriseSupplementWithHttpInfo (string bankId, string uid = default(string), string certificate = default(string), string shareHolders = default(string), string passport = default(string), string shareHoldingStructure = default(string), string fundsStatement = default(string), string additional = default(string), string relationshipProof = default(string), string supplementType = default(string), string requestId = default(string), int? materialSchemaVersion = default(int?), string bindingReason = default(string), string withdrawalRelationship = default(string), string agreementVersion = default(string), bool? agreementAccepted = default(bool?), string bankMaterials = default(string));
+        /// <summary>
+        /// Query bank compliance requirements and quota
+        /// </summary>
+        /// <remarks>
+        /// When adding a bank account, first call this endpoint without parameters to check your quota. An empty data.items array at this step does not mean that no documents are required. Then pass the account holder name in plain UTF-8 text as bank_account_name to retrieve the required documents and agreement. To supplement an existing account, pass its bank_id to retrieve the documents already on file.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bankId">Omit this parameter when adding a bank account. To submit additional documents, pass the ID of the original bank account. (optional)</param>
+        /// <param name="bankAccountName">Account holder name in plain UTF-8 text. Omit it to check only the quota for new accounts. To change the name when resubmitting a rejected application, pass the new name together with bank_id. (optional)</param>
+        /// <returns>OtcBankRequirementsResponse</returns>
+        OtcBankRequirementsResponse GetOtcBankRequirements (string bankId = default(string), string bankAccountName = default(string));
+
+        /// <summary>
+        /// Query bank compliance requirements and quota
+        /// </summary>
+        /// <remarks>
+        /// When adding a bank account, first call this endpoint without parameters to check your quota. An empty data.items array at this step does not mean that no documents are required. Then pass the account holder name in plain UTF-8 text as bank_account_name to retrieve the required documents and agreement. To supplement an existing account, pass its bank_id to retrieve the documents already on file.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bankId">Omit this parameter when adding a bank account. To submit additional documents, pass the ID of the original bank account. (optional)</param>
+        /// <param name="bankAccountName">Account holder name in plain UTF-8 text. Omit it to check only the quota for new accounts. To change the name when resubmitting a rejected application, pass the new name together with bank_id. (optional)</param>
+        /// <returns>ApiResponse of OtcBankRequirementsResponse</returns>
+        ApiResponse<OtcBankRequirementsResponse> GetOtcBankRequirementsWithHttpInfo (string bankId = default(string), string bankAccountName = default(string));
+        /// <summary>
+        /// Query bank details and categorized materials
+        /// </summary>
+        /// <remarks>
+        /// Get bank details and documents by category. Account fields are returned directly in data.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bankId">ID of the bank account to retrieve, from the id field in the bank account list.</param>
+        /// <returns>OtcBankDetailResponse</returns>
+        OtcBankDetailResponse GetOtcBankDetail (string bankId);
+
+        /// <summary>
+        /// Query bank details and categorized materials
+        /// </summary>
+        /// <remarks>
+        /// Get bank details and documents by category. Account fields are returned directly in data.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bankId">ID of the bank account to retrieve, from the id field in the bank account list.</param>
+        /// <returns>ApiResponse of OtcBankDetailResponse</returns>
+        ApiResponse<OtcBankDetailResponse> GetOtcBankDetailWithHttpInfo (string bankId);
+        /// <summary>
+        /// Query pending bank supplementation
+        /// </summary>
+        /// <remarks>
+        /// Get the count and deadline for bank accounts awaiting additional information from the user. Applications under review are excluded. Read data.has_pending only when code&#x3D;0. A value of false means no records currently require additional information.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>OtcBankSupplementSummaryResponse</returns>
+        OtcBankSupplementSummaryResponse GetOtcBankSupplementSummary ();
+
+        /// <summary>
+        /// Query pending bank supplementation
+        /// </summary>
+        /// <remarks>
+        /// Get the count and deadline for bank accounts awaiting additional information from the user. Applications under review are excluded. Read data.has_pending only when code&#x3D;0. A value of false means no records currently require additional information.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of OtcBankSupplementSummaryResponse</returns>
+        ApiResponse<OtcBankSupplementSummaryResponse> GetOtcBankSupplementSummaryWithHttpInfo ();
+        /// <summary>
+        /// Submit bank compliance supplementation
+        /// </summary>
+        /// <remarks>
+        /// Pass the original bank account ID as original_bank_id to submit supporting documents and explanations. You cannot change the bank details. The new account replaces the original one after both compliance and channel approval.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="otcBankSupplementRequest"></param>
+        /// <returns>OtcBankMutationResponse</returns>
+        OtcBankMutationResponse SubmitOtcBankComplianceSupplement (OtcBankSupplementRequest otcBankSupplementRequest);
+
+        /// <summary>
+        /// Submit bank compliance supplementation
+        /// </summary>
+        /// <remarks>
+        /// Pass the original bank account ID as original_bank_id to submit supporting documents and explanations. You cannot change the bank details. The new account replaces the original one after both compliance and channel approval.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="otcBankSupplementRequest"></param>
+        /// <returns>ApiResponse of OtcBankMutationResponse</returns>
+        ApiResponse<OtcBankMutationResponse> SubmitOtcBankComplianceSupplementWithHttpInfo (OtcBankSupplementRequest otcBankSupplementRequest);
+        /// <summary>
+        /// Resubmit a rejected bank application
+        /// </summary>
+        /// <remarks>
+        /// Pass the bank_id of the rejected application and the latest review_version. If a request for additional documents was rejected, use the ID of that rejected submission. Omit iban if the account number is unchanged. Otherwise, provide the full account number.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="otcBankResubmitRequest"></param>
+        /// <returns>OtcBankMutationResponse</returns>
+        OtcBankMutationResponse ResubmitOtcBank (OtcBankResubmitRequest otcBankResubmitRequest);
+
+        /// <summary>
+        /// Resubmit a rejected bank application
+        /// </summary>
+        /// <remarks>
+        /// Pass the bank_id of the rejected application and the latest review_version. If a request for additional documents was rejected, use the ID of that rejected submission. Omit iban if the account number is unchanged. Otherwise, provide the full account number.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="otcBankResubmitRequest"></param>
+        /// <returns>ApiResponse of OtcBankMutationResponse</returns>
+        ApiResponse<OtcBankMutationResponse> ResubmitOtcBankWithHttpInfo (OtcBankResubmitRequest otcBankResubmitRequest);
         /// <summary>
         /// Pre-upload file (temporary bucket)
         /// </summary>
         /// <remarks>
-        /// After selecting a file, the client calls this endpoint first to obtain a temporary-bucket POST Policy and &#x60;file_key&#x60;; then upload directly to S3 using the returned &#x60;url&#x60; and &#x60;fields&#x60; (success HTTP 204); finally, in business submit endpoints (e.g. &#x60;POST /otc/order/paid&#x60;, &#x60;POST /otc/bank/create&#x60;), pass the **same base64 &#x60;file_key&#x60; unchanged** (do not decode). The server validates ownership and object existence, then moves to the production bucket and persists. Unsubmitted files remain in the temporary bucket and are reclaimed by lifecycle rules.  Corresponds to Inner: &#x60;POST /upload/pre_upload&#x60;.  **&#x60;content_type&#x60; must be sent as base64** (plaintext containing &#x60;/&#x60; may be blocked by the gateway). Only the following MIME types are supported:  | MIME | base64 | Extension | | - -- | - -- | - -- | | image/png | aW1hZ2UvcG5n | .png | | image/jpeg | aW1hZ2UvanBlZw&#x3D;&#x3D; | .jpeg | | image/jpg | aW1hZ2UvanBn | .jpg | | application/pdf | YXBwbGljYXRpb24vcGRm | .pdf |  **&#x60;scene&#x60; mapping to downstream endpoints**:  | scene | Typical use | | - -- | - -- | | general | Fiat buy payment receipt (&#x60;payment_receipt_file_key&#x60; in &#x60;POST /otc/order/paid&#x60;) | | bank | Add card, bank card supplementary materials | | assessment | Professional verification materials | | credit | Credit limit increase materials |  **Credential validity**: response &#x60;expires_in&#x60; is **5400 seconds (90 minutes)**; &#x60;fields.Policy&#x60; &#x60;expiration&#x60; matches it. Complete the S3 direct upload within this window; after expiry, call this endpoint again for a new credential.  **File size**: the S3 POST Policy enforces &#x60;content-length-range&#x60; **1 byte ~ 10MB** (10485760 bytes). Uploads exceeding the limit are rejected by S3; all &#x60;scene&#x60; values share this limit.  **Direct S3 upload**: &#x60;url&#x60; is the upload address; send each key-value pair in &#x60;fields&#x60; unchanged as form-data; the &#x60;file&#x60; field must be last. Object path is generated as &#x60;otc_temp/{uid}/{scene}/{unique filename}&#x60;; uid is taken from the login session.  This endpoint returns &#x60;content type is required.&#x60; when &#x60;content_type&#x60; is missing. Ownership and object-existence checks for &#x60;file_key&#x60; are performed by the subsequent business submission endpoint.
+        /// Get temporary upload credentials. Post fields unchanged to url, add file last (1 byte to 10 MB), then submit the business request after upload.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcUploadPreUploadRequest"></param>
@@ -296,7 +455,7 @@ namespace Io.Gate.GateApi.Api
         /// Pre-upload file (temporary bucket)
         /// </summary>
         /// <remarks>
-        /// After selecting a file, the client calls this endpoint first to obtain a temporary-bucket POST Policy and &#x60;file_key&#x60;; then upload directly to S3 using the returned &#x60;url&#x60; and &#x60;fields&#x60; (success HTTP 204); finally, in business submit endpoints (e.g. &#x60;POST /otc/order/paid&#x60;, &#x60;POST /otc/bank/create&#x60;), pass the **same base64 &#x60;file_key&#x60; unchanged** (do not decode). The server validates ownership and object existence, then moves to the production bucket and persists. Unsubmitted files remain in the temporary bucket and are reclaimed by lifecycle rules.  Corresponds to Inner: &#x60;POST /upload/pre_upload&#x60;.  **&#x60;content_type&#x60; must be sent as base64** (plaintext containing &#x60;/&#x60; may be blocked by the gateway). Only the following MIME types are supported:  | MIME | base64 | Extension | | - -- | - -- | - -- | | image/png | aW1hZ2UvcG5n | .png | | image/jpeg | aW1hZ2UvanBlZw&#x3D;&#x3D; | .jpeg | | image/jpg | aW1hZ2UvanBn | .jpg | | application/pdf | YXBwbGljYXRpb24vcGRm | .pdf |  **&#x60;scene&#x60; mapping to downstream endpoints**:  | scene | Typical use | | - -- | - -- | | general | Fiat buy payment receipt (&#x60;payment_receipt_file_key&#x60; in &#x60;POST /otc/order/paid&#x60;) | | bank | Add card, bank card supplementary materials | | assessment | Professional verification materials | | credit | Credit limit increase materials |  **Credential validity**: response &#x60;expires_in&#x60; is **5400 seconds (90 minutes)**; &#x60;fields.Policy&#x60; &#x60;expiration&#x60; matches it. Complete the S3 direct upload within this window; after expiry, call this endpoint again for a new credential.  **File size**: the S3 POST Policy enforces &#x60;content-length-range&#x60; **1 byte ~ 10MB** (10485760 bytes). Uploads exceeding the limit are rejected by S3; all &#x60;scene&#x60; values share this limit.  **Direct S3 upload**: &#x60;url&#x60; is the upload address; send each key-value pair in &#x60;fields&#x60; unchanged as form-data; the &#x60;file&#x60; field must be last. Object path is generated as &#x60;otc_temp/{uid}/{scene}/{unique filename}&#x60;; uid is taken from the login session.  This endpoint returns &#x60;content type is required.&#x60; when &#x60;content_type&#x60; is missing. Ownership and object-existence checks for &#x60;file_key&#x60; are performed by the subsequent business submission endpoint.
+        /// Get temporary upload credentials. Post fields unchanged to url, add file last (1 byte to 10 MB), then submit the business request after upload.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcUploadPreUploadRequest"></param>
@@ -414,44 +573,50 @@ namespace Io.Gate.GateApi.Api
         /// Stablecoin order details
         /// </summary>
         /// <remarks>
-        /// Use the &#x60;data.lists[].id&#x60; returned by the stablecoin order list as &#x60;order_id&#x60; to retrieve one online stablecoin order. Only online orders are supported. &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are strings scaled by 10^8. Divide each detail value by 10^8 to recover its actual value. The order list returns display values. &#x60;status&#x60; is the order display status. &#x60;PROCESSING&#x60; means in progress, &#x60;DONE&#x60; means completed, and &#x60;FAILED&#x60; means failed. &#x60;transfer_status&#x60; retains the raw transfer status.
+        /// Retrieve one online stablecoin order for the current user. Provide exactly one of &#x60;order_id&#x60; and &#x60;merchant_order_id&#x60;. For an online order with a merchant order ID, both lookup methods return the stored &#x60;merchant_order_id&#x60;. The field is omitted if no ID was assigned. For example, if the creation response was lost, use &#x60;GET /otc/stable_coin/order/detail?merchant_order_id&#x3D;SC-82&#x60;. The Flash Swap ID, &#x60;client_order_id&#x60;, cannot be used for this query. The strings &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are scaled by 10^8. Divide each by 10^8 for the actual value. The order list returns display values. Before funds are issued, &#x60;actual_get_amount&#x60; may be null. No conversion is needed in that case. A response with &#x60;code&#x3D;0&#x60; indicates a successful query. The order status is &#x60;PROCESSING&#x60; (in progress), &#x60;DONE&#x60; (completed) or &#x60;FAILED&#x60; (failed). The &#x60;transfer_status&#x60; field retains the raw transfer status.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="orderId">Online stablecoin order ID from the order list field data.lists[].id</param>
+        /// <param name="orderId">Platform order ID from data.order_id in the creation response or data.lists[].id in the order list. Specify this or merchant_order_id. (optional)</param>
+        /// <param name="merchantOrderId">Merchant order ID supplied at creation. Specify this or order_id. (optional)</param>
         /// <returns>OtcStableCoinOrderDetailResponse</returns>
-        OtcStableCoinOrderDetailResponse GetStableCoinOrderDetail (long orderId);
+        OtcStableCoinOrderDetailResponse GetStableCoinOrderDetail (long? orderId = default(long?), string merchantOrderId = default(string));
 
         /// <summary>
         /// Stablecoin order details
         /// </summary>
         /// <remarks>
-        /// Use the &#x60;data.lists[].id&#x60; returned by the stablecoin order list as &#x60;order_id&#x60; to retrieve one online stablecoin order. Only online orders are supported. &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are strings scaled by 10^8. Divide each detail value by 10^8 to recover its actual value. The order list returns display values. &#x60;status&#x60; is the order display status. &#x60;PROCESSING&#x60; means in progress, &#x60;DONE&#x60; means completed, and &#x60;FAILED&#x60; means failed. &#x60;transfer_status&#x60; retains the raw transfer status.
+        /// Retrieve one online stablecoin order for the current user. Provide exactly one of &#x60;order_id&#x60; and &#x60;merchant_order_id&#x60;. For an online order with a merchant order ID, both lookup methods return the stored &#x60;merchant_order_id&#x60;. The field is omitted if no ID was assigned. For example, if the creation response was lost, use &#x60;GET /otc/stable_coin/order/detail?merchant_order_id&#x3D;SC-82&#x60;. The Flash Swap ID, &#x60;client_order_id&#x60;, cannot be used for this query. The strings &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are scaled by 10^8. Divide each by 10^8 for the actual value. The order list returns display values. Before funds are issued, &#x60;actual_get_amount&#x60; may be null. No conversion is needed in that case. A response with &#x60;code&#x3D;0&#x60; indicates a successful query. The order status is &#x60;PROCESSING&#x60; (in progress), &#x60;DONE&#x60; (completed) or &#x60;FAILED&#x60; (failed). The &#x60;transfer_status&#x60; field retains the raw transfer status.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="orderId">Online stablecoin order ID from the order list field data.lists[].id</param>
+        /// <param name="orderId">Platform order ID from data.order_id in the creation response or data.lists[].id in the order list. Specify this or merchant_order_id. (optional)</param>
+        /// <param name="merchantOrderId">Merchant order ID supplied at creation. Specify this or order_id. (optional)</param>
         /// <returns>ApiResponse of OtcStableCoinOrderDetailResponse</returns>
-        ApiResponse<OtcStableCoinOrderDetailResponse> GetStableCoinOrderDetailWithHttpInfo (long orderId);
+        ApiResponse<OtcStableCoinOrderDetailResponse> GetStableCoinOrderDetailWithHttpInfo (long? orderId = default(long?), string merchantOrderId = default(string));
         /// <summary>
         /// Fiat order details
         /// </summary>
         /// <remarks>
-        /// Query fiat order details
+        /// Retrieve a fiat order for the current user. Provide exactly one of &#x60;order_id&#x60; and &#x60;merchant_order_id&#x60;. For an online order with a merchant order ID, both lookup methods return the stored &#x60;merchant_order_id&#x60;. The field is omitted if no ID was assigned. Only online orders support lookup by merchant order ID, for example &#x60;GET /otc/order/detail?merchant_order_id&#x3D;FIAT-265&#x60;. Omit &#x60;order_type&#x60; or set it to &#x60;1&#x60; for this lookup.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="orderId">Order ID</param>
+        /// <param name="orderId">Platform order ID. Specify this or merchant_order_id. (optional)</param>
+        /// <param name="merchantOrderId">Merchant order ID supplied at creation. Specify this or order_id. (optional)</param>
+        /// <param name="orderType">Order type. 1 for online, 2 for offline. When querying by merchant order ID, omit this parameter or use 1. (optional, default to 1)</param>
         /// <returns>OtcOrderDetailResponse</returns>
-        OtcOrderDetailResponse GetOtcOrderDetail (string orderId);
+        OtcOrderDetailResponse GetOtcOrderDetail (string orderId = default(string), string merchantOrderId = default(string), int? orderType = default(int?));
 
         /// <summary>
         /// Fiat order details
         /// </summary>
         /// <remarks>
-        /// Query fiat order details
+        /// Retrieve a fiat order for the current user. Provide exactly one of &#x60;order_id&#x60; and &#x60;merchant_order_id&#x60;. For an online order with a merchant order ID, both lookup methods return the stored &#x60;merchant_order_id&#x60;. The field is omitted if no ID was assigned. Only online orders support lookup by merchant order ID, for example &#x60;GET /otc/order/detail?merchant_order_id&#x3D;FIAT-265&#x60;. Omit &#x60;order_type&#x60; or set it to &#x60;1&#x60; for this lookup.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="orderId">Order ID</param>
+        /// <param name="orderId">Platform order ID. Specify this or merchant_order_id. (optional)</param>
+        /// <param name="merchantOrderId">Merchant order ID supplied at creation. Specify this or order_id. (optional)</param>
+        /// <param name="orderType">Order type. 1 for online, 2 for offline. When querying by merchant order ID, omit this parameter or use 1. (optional, default to 1)</param>
         /// <returns>ApiResponse of OtcOrderDetailResponse</returns>
-        ApiResponse<OtcOrderDetailResponse> GetOtcOrderDetailWithHttpInfo (string orderId);
+        ApiResponse<OtcOrderDetailResponse> GetOtcOrderDetailWithHttpInfo (string orderId = default(string), string merchantOrderId = default(string), int? orderType = default(int?));
         #endregion Synchronous Operations
     }
 
@@ -465,7 +630,7 @@ namespace Io.Gate.GateApi.Api
         /// Fiat and stablecoin quote
         /// </summary>
         /// <remarks>
-        /// Create fiat and stablecoin quotes, supporting both PAY and GET directions
+        /// Get a fiat or stablecoin quote. Supports PAY and GET. When Global compliance is enabled, a fiat quote checks the bank account only if create_quote_token&#x3D;1 and the settlement method requires a bank account. If bank_id is omitted or set to 0, the server may check the default bank account it selects.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcQuoteRequest"></param>
@@ -476,7 +641,7 @@ namespace Io.Gate.GateApi.Api
         /// Fiat and stablecoin quote
         /// </summary>
         /// <remarks>
-        /// Create fiat and stablecoin quotes, supporting both PAY and GET directions
+        /// Get a fiat or stablecoin quote. Supports PAY and GET. When Global compliance is enabled, a fiat quote checks the bank account only if create_quote_token&#x3D;1 and the settlement method requires a bank account. If bank_id is omitted or set to 0, the server may check the default bank account it selects.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcQuoteRequest"></param>
@@ -486,28 +651,28 @@ namespace Io.Gate.GateApi.Api
         /// Create fiat order
         /// </summary>
         /// <remarks>
-        /// Create a fiat order, supporting BUY for on-ramp and SELL for off-ramp
+        /// Create a fiat order. Use BUY for deposits and SELL for withdrawals. The optional &#x60;merchant_order_id&#x60; is case-sensitive and unique per user within each order category. Fiat and stablecoin orders can use the same ID. Omit the field to use the existing order flow. An empty value or an invalid character returns &#x60;10010400&#x60;. After a network timeout, look up the order by merchant order ID or retry with the same ID and identical parameters, including the original &#x60;quote_token&#x60; and amount strings. If the order already exists, the retry returns the original creation &#x60;data&#x60;. Query the order details for its current status. Code &#x60;71100049&#x60; means that processing is in progress or the request rate is too high. Check again later. If FX confirmation times out, look up the order using the original ID. Do not place another order with a new ID while the outcome is unknown. Reusing an ID with different parameters in the same order category returns &#x60;71100051&#x60;. Bank eligibility is checked again when required. If the account has been replaced and the bank details are unchanged, you can still use the previous ID. Otherwise, select the account again and request a new quote.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcOrderRequest"></param>
-        /// <returns>Task of OtcActionResponse</returns>
-        Task<OtcActionResponse> CreateOtcOrderAsync (OtcOrderRequest otcOrderRequest);
+        /// <returns>Task of OtcOrderCreateResponse</returns>
+        Task<OtcOrderCreateResponse> CreateOtcOrderAsync (OtcOrderRequest otcOrderRequest);
 
         /// <summary>
         /// Create fiat order
         /// </summary>
         /// <remarks>
-        /// Create a fiat order, supporting BUY for on-ramp and SELL for off-ramp
+        /// Create a fiat order. Use BUY for deposits and SELL for withdrawals. The optional &#x60;merchant_order_id&#x60; is case-sensitive and unique per user within each order category. Fiat and stablecoin orders can use the same ID. Omit the field to use the existing order flow. An empty value or an invalid character returns &#x60;10010400&#x60;. After a network timeout, look up the order by merchant order ID or retry with the same ID and identical parameters, including the original &#x60;quote_token&#x60; and amount strings. If the order already exists, the retry returns the original creation &#x60;data&#x60;. Query the order details for its current status. Code &#x60;71100049&#x60; means that processing is in progress or the request rate is too high. Check again later. If FX confirmation times out, look up the order using the original ID. Do not place another order with a new ID while the outcome is unknown. Reusing an ID with different parameters in the same order category returns &#x60;71100051&#x60;. Bank eligibility is checked again when required. If the account has been replaced and the bank details are unchanged, you can still use the previous ID. Otherwise, select the account again and request a new quote.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcOrderRequest"></param>
-        /// <returns>Task of ApiResponse (OtcActionResponse)</returns>
-        Task<ApiResponse<OtcActionResponse>> CreateOtcOrderAsyncWithHttpInfo (OtcOrderRequest otcOrderRequest);
+        /// <returns>Task of ApiResponse (OtcOrderCreateResponse)</returns>
+        Task<ApiResponse<OtcOrderCreateResponse>> CreateOtcOrderAsyncWithHttpInfo (OtcOrderRequest otcOrderRequest);
         /// <summary>
         /// Create stablecoin order
         /// </summary>
         /// <remarks>
-        /// Create a stablecoin order. All request body fields except &#x60;promotion_code&#x60; are required.
+        /// Create a stablecoin order. All request body fields except &#x60;promotion_code&#x60; and &#x60;merchant_order_id&#x60; are required. The optional &#x60;merchant_order_id&#x60; is case-sensitive and unique per user within each order category. Fiat and stablecoin orders can use the same ID. Omit the field to use the existing order flow. An empty value or an invalid character returns &#x60;10010400&#x60;. After a network timeout, look up the order by merchant order ID or retry with the same ID and identical parameters, including the original &#x60;quote_token&#x60; and amount strings. If the order already exists, the retry returns the original creation &#x60;data&#x60;. Query the order details for its current status. Code &#x60;71100049&#x60; means that processing is in progress or the request rate is too high. Check again later. Do not place another order with a new ID while the outcome is unknown. Reusing an ID with different parameters in the same order category returns &#x60;71100051&#x60;.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcStableCoinOrderRequest"></param>
@@ -518,7 +683,7 @@ namespace Io.Gate.GateApi.Api
         /// Create stablecoin order
         /// </summary>
         /// <remarks>
-        /// Create a stablecoin order. All request body fields except &#x60;promotion_code&#x60; are required.
+        /// Create a stablecoin order. All request body fields except &#x60;promotion_code&#x60; and &#x60;merchant_order_id&#x60; are required. The optional &#x60;merchant_order_id&#x60; is case-sensitive and unique per user within each order category. Fiat and stablecoin orders can use the same ID. Omit the field to use the existing order flow. An empty value or an invalid character returns &#x60;10010400&#x60;. After a network timeout, look up the order by merchant order ID or retry with the same ID and identical parameters, including the original &#x60;quote_token&#x60; and amount strings. If the order already exists, the retry returns the original creation &#x60;data&#x60;. Query the order details for its current status. Code &#x60;71100049&#x60; means that processing is in progress or the request rate is too high. Check again later. Do not place another order with a new ID while the outcome is unknown. Reusing an ID with different parameters in the same order category returns &#x60;71100051&#x60;.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcStableCoinOrderRequest"></param>
@@ -528,29 +693,35 @@ namespace Io.Gate.GateApi.Api
         /// Get user bank card list
         /// </summary>
         /// <remarks>
-        /// List the user&#39;s bank cards for selecting a card when placing an order. **Default card**: use the &#x60;is_default&#x60; field in each list item (&#x60;1&#x60; indicates the default). The deprecated standalone default-bank-card endpoint is no longer required.
+        /// List the bank cards you can select when placing an order. The list includes review status, available actions and limits. Query the bank account details to view attachments. Filter by full IBAN or bank name. If you specify both, a card must match both filters. Blank values are ignored. If no cards match, &#x60;data.lists&#x60; is an empty array. Use &#x60;is_same_name_account&#x60; to filter by whether the account holder name matches. **Default card**: The &#x60;is_default&#x60; field identifies the default card (1). No separate call to the deprecated default card endpoint is needed.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="iban">Full IBAN, up to 128 bytes. Matching ignores whitespace and case. (optional)</param>
+        /// <param name="bankName">Bank name substring, up to 255 characters. Matching ignores case and leading or trailing whitespace. (optional)</param>
+        /// <param name="isSameNameAccount">0&#x3D;non-same-name only; 1&#x3D;same-name only; omitted&#x3D;all. (optional)</param>
         /// <returns>Task of OtcBankListResponse</returns>
-        Task<OtcBankListResponse> GetBankListInnerPathAsync ();
+        Task<OtcBankListResponse> GetBankListInnerPathAsync (string iban = default(string), string bankName = default(string), int? isSameNameAccount = default(int?));
 
         /// <summary>
         /// Get user bank card list
         /// </summary>
         /// <remarks>
-        /// List the user&#39;s bank cards for selecting a card when placing an order. **Default card**: use the &#x60;is_default&#x60; field in each list item (&#x60;1&#x60; indicates the default). The deprecated standalone default-bank-card endpoint is no longer required.
+        /// List the bank cards you can select when placing an order. The list includes review status, available actions and limits. Query the bank account details to view attachments. Filter by full IBAN or bank name. If you specify both, a card must match both filters. Blank values are ignored. If no cards match, &#x60;data.lists&#x60; is an empty array. Use &#x60;is_same_name_account&#x60; to filter by whether the account holder name matches. **Default card**: The &#x60;is_default&#x60; field identifies the default card (1). No separate call to the deprecated default card endpoint is needed.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="iban">Full IBAN, up to 128 bytes. Matching ignores whitespace and case. (optional)</param>
+        /// <param name="bankName">Bank name substring, up to 255 characters. Matching ignores case and leading or trailing whitespace. (optional)</param>
+        /// <param name="isSameNameAccount">0&#x3D;non-same-name only; 1&#x3D;same-name only; omitted&#x3D;all. (optional)</param>
         /// <returns>Task of ApiResponse (OtcBankListResponse)</returns>
-        Task<ApiResponse<OtcBankListResponse>> GetBankListInnerPathAsyncWithHttpInfo ();
+        Task<ApiResponse<OtcBankListResponse>> GetBankListInnerPathAsyncWithHttpInfo (string iban = default(string), string bankName = default(string), int? isSameNameAccount = default(int?));
         /// <summary>
         /// Create bank card
         /// </summary>
         /// <remarks>
-        /// Bind a bank card. Under the Global entity, non-same-name accounts may enter manual review (&#x60;status&#x60; pending) and require supplementary materials later. Corresponds to Inner: &#x60;POST /bank/create&#x60;. Fields and protocol follow the live form/gateway; &#x60;bank_account_name&#x60; may be Base64-encoded in some environments—see integration notes.  Account-opening proof supports two methods (choose one):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;) to obtain a temporary-bucket Policy and upload directly to S3, then pass &#x60;documentation_file_key&#x60; + &#x60;file_type&#x60; in this endpoint; 2. **Multipart direct upload**: pass the &#x60;documentation_file&#x60; file field; the server writes directly to the production bucket.  When using pre-upload, the server validates object existence and that the uid in the &#x60;file_key&#x60; path matches the caller; after validation, the object is moved to the production bucket and persisted. Cross-user references return &#x60;Invalid parameters file_key&#x60;; incomplete direct upload returns &#x60;Invalid parameters file not uploaded&#x60;.
+        /// Same-name accounts require proof of account opening and statements for the last three months. API linking requires no proof of address or liveness check. Omit agreement fields when the placeholder requires no confirmation.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="bankAccountName"></param>
+        /// <param name="bankAccountName">Bank account holder name in plain UTF-8.</param>
         /// <param name="bankName"></param>
         /// <param name="bankCountry"></param>
         /// <param name="bankAddress"></param>
@@ -562,17 +733,24 @@ namespace Io.Gate.GateApi.Api
         /// <param name="documentationFile">Multipart direct upload; mutually exclusive with documentation_file_key (optional)</param>
         /// <param name="documentationFileKey">Pre-upload mode; file_key returned by pre_upload (plaintext or base64 accepted) (optional)</param>
         /// <param name="fileType">Required when using documentation_file_key; plaintext MIME or its base64 (optional)</param>
+        /// <param name="requestId">Action idempotency key. The same key and payload replay the original result; a changed payload conflicts. (optional)</param>
+        /// <param name="materialSchemaVersion">2&#x3D;categorized material schema. (optional)</param>
+        /// <param name="bankMaterials">JSON object text containing categorized key/file_type references. An empty object does not clear all categories. (optional)</param>
+        /// <param name="bindingReason">Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)</param>
+        /// <param name="withdrawalRelationship">Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)</param>
+        /// <param name="agreementVersion">Send agreement.version only when requires_confirmation&#x3D;true. (optional)</param>
+        /// <param name="agreementAccepted">Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)</param>
         /// <returns>Task of OtcBankCreateResponse</returns>
-        Task<OtcBankCreateResponse> CreateOtcBankAsync (string bankAccountName, string bankName, string bankCountry, string bankAddress, string iban, string swift, string remittanceLineNumber = default(string), string agentBankName = default(string), string agentBankSwift = default(string), string documentationFile = default(string), string documentationFileKey = default(string), string fileType = default(string));
+        Task<OtcBankCreateResponse> CreateOtcBankAsync (string bankAccountName, string bankName, string bankCountry, string bankAddress, string iban, string swift, string remittanceLineNumber = default(string), string agentBankName = default(string), string agentBankSwift = default(string), string documentationFile = default(string), string documentationFileKey = default(string), string fileType = default(string), string requestId = default(string), int? materialSchemaVersion = default(int?), string bankMaterials = default(string), string bindingReason = default(string), string withdrawalRelationship = default(string), string agreementVersion = default(string), bool? agreementAccepted = default(bool?));
 
         /// <summary>
         /// Create bank card
         /// </summary>
         /// <remarks>
-        /// Bind a bank card. Under the Global entity, non-same-name accounts may enter manual review (&#x60;status&#x60; pending) and require supplementary materials later. Corresponds to Inner: &#x60;POST /bank/create&#x60;. Fields and protocol follow the live form/gateway; &#x60;bank_account_name&#x60; may be Base64-encoded in some environments—see integration notes.  Account-opening proof supports two methods (choose one):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;) to obtain a temporary-bucket Policy and upload directly to S3, then pass &#x60;documentation_file_key&#x60; + &#x60;file_type&#x60; in this endpoint; 2. **Multipart direct upload**: pass the &#x60;documentation_file&#x60; file field; the server writes directly to the production bucket.  When using pre-upload, the server validates object existence and that the uid in the &#x60;file_key&#x60; path matches the caller; after validation, the object is moved to the production bucket and persisted. Cross-user references return &#x60;Invalid parameters file_key&#x60;; incomplete direct upload returns &#x60;Invalid parameters file not uploaded&#x60;.
+        /// Same-name accounts require proof of account opening and statements for the last three months. API linking requires no proof of address or liveness check. Omit agreement fields when the placeholder requires no confirmation.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="bankAccountName"></param>
+        /// <param name="bankAccountName">Bank account holder name in plain UTF-8.</param>
         /// <param name="bankName"></param>
         /// <param name="bankCountry"></param>
         /// <param name="bankAddress"></param>
@@ -584,13 +762,20 @@ namespace Io.Gate.GateApi.Api
         /// <param name="documentationFile">Multipart direct upload; mutually exclusive with documentation_file_key (optional)</param>
         /// <param name="documentationFileKey">Pre-upload mode; file_key returned by pre_upload (plaintext or base64 accepted) (optional)</param>
         /// <param name="fileType">Required when using documentation_file_key; plaintext MIME or its base64 (optional)</param>
+        /// <param name="requestId">Action idempotency key. The same key and payload replay the original result; a changed payload conflicts. (optional)</param>
+        /// <param name="materialSchemaVersion">2&#x3D;categorized material schema. (optional)</param>
+        /// <param name="bankMaterials">JSON object text containing categorized key/file_type references. An empty object does not clear all categories. (optional)</param>
+        /// <param name="bindingReason">Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)</param>
+        /// <param name="withdrawalRelationship">Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)</param>
+        /// <param name="agreementVersion">Send agreement.version only when requires_confirmation&#x3D;true. (optional)</param>
+        /// <param name="agreementAccepted">Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)</param>
         /// <returns>Task of ApiResponse (OtcBankCreateResponse)</returns>
-        Task<ApiResponse<OtcBankCreateResponse>> CreateOtcBankAsyncWithHttpInfo (string bankAccountName, string bankName, string bankCountry, string bankAddress, string iban, string swift, string remittanceLineNumber = default(string), string agentBankName = default(string), string agentBankSwift = default(string), string documentationFile = default(string), string documentationFileKey = default(string), string fileType = default(string));
+        Task<ApiResponse<OtcBankCreateResponse>> CreateOtcBankAsyncWithHttpInfo (string bankAccountName, string bankName, string bankCountry, string bankAddress, string iban, string swift, string remittanceLineNumber = default(string), string agentBankName = default(string), string agentBankSwift = default(string), string documentationFile = default(string), string documentationFileKey = default(string), string fileType = default(string), string requestId = default(string), int? materialSchemaVersion = default(int?), string bankMaterials = default(string), string bindingReason = default(string), string withdrawalRelationship = default(string), string agreementVersion = default(string), bool? agreementAccepted = default(bool?));
         /// <summary>
         /// Delete bank card
         /// </summary>
         /// <remarks>
-        /// Delete the specified bank card. Corresponds to Inner: &#x60;POST /bank/delete&#x60;.
+        /// Delete a bank account when permitted, including the default account.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcBankIdRequest"></param>
@@ -601,7 +786,7 @@ namespace Io.Gate.GateApi.Api
         /// Delete bank card
         /// </summary>
         /// <remarks>
-        /// Delete the specified bank card. Corresponds to Inner: &#x60;POST /bank/delete&#x60;.
+        /// Delete a bank account when permitted, including the default account.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcBankIdRequest"></param>
@@ -611,7 +796,7 @@ namespace Io.Gate.GateApi.Api
         /// Set default bank card
         /// </summary>
         /// <remarks>
-        /// Set the specified bank card as default. Corresponds to Inner: &#x60;POST /bank/set_default&#x60;.
+        /// Set a bank account as the default if allowed_actions includes set_default.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcBankIdRequest"></param>
@@ -622,7 +807,7 @@ namespace Io.Gate.GateApi.Api
         /// Set default bank card
         /// </summary>
         /// <remarks>
-        /// Set the specified bank card as default. Corresponds to Inner: &#x60;POST /bank/set_default&#x60;.
+        /// Set a bank account as the default if allowed_actions includes set_default.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcBankIdRequest"></param>
@@ -632,28 +817,30 @@ namespace Io.Gate.GateApi.Api
         /// Query the checklist of materials to supplement for a bank card
         /// </summary>
         /// <remarks>
-        /// **①** &#x60;bank_id&#x60; must be specified. After verifying that the card belongs to the current user and its status allows supplementary documents, the endpoint returns the required items based on the user&#39;s **approved advanced verification type** (personal/enterprise); each item&#39;s &#x60;description&#x60; states the submission requirements. Corresponding Inner endpoint: &#x60;GET /bank/bank_supplement_checklist&#x60;.
+        /// Get the required documents by original bank_id. Use user_type to select the personal or enterprise endpoint.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="bankId">Bank card ID (otc_rds / the id returned by the list endpoint).</param>
+        /// <param name="bankId">ID of the original bank account, from the id field in the bank account list.</param>
+        /// <param name="supplementType"> (optional)</param>
         /// <returns>Task of OtcBankSupplementChecklistResponse</returns>
-        Task<OtcBankSupplementChecklistResponse> GetOtcBankSupplementChecklistAsync (string bankId);
+        Task<OtcBankSupplementChecklistResponse> GetOtcBankSupplementChecklistAsync (string bankId, string supplementType = default(string));
 
         /// <summary>
         /// Query the checklist of materials to supplement for a bank card
         /// </summary>
         /// <remarks>
-        /// **①** &#x60;bank_id&#x60; must be specified. After verifying that the card belongs to the current user and its status allows supplementary documents, the endpoint returns the required items based on the user&#39;s **approved advanced verification type** (personal/enterprise); each item&#39;s &#x60;description&#x60; states the submission requirements. Corresponding Inner endpoint: &#x60;GET /bank/bank_supplement_checklist&#x60;.
+        /// Get the required documents by original bank_id. Use user_type to select the personal or enterprise endpoint.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="bankId">Bank card ID (otc_rds / the id returned by the list endpoint).</param>
+        /// <param name="bankId">ID of the original bank account, from the id field in the bank account list.</param>
+        /// <param name="supplementType"> (optional)</param>
         /// <returns>Task of ApiResponse (OtcBankSupplementChecklistResponse)</returns>
-        Task<ApiResponse<OtcBankSupplementChecklistResponse>> GetOtcBankSupplementChecklistAsyncWithHttpInfo (string bankId);
+        Task<ApiResponse<OtcBankSupplementChecklistResponse>> GetOtcBankSupplementChecklistAsyncWithHttpInfo (string bankId, string supplementType = default(string));
         /// <summary>
         /// Submit Bank Card Supplement Materials (Personal)
         /// </summary>
         /// <remarks>
-        /// **Personal professional verification (type&#x3D;1)** users submit non-same-person/supplementary materials. Must match &#x60;user_type&#x3D;personal&#x60; from &#x60;GET /otc/bank/bank_supplement_checklist?bank_id&#x3D;&#x60;; otherwise rejected.  Two submission methods (can be mixed):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;) to upload to the temporary bucket, then fill file items by category in the &#x60;relationship_proof&#x60; JSON; pass **&#x60;key&#x60; as plaintext** object path (&#x60;base64_decode(pre_upload.file_key)&#x60;, e.g. &#x60;otc_temp/{uid}/bank/xxx.png&#x60;), and &#x60;file_type&#x60; as plaintext MIME; the server base64-encodes before persistence—do not pass base64 &#x60;file_key&#x60; directly; 2. **Multipart direct upload**: one file field per material item; field names match checklist &#x60;code&#x60; (&#x60;id_document_front&#x60;, &#x60;id_document_back&#x60;, &#x60;address_proof&#x60;).
+        /// Submit documents for a personal bank account as listed in the checklist. Use relationship_proof for ordinary requests and bank_materials for compliance supplements.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bankId"></param>
@@ -661,14 +848,22 @@ namespace Io.Gate.GateApi.Api
         /// <param name="idDocumentBack">ID document back-side file content (multipart file field, binary/Base64) (optional)</param>
         /// <param name="addressProof">Proof-of-address file content (multipart file field, binary/Base64) (optional)</param>
         /// <param name="relationshipProof">Optional. JSON string of relationship_proof. (optional)</param>
+        /// <param name="supplementType">material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)</param>
+        /// <param name="requestId">Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)</param>
+        /// <param name="materialSchemaVersion">2&#x3D;categorized material schema. (optional)</param>
+        /// <param name="bindingReason">Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)</param>
+        /// <param name="withdrawalRelationship">Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)</param>
+        /// <param name="agreementVersion">Send agreement.version only when requires_confirmation&#x3D;true. (optional)</param>
+        /// <param name="agreementAccepted">Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)</param>
+        /// <param name="bankMaterials">JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)</param>
         /// <returns>Task of OtcActionResponse</returns>
-        Task<OtcActionResponse> SubmitOtcBankPersonalSupplementAsync (string bankId, string idDocumentFront = default(string), string idDocumentBack = default(string), string addressProof = default(string), string relationshipProof = default(string));
+        Task<OtcActionResponse> SubmitOtcBankPersonalSupplementAsync (string bankId, string idDocumentFront = default(string), string idDocumentBack = default(string), string addressProof = default(string), string relationshipProof = default(string), string supplementType = default(string), string requestId = default(string), int? materialSchemaVersion = default(int?), string bindingReason = default(string), string withdrawalRelationship = default(string), string agreementVersion = default(string), bool? agreementAccepted = default(bool?), string bankMaterials = default(string));
 
         /// <summary>
         /// Submit Bank Card Supplement Materials (Personal)
         /// </summary>
         /// <remarks>
-        /// **Personal professional verification (type&#x3D;1)** users submit non-same-person/supplementary materials. Must match &#x60;user_type&#x3D;personal&#x60; from &#x60;GET /otc/bank/bank_supplement_checklist?bank_id&#x3D;&#x60;; otherwise rejected.  Two submission methods (can be mixed):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;) to upload to the temporary bucket, then fill file items by category in the &#x60;relationship_proof&#x60; JSON; pass **&#x60;key&#x60; as plaintext** object path (&#x60;base64_decode(pre_upload.file_key)&#x60;, e.g. &#x60;otc_temp/{uid}/bank/xxx.png&#x60;), and &#x60;file_type&#x60; as plaintext MIME; the server base64-encodes before persistence—do not pass base64 &#x60;file_key&#x60; directly; 2. **Multipart direct upload**: one file field per material item; field names match checklist &#x60;code&#x60; (&#x60;id_document_front&#x60;, &#x60;id_document_back&#x60;, &#x60;address_proof&#x60;).
+        /// Submit documents for a personal bank account as listed in the checklist. Use relationship_proof for ordinary requests and bank_materials for compliance supplements.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bankId"></param>
@@ -676,13 +871,21 @@ namespace Io.Gate.GateApi.Api
         /// <param name="idDocumentBack">ID document back-side file content (multipart file field, binary/Base64) (optional)</param>
         /// <param name="addressProof">Proof-of-address file content (multipart file field, binary/Base64) (optional)</param>
         /// <param name="relationshipProof">Optional. JSON string of relationship_proof. (optional)</param>
+        /// <param name="supplementType">material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)</param>
+        /// <param name="requestId">Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)</param>
+        /// <param name="materialSchemaVersion">2&#x3D;categorized material schema. (optional)</param>
+        /// <param name="bindingReason">Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)</param>
+        /// <param name="withdrawalRelationship">Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)</param>
+        /// <param name="agreementVersion">Send agreement.version only when requires_confirmation&#x3D;true. (optional)</param>
+        /// <param name="agreementAccepted">Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)</param>
+        /// <param name="bankMaterials">JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)</param>
         /// <returns>Task of ApiResponse (OtcActionResponse)</returns>
-        Task<ApiResponse<OtcActionResponse>> SubmitOtcBankPersonalSupplementAsyncWithHttpInfo (string bankId, string idDocumentFront = default(string), string idDocumentBack = default(string), string addressProof = default(string), string relationshipProof = default(string));
+        Task<ApiResponse<OtcActionResponse>> SubmitOtcBankPersonalSupplementAsyncWithHttpInfo (string bankId, string idDocumentFront = default(string), string idDocumentBack = default(string), string addressProof = default(string), string relationshipProof = default(string), string supplementType = default(string), string requestId = default(string), int? materialSchemaVersion = default(int?), string bindingReason = default(string), string withdrawalRelationship = default(string), string agreementVersion = default(string), bool? agreementAccepted = default(bool?), string bankMaterials = default(string));
         /// <summary>
         /// Submit Bank Card Supplement Materials (Enterprise)
         /// </summary>
         /// <remarks>
-        /// **Enterprise professional verification (type&#x3D;2)** users submit supplementary materials. Must match &#x60;user_type&#x3D;enterprise&#x60; from the checklist.  Two submission methods (can be mixed):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;), fill file items by category in &#x60;relationship_proof&#x60;; pass **&#x60;key&#x60; as plaintext** object path (&#x60;base64_decode(pre_upload.file_key)&#x60;), and &#x60;file_type&#x60; as plaintext MIME; 2. **Multipart direct upload**: file field names &#x60;certificate&#x60;, &#x60;share_holders&#x60;, &#x60;passport&#x60;, &#x60;share_holding_structure&#x60;; optional &#x60;funds_statement&#x60;, &#x60;additional&#x60;.
+        /// Submit documents for an enterprise bank account as listed in the checklist. Use relationship_proof for ordinary requests and bank_materials for compliance supplements.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bankId"></param>
@@ -694,14 +897,22 @@ namespace Io.Gate.GateApi.Api
         /// <param name="fundsStatement">Proof-of-funds file content (multipart file field, binary/Base64, optional) (optional)</param>
         /// <param name="additional">Other supplementary material file content (multipart file field, binary/Base64, optional) (optional)</param>
         /// <param name="relationshipProof">Optional. JSON string of relationship_proof. (optional)</param>
+        /// <param name="supplementType">material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)</param>
+        /// <param name="requestId">Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)</param>
+        /// <param name="materialSchemaVersion">2&#x3D;categorized material schema. (optional)</param>
+        /// <param name="bindingReason">Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)</param>
+        /// <param name="withdrawalRelationship">Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)</param>
+        /// <param name="agreementVersion">Send agreement.version only when requires_confirmation&#x3D;true. (optional)</param>
+        /// <param name="agreementAccepted">Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)</param>
+        /// <param name="bankMaterials">JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)</param>
         /// <returns>Task of OtcActionResponse</returns>
-        Task<OtcActionResponse> SubmitOtcBankEnterpriseSupplementAsync (string bankId, string uid = default(string), string certificate = default(string), string shareHolders = default(string), string passport = default(string), string shareHoldingStructure = default(string), string fundsStatement = default(string), string additional = default(string), string relationshipProof = default(string));
+        Task<OtcActionResponse> SubmitOtcBankEnterpriseSupplementAsync (string bankId, string uid = default(string), string certificate = default(string), string shareHolders = default(string), string passport = default(string), string shareHoldingStructure = default(string), string fundsStatement = default(string), string additional = default(string), string relationshipProof = default(string), string supplementType = default(string), string requestId = default(string), int? materialSchemaVersion = default(int?), string bindingReason = default(string), string withdrawalRelationship = default(string), string agreementVersion = default(string), bool? agreementAccepted = default(bool?), string bankMaterials = default(string));
 
         /// <summary>
         /// Submit Bank Card Supplement Materials (Enterprise)
         /// </summary>
         /// <remarks>
-        /// **Enterprise professional verification (type&#x3D;2)** users submit supplementary materials. Must match &#x60;user_type&#x3D;enterprise&#x60; from the checklist.  Two submission methods (can be mixed):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;), fill file items by category in &#x60;relationship_proof&#x60;; pass **&#x60;key&#x60; as plaintext** object path (&#x60;base64_decode(pre_upload.file_key)&#x60;), and &#x60;file_type&#x60; as plaintext MIME; 2. **Multipart direct upload**: file field names &#x60;certificate&#x60;, &#x60;share_holders&#x60;, &#x60;passport&#x60;, &#x60;share_holding_structure&#x60;; optional &#x60;funds_statement&#x60;, &#x60;additional&#x60;.
+        /// Submit documents for an enterprise bank account as listed in the checklist. Use relationship_proof for ordinary requests and bank_materials for compliance supplements.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bankId"></param>
@@ -713,13 +924,126 @@ namespace Io.Gate.GateApi.Api
         /// <param name="fundsStatement">Proof-of-funds file content (multipart file field, binary/Base64, optional) (optional)</param>
         /// <param name="additional">Other supplementary material file content (multipart file field, binary/Base64, optional) (optional)</param>
         /// <param name="relationshipProof">Optional. JSON string of relationship_proof. (optional)</param>
+        /// <param name="supplementType">material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)</param>
+        /// <param name="requestId">Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)</param>
+        /// <param name="materialSchemaVersion">2&#x3D;categorized material schema. (optional)</param>
+        /// <param name="bindingReason">Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)</param>
+        /// <param name="withdrawalRelationship">Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)</param>
+        /// <param name="agreementVersion">Send agreement.version only when requires_confirmation&#x3D;true. (optional)</param>
+        /// <param name="agreementAccepted">Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)</param>
+        /// <param name="bankMaterials">JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)</param>
         /// <returns>Task of ApiResponse (OtcActionResponse)</returns>
-        Task<ApiResponse<OtcActionResponse>> SubmitOtcBankEnterpriseSupplementAsyncWithHttpInfo (string bankId, string uid = default(string), string certificate = default(string), string shareHolders = default(string), string passport = default(string), string shareHoldingStructure = default(string), string fundsStatement = default(string), string additional = default(string), string relationshipProof = default(string));
+        Task<ApiResponse<OtcActionResponse>> SubmitOtcBankEnterpriseSupplementAsyncWithHttpInfo (string bankId, string uid = default(string), string certificate = default(string), string shareHolders = default(string), string passport = default(string), string shareHoldingStructure = default(string), string fundsStatement = default(string), string additional = default(string), string relationshipProof = default(string), string supplementType = default(string), string requestId = default(string), int? materialSchemaVersion = default(int?), string bindingReason = default(string), string withdrawalRelationship = default(string), string agreementVersion = default(string), bool? agreementAccepted = default(bool?), string bankMaterials = default(string));
+        /// <summary>
+        /// Query bank compliance requirements and quota
+        /// </summary>
+        /// <remarks>
+        /// When adding a bank account, first call this endpoint without parameters to check your quota. An empty data.items array at this step does not mean that no documents are required. Then pass the account holder name in plain UTF-8 text as bank_account_name to retrieve the required documents and agreement. To supplement an existing account, pass its bank_id to retrieve the documents already on file.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bankId">Omit this parameter when adding a bank account. To submit additional documents, pass the ID of the original bank account. (optional)</param>
+        /// <param name="bankAccountName">Account holder name in plain UTF-8 text. Omit it to check only the quota for new accounts. To change the name when resubmitting a rejected application, pass the new name together with bank_id. (optional)</param>
+        /// <returns>Task of OtcBankRequirementsResponse</returns>
+        Task<OtcBankRequirementsResponse> GetOtcBankRequirementsAsync (string bankId = default(string), string bankAccountName = default(string));
+
+        /// <summary>
+        /// Query bank compliance requirements and quota
+        /// </summary>
+        /// <remarks>
+        /// When adding a bank account, first call this endpoint without parameters to check your quota. An empty data.items array at this step does not mean that no documents are required. Then pass the account holder name in plain UTF-8 text as bank_account_name to retrieve the required documents and agreement. To supplement an existing account, pass its bank_id to retrieve the documents already on file.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bankId">Omit this parameter when adding a bank account. To submit additional documents, pass the ID of the original bank account. (optional)</param>
+        /// <param name="bankAccountName">Account holder name in plain UTF-8 text. Omit it to check only the quota for new accounts. To change the name when resubmitting a rejected application, pass the new name together with bank_id. (optional)</param>
+        /// <returns>Task of ApiResponse (OtcBankRequirementsResponse)</returns>
+        Task<ApiResponse<OtcBankRequirementsResponse>> GetOtcBankRequirementsAsyncWithHttpInfo (string bankId = default(string), string bankAccountName = default(string));
+        /// <summary>
+        /// Query bank details and categorized materials
+        /// </summary>
+        /// <remarks>
+        /// Get bank details and documents by category. Account fields are returned directly in data.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bankId">ID of the bank account to retrieve, from the id field in the bank account list.</param>
+        /// <returns>Task of OtcBankDetailResponse</returns>
+        Task<OtcBankDetailResponse> GetOtcBankDetailAsync (string bankId);
+
+        /// <summary>
+        /// Query bank details and categorized materials
+        /// </summary>
+        /// <remarks>
+        /// Get bank details and documents by category. Account fields are returned directly in data.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bankId">ID of the bank account to retrieve, from the id field in the bank account list.</param>
+        /// <returns>Task of ApiResponse (OtcBankDetailResponse)</returns>
+        Task<ApiResponse<OtcBankDetailResponse>> GetOtcBankDetailAsyncWithHttpInfo (string bankId);
+        /// <summary>
+        /// Query pending bank supplementation
+        /// </summary>
+        /// <remarks>
+        /// Get the count and deadline for bank accounts awaiting additional information from the user. Applications under review are excluded. Read data.has_pending only when code&#x3D;0. A value of false means no records currently require additional information.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>Task of OtcBankSupplementSummaryResponse</returns>
+        Task<OtcBankSupplementSummaryResponse> GetOtcBankSupplementSummaryAsync ();
+
+        /// <summary>
+        /// Query pending bank supplementation
+        /// </summary>
+        /// <remarks>
+        /// Get the count and deadline for bank accounts awaiting additional information from the user. Applications under review are excluded. Read data.has_pending only when code&#x3D;0. A value of false means no records currently require additional information.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>Task of ApiResponse (OtcBankSupplementSummaryResponse)</returns>
+        Task<ApiResponse<OtcBankSupplementSummaryResponse>> GetOtcBankSupplementSummaryAsyncWithHttpInfo ();
+        /// <summary>
+        /// Submit bank compliance supplementation
+        /// </summary>
+        /// <remarks>
+        /// Pass the original bank account ID as original_bank_id to submit supporting documents and explanations. You cannot change the bank details. The new account replaces the original one after both compliance and channel approval.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="otcBankSupplementRequest"></param>
+        /// <returns>Task of OtcBankMutationResponse</returns>
+        Task<OtcBankMutationResponse> SubmitOtcBankComplianceSupplementAsync (OtcBankSupplementRequest otcBankSupplementRequest);
+
+        /// <summary>
+        /// Submit bank compliance supplementation
+        /// </summary>
+        /// <remarks>
+        /// Pass the original bank account ID as original_bank_id to submit supporting documents and explanations. You cannot change the bank details. The new account replaces the original one after both compliance and channel approval.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="otcBankSupplementRequest"></param>
+        /// <returns>Task of ApiResponse (OtcBankMutationResponse)</returns>
+        Task<ApiResponse<OtcBankMutationResponse>> SubmitOtcBankComplianceSupplementAsyncWithHttpInfo (OtcBankSupplementRequest otcBankSupplementRequest);
+        /// <summary>
+        /// Resubmit a rejected bank application
+        /// </summary>
+        /// <remarks>
+        /// Pass the bank_id of the rejected application and the latest review_version. If a request for additional documents was rejected, use the ID of that rejected submission. Omit iban if the account number is unchanged. Otherwise, provide the full account number.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="otcBankResubmitRequest"></param>
+        /// <returns>Task of OtcBankMutationResponse</returns>
+        Task<OtcBankMutationResponse> ResubmitOtcBankAsync (OtcBankResubmitRequest otcBankResubmitRequest);
+
+        /// <summary>
+        /// Resubmit a rejected bank application
+        /// </summary>
+        /// <remarks>
+        /// Pass the bank_id of the rejected application and the latest review_version. If a request for additional documents was rejected, use the ID of that rejected submission. Omit iban if the account number is unchanged. Otherwise, provide the full account number.
+        /// </remarks>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="otcBankResubmitRequest"></param>
+        /// <returns>Task of ApiResponse (OtcBankMutationResponse)</returns>
+        Task<ApiResponse<OtcBankMutationResponse>> ResubmitOtcBankAsyncWithHttpInfo (OtcBankResubmitRequest otcBankResubmitRequest);
         /// <summary>
         /// Pre-upload file (temporary bucket)
         /// </summary>
         /// <remarks>
-        /// After selecting a file, the client calls this endpoint first to obtain a temporary-bucket POST Policy and &#x60;file_key&#x60;; then upload directly to S3 using the returned &#x60;url&#x60; and &#x60;fields&#x60; (success HTTP 204); finally, in business submit endpoints (e.g. &#x60;POST /otc/order/paid&#x60;, &#x60;POST /otc/bank/create&#x60;), pass the **same base64 &#x60;file_key&#x60; unchanged** (do not decode). The server validates ownership and object existence, then moves to the production bucket and persists. Unsubmitted files remain in the temporary bucket and are reclaimed by lifecycle rules.  Corresponds to Inner: &#x60;POST /upload/pre_upload&#x60;.  **&#x60;content_type&#x60; must be sent as base64** (plaintext containing &#x60;/&#x60; may be blocked by the gateway). Only the following MIME types are supported:  | MIME | base64 | Extension | | - -- | - -- | - -- | | image/png | aW1hZ2UvcG5n | .png | | image/jpeg | aW1hZ2UvanBlZw&#x3D;&#x3D; | .jpeg | | image/jpg | aW1hZ2UvanBn | .jpg | | application/pdf | YXBwbGljYXRpb24vcGRm | .pdf |  **&#x60;scene&#x60; mapping to downstream endpoints**:  | scene | Typical use | | - -- | - -- | | general | Fiat buy payment receipt (&#x60;payment_receipt_file_key&#x60; in &#x60;POST /otc/order/paid&#x60;) | | bank | Add card, bank card supplementary materials | | assessment | Professional verification materials | | credit | Credit limit increase materials |  **Credential validity**: response &#x60;expires_in&#x60; is **5400 seconds (90 minutes)**; &#x60;fields.Policy&#x60; &#x60;expiration&#x60; matches it. Complete the S3 direct upload within this window; after expiry, call this endpoint again for a new credential.  **File size**: the S3 POST Policy enforces &#x60;content-length-range&#x60; **1 byte ~ 10MB** (10485760 bytes). Uploads exceeding the limit are rejected by S3; all &#x60;scene&#x60; values share this limit.  **Direct S3 upload**: &#x60;url&#x60; is the upload address; send each key-value pair in &#x60;fields&#x60; unchanged as form-data; the &#x60;file&#x60; field must be last. Object path is generated as &#x60;otc_temp/{uid}/{scene}/{unique filename}&#x60;; uid is taken from the login session.  This endpoint returns &#x60;content type is required.&#x60; when &#x60;content_type&#x60; is missing. Ownership and object-existence checks for &#x60;file_key&#x60; are performed by the subsequent business submission endpoint.
+        /// Get temporary upload credentials. Post fields unchanged to url, add file last (1 byte to 10 MB), then submit the business request after upload.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcUploadPreUploadRequest"></param>
@@ -730,7 +1054,7 @@ namespace Io.Gate.GateApi.Api
         /// Pre-upload file (temporary bucket)
         /// </summary>
         /// <remarks>
-        /// After selecting a file, the client calls this endpoint first to obtain a temporary-bucket POST Policy and &#x60;file_key&#x60;; then upload directly to S3 using the returned &#x60;url&#x60; and &#x60;fields&#x60; (success HTTP 204); finally, in business submit endpoints (e.g. &#x60;POST /otc/order/paid&#x60;, &#x60;POST /otc/bank/create&#x60;), pass the **same base64 &#x60;file_key&#x60; unchanged** (do not decode). The server validates ownership and object existence, then moves to the production bucket and persists. Unsubmitted files remain in the temporary bucket and are reclaimed by lifecycle rules.  Corresponds to Inner: &#x60;POST /upload/pre_upload&#x60;.  **&#x60;content_type&#x60; must be sent as base64** (plaintext containing &#x60;/&#x60; may be blocked by the gateway). Only the following MIME types are supported:  | MIME | base64 | Extension | | - -- | - -- | - -- | | image/png | aW1hZ2UvcG5n | .png | | image/jpeg | aW1hZ2UvanBlZw&#x3D;&#x3D; | .jpeg | | image/jpg | aW1hZ2UvanBn | .jpg | | application/pdf | YXBwbGljYXRpb24vcGRm | .pdf |  **&#x60;scene&#x60; mapping to downstream endpoints**:  | scene | Typical use | | - -- | - -- | | general | Fiat buy payment receipt (&#x60;payment_receipt_file_key&#x60; in &#x60;POST /otc/order/paid&#x60;) | | bank | Add card, bank card supplementary materials | | assessment | Professional verification materials | | credit | Credit limit increase materials |  **Credential validity**: response &#x60;expires_in&#x60; is **5400 seconds (90 minutes)**; &#x60;fields.Policy&#x60; &#x60;expiration&#x60; matches it. Complete the S3 direct upload within this window; after expiry, call this endpoint again for a new credential.  **File size**: the S3 POST Policy enforces &#x60;content-length-range&#x60; **1 byte ~ 10MB** (10485760 bytes). Uploads exceeding the limit are rejected by S3; all &#x60;scene&#x60; values share this limit.  **Direct S3 upload**: &#x60;url&#x60; is the upload address; send each key-value pair in &#x60;fields&#x60; unchanged as form-data; the &#x60;file&#x60; field must be last. Object path is generated as &#x60;otc_temp/{uid}/{scene}/{unique filename}&#x60;; uid is taken from the login session.  This endpoint returns &#x60;content type is required.&#x60; when &#x60;content_type&#x60; is missing. Ownership and object-existence checks for &#x60;file_key&#x60; are performed by the subsequent business submission endpoint.
+        /// Get temporary upload credentials. Post fields unchanged to url, add file last (1 byte to 10 MB), then submit the business request after upload.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcUploadPreUploadRequest"></param>
@@ -848,44 +1172,50 @@ namespace Io.Gate.GateApi.Api
         /// Stablecoin order details
         /// </summary>
         /// <remarks>
-        /// Use the &#x60;data.lists[].id&#x60; returned by the stablecoin order list as &#x60;order_id&#x60; to retrieve one online stablecoin order. Only online orders are supported. &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are strings scaled by 10^8. Divide each detail value by 10^8 to recover its actual value. The order list returns display values. &#x60;status&#x60; is the order display status. &#x60;PROCESSING&#x60; means in progress, &#x60;DONE&#x60; means completed, and &#x60;FAILED&#x60; means failed. &#x60;transfer_status&#x60; retains the raw transfer status.
+        /// Retrieve one online stablecoin order for the current user. Provide exactly one of &#x60;order_id&#x60; and &#x60;merchant_order_id&#x60;. For an online order with a merchant order ID, both lookup methods return the stored &#x60;merchant_order_id&#x60;. The field is omitted if no ID was assigned. For example, if the creation response was lost, use &#x60;GET /otc/stable_coin/order/detail?merchant_order_id&#x3D;SC-82&#x60;. The Flash Swap ID, &#x60;client_order_id&#x60;, cannot be used for this query. The strings &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are scaled by 10^8. Divide each by 10^8 for the actual value. The order list returns display values. Before funds are issued, &#x60;actual_get_amount&#x60; may be null. No conversion is needed in that case. A response with &#x60;code&#x3D;0&#x60; indicates a successful query. The order status is &#x60;PROCESSING&#x60; (in progress), &#x60;DONE&#x60; (completed) or &#x60;FAILED&#x60; (failed). The &#x60;transfer_status&#x60; field retains the raw transfer status.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="orderId">Online stablecoin order ID from the order list field data.lists[].id</param>
+        /// <param name="orderId">Platform order ID from data.order_id in the creation response or data.lists[].id in the order list. Specify this or merchant_order_id. (optional)</param>
+        /// <param name="merchantOrderId">Merchant order ID supplied at creation. Specify this or order_id. (optional)</param>
         /// <returns>Task of OtcStableCoinOrderDetailResponse</returns>
-        Task<OtcStableCoinOrderDetailResponse> GetStableCoinOrderDetailAsync (long orderId);
+        Task<OtcStableCoinOrderDetailResponse> GetStableCoinOrderDetailAsync (long? orderId = default(long?), string merchantOrderId = default(string));
 
         /// <summary>
         /// Stablecoin order details
         /// </summary>
         /// <remarks>
-        /// Use the &#x60;data.lists[].id&#x60; returned by the stablecoin order list as &#x60;order_id&#x60; to retrieve one online stablecoin order. Only online orders are supported. &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are strings scaled by 10^8. Divide each detail value by 10^8 to recover its actual value. The order list returns display values. &#x60;status&#x60; is the order display status. &#x60;PROCESSING&#x60; means in progress, &#x60;DONE&#x60; means completed, and &#x60;FAILED&#x60; means failed. &#x60;transfer_status&#x60; retains the raw transfer status.
+        /// Retrieve one online stablecoin order for the current user. Provide exactly one of &#x60;order_id&#x60; and &#x60;merchant_order_id&#x60;. For an online order with a merchant order ID, both lookup methods return the stored &#x60;merchant_order_id&#x60;. The field is omitted if no ID was assigned. For example, if the creation response was lost, use &#x60;GET /otc/stable_coin/order/detail?merchant_order_id&#x3D;SC-82&#x60;. The Flash Swap ID, &#x60;client_order_id&#x60;, cannot be used for this query. The strings &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are scaled by 10^8. Divide each by 10^8 for the actual value. The order list returns display values. Before funds are issued, &#x60;actual_get_amount&#x60; may be null. No conversion is needed in that case. A response with &#x60;code&#x3D;0&#x60; indicates a successful query. The order status is &#x60;PROCESSING&#x60; (in progress), &#x60;DONE&#x60; (completed) or &#x60;FAILED&#x60; (failed). The &#x60;transfer_status&#x60; field retains the raw transfer status.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="orderId">Online stablecoin order ID from the order list field data.lists[].id</param>
+        /// <param name="orderId">Platform order ID from data.order_id in the creation response or data.lists[].id in the order list. Specify this or merchant_order_id. (optional)</param>
+        /// <param name="merchantOrderId">Merchant order ID supplied at creation. Specify this or order_id. (optional)</param>
         /// <returns>Task of ApiResponse (OtcStableCoinOrderDetailResponse)</returns>
-        Task<ApiResponse<OtcStableCoinOrderDetailResponse>> GetStableCoinOrderDetailAsyncWithHttpInfo (long orderId);
+        Task<ApiResponse<OtcStableCoinOrderDetailResponse>> GetStableCoinOrderDetailAsyncWithHttpInfo (long? orderId = default(long?), string merchantOrderId = default(string));
         /// <summary>
         /// Fiat order details
         /// </summary>
         /// <remarks>
-        /// Query fiat order details
+        /// Retrieve a fiat order for the current user. Provide exactly one of &#x60;order_id&#x60; and &#x60;merchant_order_id&#x60;. For an online order with a merchant order ID, both lookup methods return the stored &#x60;merchant_order_id&#x60;. The field is omitted if no ID was assigned. Only online orders support lookup by merchant order ID, for example &#x60;GET /otc/order/detail?merchant_order_id&#x3D;FIAT-265&#x60;. Omit &#x60;order_type&#x60; or set it to &#x60;1&#x60; for this lookup.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="orderId">Order ID</param>
+        /// <param name="orderId">Platform order ID. Specify this or merchant_order_id. (optional)</param>
+        /// <param name="merchantOrderId">Merchant order ID supplied at creation. Specify this or order_id. (optional)</param>
+        /// <param name="orderType">Order type. 1 for online, 2 for offline. When querying by merchant order ID, omit this parameter or use 1. (optional, default to 1)</param>
         /// <returns>Task of OtcOrderDetailResponse</returns>
-        Task<OtcOrderDetailResponse> GetOtcOrderDetailAsync (string orderId);
+        Task<OtcOrderDetailResponse> GetOtcOrderDetailAsync (string orderId = default(string), string merchantOrderId = default(string), int? orderType = default(int?));
 
         /// <summary>
         /// Fiat order details
         /// </summary>
         /// <remarks>
-        /// Query fiat order details
+        /// Retrieve a fiat order for the current user. Provide exactly one of &#x60;order_id&#x60; and &#x60;merchant_order_id&#x60;. For an online order with a merchant order ID, both lookup methods return the stored &#x60;merchant_order_id&#x60;. The field is omitted if no ID was assigned. Only online orders support lookup by merchant order ID, for example &#x60;GET /otc/order/detail?merchant_order_id&#x3D;FIAT-265&#x60;. Omit &#x60;order_type&#x60; or set it to &#x60;1&#x60; for this lookup.
         /// </remarks>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="orderId">Order ID</param>
+        /// <param name="orderId">Platform order ID. Specify this or merchant_order_id. (optional)</param>
+        /// <param name="merchantOrderId">Merchant order ID supplied at creation. Specify this or order_id. (optional)</param>
+        /// <param name="orderType">Order type. 1 for online, 2 for offline. When querying by merchant order ID, omit this parameter or use 1. (optional, default to 1)</param>
         /// <returns>Task of ApiResponse (OtcOrderDetailResponse)</returns>
-        Task<ApiResponse<OtcOrderDetailResponse>> GetOtcOrderDetailAsyncWithHttpInfo (string orderId);
+        Task<ApiResponse<OtcOrderDetailResponse>> GetOtcOrderDetailAsyncWithHttpInfo (string orderId = default(string), string merchantOrderId = default(string), int? orderType = default(int?));
         #endregion Asynchronous Operations
     }
 
@@ -1007,7 +1337,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Fiat and stablecoin quote Create fiat and stablecoin quotes, supporting both PAY and GET directions
+        /// Fiat and stablecoin quote Get a fiat or stablecoin quote. Supports PAY and GET. When Global compliance is enabled, a fiat quote checks the bank account only if create_quote_token&#x3D;1 and the settlement method requires a bank account. If bank_id is omitted or set to 0, the server may check the default bank account it selects.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcQuoteRequest"></param>
@@ -1019,7 +1349,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Fiat and stablecoin quote Create fiat and stablecoin quotes, supporting both PAY and GET directions
+        /// Fiat and stablecoin quote Get a fiat or stablecoin quote. Supports PAY and GET. When Global compliance is enabled, a fiat quote checks the bank account only if create_quote_token&#x3D;1 and the settlement method requires a bank account. If bank_id is omitted or set to 0, the server may check the default bank account it selects.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcQuoteRequest"></param>
@@ -1065,7 +1395,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Fiat and stablecoin quote Create fiat and stablecoin quotes, supporting both PAY and GET directions
+        /// Fiat and stablecoin quote Get a fiat or stablecoin quote. Supports PAY and GET. When Global compliance is enabled, a fiat quote checks the bank account only if create_quote_token&#x3D;1 and the settlement method requires a bank account. If bank_id is omitted or set to 0, the server may check the default bank account it selects.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcQuoteRequest"></param>
@@ -1078,7 +1408,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Fiat and stablecoin quote Create fiat and stablecoin quotes, supporting both PAY and GET directions
+        /// Fiat and stablecoin quote Get a fiat or stablecoin quote. Supports PAY and GET. When Global compliance is enabled, a fiat quote checks the bank account only if create_quote_token&#x3D;1 and the settlement method requires a bank account. If bank_id is omitted or set to 0, the server may check the default bank account it selects.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcQuoteRequest"></param>
@@ -1126,24 +1456,24 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Create fiat order Create a fiat order, supporting BUY for on-ramp and SELL for off-ramp
+        /// Create fiat order Create a fiat order. Use BUY for deposits and SELL for withdrawals. The optional &#x60;merchant_order_id&#x60; is case-sensitive and unique per user within each order category. Fiat and stablecoin orders can use the same ID. Omit the field to use the existing order flow. An empty value or an invalid character returns &#x60;10010400&#x60;. After a network timeout, look up the order by merchant order ID or retry with the same ID and identical parameters, including the original &#x60;quote_token&#x60; and amount strings. If the order already exists, the retry returns the original creation &#x60;data&#x60;. Query the order details for its current status. Code &#x60;71100049&#x60; means that processing is in progress or the request rate is too high. Check again later. If FX confirmation times out, look up the order using the original ID. Do not place another order with a new ID while the outcome is unknown. Reusing an ID with different parameters in the same order category returns &#x60;71100051&#x60;. Bank eligibility is checked again when required. If the account has been replaced and the bank details are unchanged, you can still use the previous ID. Otherwise, select the account again and request a new quote.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcOrderRequest"></param>
-        /// <returns>OtcActionResponse</returns>
-        public OtcActionResponse CreateOtcOrder (OtcOrderRequest otcOrderRequest)
+        /// <returns>OtcOrderCreateResponse</returns>
+        public OtcOrderCreateResponse CreateOtcOrder (OtcOrderRequest otcOrderRequest)
         {
-             ApiResponse<OtcActionResponse> localVarResponse = CreateOtcOrderWithHttpInfo(otcOrderRequest);
+             ApiResponse<OtcOrderCreateResponse> localVarResponse = CreateOtcOrderWithHttpInfo(otcOrderRequest);
              return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Create fiat order Create a fiat order, supporting BUY for on-ramp and SELL for off-ramp
+        /// Create fiat order Create a fiat order. Use BUY for deposits and SELL for withdrawals. The optional &#x60;merchant_order_id&#x60; is case-sensitive and unique per user within each order category. Fiat and stablecoin orders can use the same ID. Omit the field to use the existing order flow. An empty value or an invalid character returns &#x60;10010400&#x60;. After a network timeout, look up the order by merchant order ID or retry with the same ID and identical parameters, including the original &#x60;quote_token&#x60; and amount strings. If the order already exists, the retry returns the original creation &#x60;data&#x60;. Query the order details for its current status. Code &#x60;71100049&#x60; means that processing is in progress or the request rate is too high. Check again later. If FX confirmation times out, look up the order using the original ID. Do not place another order with a new ID while the outcome is unknown. Reusing an ID with different parameters in the same order category returns &#x60;71100051&#x60;. Bank eligibility is checked again when required. If the account has been replaced and the bank details are unchanged, you can still use the previous ID. Otherwise, select the account again and request a new quote.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcOrderRequest"></param>
-        /// <returns>ApiResponse of OtcActionResponse</returns>
-        public ApiResponse<OtcActionResponse> CreateOtcOrderWithHttpInfo (OtcOrderRequest otcOrderRequest)
+        /// <returns>ApiResponse of OtcOrderCreateResponse</returns>
+        public ApiResponse<OtcOrderCreateResponse> CreateOtcOrderWithHttpInfo (OtcOrderRequest otcOrderRequest)
         {
             // verify the required parameter 'otcOrderRequest' is set
             if (otcOrderRequest == null)
@@ -1172,7 +1502,7 @@ namespace Io.Gate.GateApi.Api
             localVarRequestOptions.RequireApiV4Auth = true;
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<OtcActionResponse>("/otc/order/create", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<OtcOrderCreateResponse>("/otc/order/create", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1184,25 +1514,25 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Create fiat order Create a fiat order, supporting BUY for on-ramp and SELL for off-ramp
+        /// Create fiat order Create a fiat order. Use BUY for deposits and SELL for withdrawals. The optional &#x60;merchant_order_id&#x60; is case-sensitive and unique per user within each order category. Fiat and stablecoin orders can use the same ID. Omit the field to use the existing order flow. An empty value or an invalid character returns &#x60;10010400&#x60;. After a network timeout, look up the order by merchant order ID or retry with the same ID and identical parameters, including the original &#x60;quote_token&#x60; and amount strings. If the order already exists, the retry returns the original creation &#x60;data&#x60;. Query the order details for its current status. Code &#x60;71100049&#x60; means that processing is in progress or the request rate is too high. Check again later. If FX confirmation times out, look up the order using the original ID. Do not place another order with a new ID while the outcome is unknown. Reusing an ID with different parameters in the same order category returns &#x60;71100051&#x60;. Bank eligibility is checked again when required. If the account has been replaced and the bank details are unchanged, you can still use the previous ID. Otherwise, select the account again and request a new quote.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcOrderRequest"></param>
-        /// <returns>Task of OtcActionResponse</returns>
-        public async Task<OtcActionResponse> CreateOtcOrderAsync (OtcOrderRequest otcOrderRequest)
+        /// <returns>Task of OtcOrderCreateResponse</returns>
+        public async Task<OtcOrderCreateResponse> CreateOtcOrderAsync (OtcOrderRequest otcOrderRequest)
         {
-             Io.Gate.GateApi.Client.ApiResponse<OtcActionResponse> localVarResponse = await CreateOtcOrderAsyncWithHttpInfo(otcOrderRequest);
+             Io.Gate.GateApi.Client.ApiResponse<OtcOrderCreateResponse> localVarResponse = await CreateOtcOrderAsyncWithHttpInfo(otcOrderRequest);
              return localVarResponse.Data;
 
         }
 
         /// <summary>
-        /// Create fiat order Create a fiat order, supporting BUY for on-ramp and SELL for off-ramp
+        /// Create fiat order Create a fiat order. Use BUY for deposits and SELL for withdrawals. The optional &#x60;merchant_order_id&#x60; is case-sensitive and unique per user within each order category. Fiat and stablecoin orders can use the same ID. Omit the field to use the existing order flow. An empty value or an invalid character returns &#x60;10010400&#x60;. After a network timeout, look up the order by merchant order ID or retry with the same ID and identical parameters, including the original &#x60;quote_token&#x60; and amount strings. If the order already exists, the retry returns the original creation &#x60;data&#x60;. Query the order details for its current status. Code &#x60;71100049&#x60; means that processing is in progress or the request rate is too high. Check again later. If FX confirmation times out, look up the order using the original ID. Do not place another order with a new ID while the outcome is unknown. Reusing an ID with different parameters in the same order category returns &#x60;71100051&#x60;. Bank eligibility is checked again when required. If the account has been replaced and the bank details are unchanged, you can still use the previous ID. Otherwise, select the account again and request a new quote.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcOrderRequest"></param>
-        /// <returns>Task of ApiResponse (OtcActionResponse)</returns>
-        public async Task<ApiResponse<OtcActionResponse>> CreateOtcOrderAsyncWithHttpInfo (OtcOrderRequest otcOrderRequest)
+        /// <returns>Task of ApiResponse (OtcOrderCreateResponse)</returns>
+        public async Task<ApiResponse<OtcOrderCreateResponse>> CreateOtcOrderAsyncWithHttpInfo (OtcOrderRequest otcOrderRequest)
         {
             // verify the required parameter 'otcOrderRequest' is set
             if (otcOrderRequest == null)
@@ -1233,7 +1563,7 @@ namespace Io.Gate.GateApi.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<OtcActionResponse>("/otc/order/create", localVarRequestOptions, this.Configuration);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OtcOrderCreateResponse>("/otc/order/create", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1245,7 +1575,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Create stablecoin order Create a stablecoin order. All request body fields except &#x60;promotion_code&#x60; are required.
+        /// Create stablecoin order Create a stablecoin order. All request body fields except &#x60;promotion_code&#x60; and &#x60;merchant_order_id&#x60; are required. The optional &#x60;merchant_order_id&#x60; is case-sensitive and unique per user within each order category. Fiat and stablecoin orders can use the same ID. Omit the field to use the existing order flow. An empty value or an invalid character returns &#x60;10010400&#x60;. After a network timeout, look up the order by merchant order ID or retry with the same ID and identical parameters, including the original &#x60;quote_token&#x60; and amount strings. If the order already exists, the retry returns the original creation &#x60;data&#x60;. Query the order details for its current status. Code &#x60;71100049&#x60; means that processing is in progress or the request rate is too high. Check again later. Do not place another order with a new ID while the outcome is unknown. Reusing an ID with different parameters in the same order category returns &#x60;71100051&#x60;.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcStableCoinOrderRequest"></param>
@@ -1257,7 +1587,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Create stablecoin order Create a stablecoin order. All request body fields except &#x60;promotion_code&#x60; are required.
+        /// Create stablecoin order Create a stablecoin order. All request body fields except &#x60;promotion_code&#x60; and &#x60;merchant_order_id&#x60; are required. The optional &#x60;merchant_order_id&#x60; is case-sensitive and unique per user within each order category. Fiat and stablecoin orders can use the same ID. Omit the field to use the existing order flow. An empty value or an invalid character returns &#x60;10010400&#x60;. After a network timeout, look up the order by merchant order ID or retry with the same ID and identical parameters, including the original &#x60;quote_token&#x60; and amount strings. If the order already exists, the retry returns the original creation &#x60;data&#x60;. Query the order details for its current status. Code &#x60;71100049&#x60; means that processing is in progress or the request rate is too high. Check again later. Do not place another order with a new ID while the outcome is unknown. Reusing an ID with different parameters in the same order category returns &#x60;71100051&#x60;.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcStableCoinOrderRequest"></param>
@@ -1303,7 +1633,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Create stablecoin order Create a stablecoin order. All request body fields except &#x60;promotion_code&#x60; are required.
+        /// Create stablecoin order Create a stablecoin order. All request body fields except &#x60;promotion_code&#x60; and &#x60;merchant_order_id&#x60; are required. The optional &#x60;merchant_order_id&#x60; is case-sensitive and unique per user within each order category. Fiat and stablecoin orders can use the same ID. Omit the field to use the existing order flow. An empty value or an invalid character returns &#x60;10010400&#x60;. After a network timeout, look up the order by merchant order ID or retry with the same ID and identical parameters, including the original &#x60;quote_token&#x60; and amount strings. If the order already exists, the retry returns the original creation &#x60;data&#x60;. Query the order details for its current status. Code &#x60;71100049&#x60; means that processing is in progress or the request rate is too high. Check again later. Do not place another order with a new ID while the outcome is unknown. Reusing an ID with different parameters in the same order category returns &#x60;71100051&#x60;.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcStableCoinOrderRequest"></param>
@@ -1316,7 +1646,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Create stablecoin order Create a stablecoin order. All request body fields except &#x60;promotion_code&#x60; are required.
+        /// Create stablecoin order Create a stablecoin order. All request body fields except &#x60;promotion_code&#x60; and &#x60;merchant_order_id&#x60; are required. The optional &#x60;merchant_order_id&#x60; is case-sensitive and unique per user within each order category. Fiat and stablecoin orders can use the same ID. Omit the field to use the existing order flow. An empty value or an invalid character returns &#x60;10010400&#x60;. After a network timeout, look up the order by merchant order ID or retry with the same ID and identical parameters, including the original &#x60;quote_token&#x60; and amount strings. If the order already exists, the retry returns the original creation &#x60;data&#x60;. Query the order details for its current status. Code &#x60;71100049&#x60; means that processing is in progress or the request rate is too high. Check again later. Do not place another order with a new ID while the outcome is unknown. Reusing an ID with different parameters in the same order category returns &#x60;71100051&#x60;.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcStableCoinOrderRequest"></param>
@@ -1364,22 +1694,28 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Get user bank card list List the user&#39;s bank cards for selecting a card when placing an order. **Default card**: use the &#x60;is_default&#x60; field in each list item (&#x60;1&#x60; indicates the default). The deprecated standalone default-bank-card endpoint is no longer required.
+        /// Get user bank card list List the bank cards you can select when placing an order. The list includes review status, available actions and limits. Query the bank account details to view attachments. Filter by full IBAN or bank name. If you specify both, a card must match both filters. Blank values are ignored. If no cards match, &#x60;data.lists&#x60; is an empty array. Use &#x60;is_same_name_account&#x60; to filter by whether the account holder name matches. **Default card**: The &#x60;is_default&#x60; field identifies the default card (1). No separate call to the deprecated default card endpoint is needed.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="iban">Full IBAN, up to 128 bytes. Matching ignores whitespace and case. (optional)</param>
+        /// <param name="bankName">Bank name substring, up to 255 characters. Matching ignores case and leading or trailing whitespace. (optional)</param>
+        /// <param name="isSameNameAccount">0&#x3D;non-same-name only; 1&#x3D;same-name only; omitted&#x3D;all. (optional)</param>
         /// <returns>OtcBankListResponse</returns>
-        public OtcBankListResponse GetBankListInnerPath ()
+        public OtcBankListResponse GetBankListInnerPath (string iban = default(string), string bankName = default(string), int? isSameNameAccount = default(int?))
         {
-             ApiResponse<OtcBankListResponse> localVarResponse = GetBankListInnerPathWithHttpInfo();
+             ApiResponse<OtcBankListResponse> localVarResponse = GetBankListInnerPathWithHttpInfo(iban, bankName, isSameNameAccount);
              return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Get user bank card list List the user&#39;s bank cards for selecting a card when placing an order. **Default card**: use the &#x60;is_default&#x60; field in each list item (&#x60;1&#x60; indicates the default). The deprecated standalone default-bank-card endpoint is no longer required.
+        /// Get user bank card list List the bank cards you can select when placing an order. The list includes review status, available actions and limits. Query the bank account details to view attachments. Filter by full IBAN or bank name. If you specify both, a card must match both filters. Blank values are ignored. If no cards match, &#x60;data.lists&#x60; is an empty array. Use &#x60;is_same_name_account&#x60; to filter by whether the account holder name matches. **Default card**: The &#x60;is_default&#x60; field identifies the default card (1). No separate call to the deprecated default card endpoint is needed.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="iban">Full IBAN, up to 128 bytes. Matching ignores whitespace and case. (optional)</param>
+        /// <param name="bankName">Bank name substring, up to 255 characters. Matching ignores case and leading or trailing whitespace. (optional)</param>
+        /// <param name="isSameNameAccount">0&#x3D;non-same-name only; 1&#x3D;same-name only; omitted&#x3D;all. (optional)</param>
         /// <returns>ApiResponse of OtcBankListResponse</returns>
-        public ApiResponse<OtcBankListResponse> GetBankListInnerPathWithHttpInfo ()
+        public ApiResponse<OtcBankListResponse> GetBankListInnerPathWithHttpInfo (string iban = default(string), string bankName = default(string), int? isSameNameAccount = default(int?))
         {
             RequestOptions localVarRequestOptions = new RequestOptions();
 
@@ -1397,6 +1733,18 @@ namespace Io.Gate.GateApi.Api
             var localVarAccept = ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (iban != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "iban", iban));
+            }
+            if (bankName != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "bank_name", bankName));
+            }
+            if (isSameNameAccount != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "is_same_name_account", isSameNameAccount));
+            }
 
             // authentication (apiv4) required
             localVarRequestOptions.RequireApiV4Auth = true;
@@ -1414,23 +1762,29 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Get user bank card list List the user&#39;s bank cards for selecting a card when placing an order. **Default card**: use the &#x60;is_default&#x60; field in each list item (&#x60;1&#x60; indicates the default). The deprecated standalone default-bank-card endpoint is no longer required.
+        /// Get user bank card list List the bank cards you can select when placing an order. The list includes review status, available actions and limits. Query the bank account details to view attachments. Filter by full IBAN or bank name. If you specify both, a card must match both filters. Blank values are ignored. If no cards match, &#x60;data.lists&#x60; is an empty array. Use &#x60;is_same_name_account&#x60; to filter by whether the account holder name matches. **Default card**: The &#x60;is_default&#x60; field identifies the default card (1). No separate call to the deprecated default card endpoint is needed.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="iban">Full IBAN, up to 128 bytes. Matching ignores whitespace and case. (optional)</param>
+        /// <param name="bankName">Bank name substring, up to 255 characters. Matching ignores case and leading or trailing whitespace. (optional)</param>
+        /// <param name="isSameNameAccount">0&#x3D;non-same-name only; 1&#x3D;same-name only; omitted&#x3D;all. (optional)</param>
         /// <returns>Task of OtcBankListResponse</returns>
-        public async Task<OtcBankListResponse> GetBankListInnerPathAsync ()
+        public async Task<OtcBankListResponse> GetBankListInnerPathAsync (string iban = default(string), string bankName = default(string), int? isSameNameAccount = default(int?))
         {
-             Io.Gate.GateApi.Client.ApiResponse<OtcBankListResponse> localVarResponse = await GetBankListInnerPathAsyncWithHttpInfo();
+             Io.Gate.GateApi.Client.ApiResponse<OtcBankListResponse> localVarResponse = await GetBankListInnerPathAsyncWithHttpInfo(iban, bankName, isSameNameAccount);
              return localVarResponse.Data;
 
         }
 
         /// <summary>
-        /// Get user bank card list List the user&#39;s bank cards for selecting a card when placing an order. **Default card**: use the &#x60;is_default&#x60; field in each list item (&#x60;1&#x60; indicates the default). The deprecated standalone default-bank-card endpoint is no longer required.
+        /// Get user bank card list List the bank cards you can select when placing an order. The list includes review status, available actions and limits. Query the bank account details to view attachments. Filter by full IBAN or bank name. If you specify both, a card must match both filters. Blank values are ignored. If no cards match, &#x60;data.lists&#x60; is an empty array. Use &#x60;is_same_name_account&#x60; to filter by whether the account holder name matches. **Default card**: The &#x60;is_default&#x60; field identifies the default card (1). No separate call to the deprecated default card endpoint is needed.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="iban">Full IBAN, up to 128 bytes. Matching ignores whitespace and case. (optional)</param>
+        /// <param name="bankName">Bank name substring, up to 255 characters. Matching ignores case and leading or trailing whitespace. (optional)</param>
+        /// <param name="isSameNameAccount">0&#x3D;non-same-name only; 1&#x3D;same-name only; omitted&#x3D;all. (optional)</param>
         /// <returns>Task of ApiResponse (OtcBankListResponse)</returns>
-        public async Task<ApiResponse<OtcBankListResponse>> GetBankListInnerPathAsyncWithHttpInfo ()
+        public async Task<ApiResponse<OtcBankListResponse>> GetBankListInnerPathAsyncWithHttpInfo (string iban = default(string), string bankName = default(string), int? isSameNameAccount = default(int?))
         {
 
             RequestOptions localVarRequestOptions = new RequestOptions();
@@ -1449,6 +1803,18 @@ namespace Io.Gate.GateApi.Api
             foreach (var _accept in _accepts)
                 localVarRequestOptions.HeaderParameters.Add("Accept", _accept);
 
+            if (iban != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "iban", iban));
+            }
+            if (bankName != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "bank_name", bankName));
+            }
+            if (isSameNameAccount != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "is_same_name_account", isSameNameAccount));
+            }
 
             // authentication (apiv4) required
             localVarRequestOptions.RequireApiV4Auth = true;
@@ -1467,10 +1833,10 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Create bank card Bind a bank card. Under the Global entity, non-same-name accounts may enter manual review (&#x60;status&#x60; pending) and require supplementary materials later. Corresponds to Inner: &#x60;POST /bank/create&#x60;. Fields and protocol follow the live form/gateway; &#x60;bank_account_name&#x60; may be Base64-encoded in some environments—see integration notes.  Account-opening proof supports two methods (choose one):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;) to obtain a temporary-bucket Policy and upload directly to S3, then pass &#x60;documentation_file_key&#x60; + &#x60;file_type&#x60; in this endpoint; 2. **Multipart direct upload**: pass the &#x60;documentation_file&#x60; file field; the server writes directly to the production bucket.  When using pre-upload, the server validates object existence and that the uid in the &#x60;file_key&#x60; path matches the caller; after validation, the object is moved to the production bucket and persisted. Cross-user references return &#x60;Invalid parameters file_key&#x60;; incomplete direct upload returns &#x60;Invalid parameters file not uploaded&#x60;.
+        /// Create bank card Same-name accounts require proof of account opening and statements for the last three months. API linking requires no proof of address or liveness check. Omit agreement fields when the placeholder requires no confirmation.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="bankAccountName"></param>
+        /// <param name="bankAccountName">Bank account holder name in plain UTF-8.</param>
         /// <param name="bankName"></param>
         /// <param name="bankCountry"></param>
         /// <param name="bankAddress"></param>
@@ -1482,18 +1848,25 @@ namespace Io.Gate.GateApi.Api
         /// <param name="documentationFile">Multipart direct upload; mutually exclusive with documentation_file_key (optional)</param>
         /// <param name="documentationFileKey">Pre-upload mode; file_key returned by pre_upload (plaintext or base64 accepted) (optional)</param>
         /// <param name="fileType">Required when using documentation_file_key; plaintext MIME or its base64 (optional)</param>
+        /// <param name="requestId">Action idempotency key. The same key and payload replay the original result; a changed payload conflicts. (optional)</param>
+        /// <param name="materialSchemaVersion">2&#x3D;categorized material schema. (optional)</param>
+        /// <param name="bankMaterials">JSON object text containing categorized key/file_type references. An empty object does not clear all categories. (optional)</param>
+        /// <param name="bindingReason">Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)</param>
+        /// <param name="withdrawalRelationship">Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)</param>
+        /// <param name="agreementVersion">Send agreement.version only when requires_confirmation&#x3D;true. (optional)</param>
+        /// <param name="agreementAccepted">Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)</param>
         /// <returns>OtcBankCreateResponse</returns>
-        public OtcBankCreateResponse CreateOtcBank (string bankAccountName, string bankName, string bankCountry, string bankAddress, string iban, string swift, string remittanceLineNumber = default(string), string agentBankName = default(string), string agentBankSwift = default(string), string documentationFile = default(string), string documentationFileKey = default(string), string fileType = default(string))
+        public OtcBankCreateResponse CreateOtcBank (string bankAccountName, string bankName, string bankCountry, string bankAddress, string iban, string swift, string remittanceLineNumber = default(string), string agentBankName = default(string), string agentBankSwift = default(string), string documentationFile = default(string), string documentationFileKey = default(string), string fileType = default(string), string requestId = default(string), int? materialSchemaVersion = default(int?), string bankMaterials = default(string), string bindingReason = default(string), string withdrawalRelationship = default(string), string agreementVersion = default(string), bool? agreementAccepted = default(bool?))
         {
-             ApiResponse<OtcBankCreateResponse> localVarResponse = CreateOtcBankWithHttpInfo(bankAccountName, bankName, bankCountry, bankAddress, iban, swift, remittanceLineNumber, agentBankName, agentBankSwift, documentationFile, documentationFileKey, fileType);
+             ApiResponse<OtcBankCreateResponse> localVarResponse = CreateOtcBankWithHttpInfo(bankAccountName, bankName, bankCountry, bankAddress, iban, swift, remittanceLineNumber, agentBankName, agentBankSwift, documentationFile, documentationFileKey, fileType, requestId, materialSchemaVersion, bankMaterials, bindingReason, withdrawalRelationship, agreementVersion, agreementAccepted);
              return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Create bank card Bind a bank card. Under the Global entity, non-same-name accounts may enter manual review (&#x60;status&#x60; pending) and require supplementary materials later. Corresponds to Inner: &#x60;POST /bank/create&#x60;. Fields and protocol follow the live form/gateway; &#x60;bank_account_name&#x60; may be Base64-encoded in some environments—see integration notes.  Account-opening proof supports two methods (choose one):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;) to obtain a temporary-bucket Policy and upload directly to S3, then pass &#x60;documentation_file_key&#x60; + &#x60;file_type&#x60; in this endpoint; 2. **Multipart direct upload**: pass the &#x60;documentation_file&#x60; file field; the server writes directly to the production bucket.  When using pre-upload, the server validates object existence and that the uid in the &#x60;file_key&#x60; path matches the caller; after validation, the object is moved to the production bucket and persisted. Cross-user references return &#x60;Invalid parameters file_key&#x60;; incomplete direct upload returns &#x60;Invalid parameters file not uploaded&#x60;.
+        /// Create bank card Same-name accounts require proof of account opening and statements for the last three months. API linking requires no proof of address or liveness check. Omit agreement fields when the placeholder requires no confirmation.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="bankAccountName"></param>
+        /// <param name="bankAccountName">Bank account holder name in plain UTF-8.</param>
         /// <param name="bankName"></param>
         /// <param name="bankCountry"></param>
         /// <param name="bankAddress"></param>
@@ -1505,8 +1878,15 @@ namespace Io.Gate.GateApi.Api
         /// <param name="documentationFile">Multipart direct upload; mutually exclusive with documentation_file_key (optional)</param>
         /// <param name="documentationFileKey">Pre-upload mode; file_key returned by pre_upload (plaintext or base64 accepted) (optional)</param>
         /// <param name="fileType">Required when using documentation_file_key; plaintext MIME or its base64 (optional)</param>
+        /// <param name="requestId">Action idempotency key. The same key and payload replay the original result; a changed payload conflicts. (optional)</param>
+        /// <param name="materialSchemaVersion">2&#x3D;categorized material schema. (optional)</param>
+        /// <param name="bankMaterials">JSON object text containing categorized key/file_type references. An empty object does not clear all categories. (optional)</param>
+        /// <param name="bindingReason">Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)</param>
+        /// <param name="withdrawalRelationship">Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)</param>
+        /// <param name="agreementVersion">Send agreement.version only when requires_confirmation&#x3D;true. (optional)</param>
+        /// <param name="agreementAccepted">Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)</param>
         /// <returns>ApiResponse of OtcBankCreateResponse</returns>
-        public ApiResponse<OtcBankCreateResponse> CreateOtcBankWithHttpInfo (string bankAccountName, string bankName, string bankCountry, string bankAddress, string iban, string swift, string remittanceLineNumber = default(string), string agentBankName = default(string), string agentBankSwift = default(string), string documentationFile = default(string), string documentationFileKey = default(string), string fileType = default(string))
+        public ApiResponse<OtcBankCreateResponse> CreateOtcBankWithHttpInfo (string bankAccountName, string bankName, string bankCountry, string bankAddress, string iban, string swift, string remittanceLineNumber = default(string), string agentBankName = default(string), string agentBankSwift = default(string), string documentationFile = default(string), string documentationFileKey = default(string), string fileType = default(string), string requestId = default(string), int? materialSchemaVersion = default(int?), string bankMaterials = default(string), string bindingReason = default(string), string withdrawalRelationship = default(string), string agreementVersion = default(string), bool? agreementAccepted = default(bool?))
         {
             // verify the required parameter 'bankAccountName' is set
             if (bankAccountName == null)
@@ -1579,6 +1959,34 @@ namespace Io.Gate.GateApi.Api
             {
                 localVarRequestOptions.FormParameters.Add("file_type", ClientUtils.ParameterToString(fileType)); // form parameter
             }
+            if (requestId != null)
+            {
+                localVarRequestOptions.FormParameters.Add("request_id", ClientUtils.ParameterToString(requestId)); // form parameter
+            }
+            if (materialSchemaVersion != null)
+            {
+                localVarRequestOptions.FormParameters.Add("material_schema_version", ClientUtils.ParameterToString(materialSchemaVersion)); // form parameter
+            }
+            if (bankMaterials != null)
+            {
+                localVarRequestOptions.FormParameters.Add("bank_materials", ClientUtils.ParameterToString(bankMaterials)); // form parameter
+            }
+            if (bindingReason != null)
+            {
+                localVarRequestOptions.FormParameters.Add("binding_reason", ClientUtils.ParameterToString(bindingReason)); // form parameter
+            }
+            if (withdrawalRelationship != null)
+            {
+                localVarRequestOptions.FormParameters.Add("withdrawal_relationship", ClientUtils.ParameterToString(withdrawalRelationship)); // form parameter
+            }
+            if (agreementVersion != null)
+            {
+                localVarRequestOptions.FormParameters.Add("agreement_version", ClientUtils.ParameterToString(agreementVersion)); // form parameter
+            }
+            if (agreementAccepted != null)
+            {
+                localVarRequestOptions.FormParameters.Add("agreement_accepted", ClientUtils.ParameterToString(agreementAccepted)); // form parameter
+            }
 
             // authentication (apiv4) required
             localVarRequestOptions.RequireApiV4Auth = true;
@@ -1596,10 +2004,10 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Create bank card Bind a bank card. Under the Global entity, non-same-name accounts may enter manual review (&#x60;status&#x60; pending) and require supplementary materials later. Corresponds to Inner: &#x60;POST /bank/create&#x60;. Fields and protocol follow the live form/gateway; &#x60;bank_account_name&#x60; may be Base64-encoded in some environments—see integration notes.  Account-opening proof supports two methods (choose one):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;) to obtain a temporary-bucket Policy and upload directly to S3, then pass &#x60;documentation_file_key&#x60; + &#x60;file_type&#x60; in this endpoint; 2. **Multipart direct upload**: pass the &#x60;documentation_file&#x60; file field; the server writes directly to the production bucket.  When using pre-upload, the server validates object existence and that the uid in the &#x60;file_key&#x60; path matches the caller; after validation, the object is moved to the production bucket and persisted. Cross-user references return &#x60;Invalid parameters file_key&#x60;; incomplete direct upload returns &#x60;Invalid parameters file not uploaded&#x60;.
+        /// Create bank card Same-name accounts require proof of account opening and statements for the last three months. API linking requires no proof of address or liveness check. Omit agreement fields when the placeholder requires no confirmation.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="bankAccountName"></param>
+        /// <param name="bankAccountName">Bank account holder name in plain UTF-8.</param>
         /// <param name="bankName"></param>
         /// <param name="bankCountry"></param>
         /// <param name="bankAddress"></param>
@@ -1611,19 +2019,26 @@ namespace Io.Gate.GateApi.Api
         /// <param name="documentationFile">Multipart direct upload; mutually exclusive with documentation_file_key (optional)</param>
         /// <param name="documentationFileKey">Pre-upload mode; file_key returned by pre_upload (plaintext or base64 accepted) (optional)</param>
         /// <param name="fileType">Required when using documentation_file_key; plaintext MIME or its base64 (optional)</param>
+        /// <param name="requestId">Action idempotency key. The same key and payload replay the original result; a changed payload conflicts. (optional)</param>
+        /// <param name="materialSchemaVersion">2&#x3D;categorized material schema. (optional)</param>
+        /// <param name="bankMaterials">JSON object text containing categorized key/file_type references. An empty object does not clear all categories. (optional)</param>
+        /// <param name="bindingReason">Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)</param>
+        /// <param name="withdrawalRelationship">Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)</param>
+        /// <param name="agreementVersion">Send agreement.version only when requires_confirmation&#x3D;true. (optional)</param>
+        /// <param name="agreementAccepted">Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)</param>
         /// <returns>Task of OtcBankCreateResponse</returns>
-        public async Task<OtcBankCreateResponse> CreateOtcBankAsync (string bankAccountName, string bankName, string bankCountry, string bankAddress, string iban, string swift, string remittanceLineNumber = default(string), string agentBankName = default(string), string agentBankSwift = default(string), string documentationFile = default(string), string documentationFileKey = default(string), string fileType = default(string))
+        public async Task<OtcBankCreateResponse> CreateOtcBankAsync (string bankAccountName, string bankName, string bankCountry, string bankAddress, string iban, string swift, string remittanceLineNumber = default(string), string agentBankName = default(string), string agentBankSwift = default(string), string documentationFile = default(string), string documentationFileKey = default(string), string fileType = default(string), string requestId = default(string), int? materialSchemaVersion = default(int?), string bankMaterials = default(string), string bindingReason = default(string), string withdrawalRelationship = default(string), string agreementVersion = default(string), bool? agreementAccepted = default(bool?))
         {
-             Io.Gate.GateApi.Client.ApiResponse<OtcBankCreateResponse> localVarResponse = await CreateOtcBankAsyncWithHttpInfo(bankAccountName, bankName, bankCountry, bankAddress, iban, swift, remittanceLineNumber, agentBankName, agentBankSwift, documentationFile, documentationFileKey, fileType);
+             Io.Gate.GateApi.Client.ApiResponse<OtcBankCreateResponse> localVarResponse = await CreateOtcBankAsyncWithHttpInfo(bankAccountName, bankName, bankCountry, bankAddress, iban, swift, remittanceLineNumber, agentBankName, agentBankSwift, documentationFile, documentationFileKey, fileType, requestId, materialSchemaVersion, bankMaterials, bindingReason, withdrawalRelationship, agreementVersion, agreementAccepted);
              return localVarResponse.Data;
 
         }
 
         /// <summary>
-        /// Create bank card Bind a bank card. Under the Global entity, non-same-name accounts may enter manual review (&#x60;status&#x60; pending) and require supplementary materials later. Corresponds to Inner: &#x60;POST /bank/create&#x60;. Fields and protocol follow the live form/gateway; &#x60;bank_account_name&#x60; may be Base64-encoded in some environments—see integration notes.  Account-opening proof supports two methods (choose one):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;) to obtain a temporary-bucket Policy and upload directly to S3, then pass &#x60;documentation_file_key&#x60; + &#x60;file_type&#x60; in this endpoint; 2. **Multipart direct upload**: pass the &#x60;documentation_file&#x60; file field; the server writes directly to the production bucket.  When using pre-upload, the server validates object existence and that the uid in the &#x60;file_key&#x60; path matches the caller; after validation, the object is moved to the production bucket and persisted. Cross-user references return &#x60;Invalid parameters file_key&#x60;; incomplete direct upload returns &#x60;Invalid parameters file not uploaded&#x60;.
+        /// Create bank card Same-name accounts require proof of account opening and statements for the last three months. API linking requires no proof of address or liveness check. Omit agreement fields when the placeholder requires no confirmation.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="bankAccountName"></param>
+        /// <param name="bankAccountName">Bank account holder name in plain UTF-8.</param>
         /// <param name="bankName"></param>
         /// <param name="bankCountry"></param>
         /// <param name="bankAddress"></param>
@@ -1635,8 +2050,15 @@ namespace Io.Gate.GateApi.Api
         /// <param name="documentationFile">Multipart direct upload; mutually exclusive with documentation_file_key (optional)</param>
         /// <param name="documentationFileKey">Pre-upload mode; file_key returned by pre_upload (plaintext or base64 accepted) (optional)</param>
         /// <param name="fileType">Required when using documentation_file_key; plaintext MIME or its base64 (optional)</param>
+        /// <param name="requestId">Action idempotency key. The same key and payload replay the original result; a changed payload conflicts. (optional)</param>
+        /// <param name="materialSchemaVersion">2&#x3D;categorized material schema. (optional)</param>
+        /// <param name="bankMaterials">JSON object text containing categorized key/file_type references. An empty object does not clear all categories. (optional)</param>
+        /// <param name="bindingReason">Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)</param>
+        /// <param name="withdrawalRelationship">Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)</param>
+        /// <param name="agreementVersion">Send agreement.version only when requires_confirmation&#x3D;true. (optional)</param>
+        /// <param name="agreementAccepted">Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)</param>
         /// <returns>Task of ApiResponse (OtcBankCreateResponse)</returns>
-        public async Task<ApiResponse<OtcBankCreateResponse>> CreateOtcBankAsyncWithHttpInfo (string bankAccountName, string bankName, string bankCountry, string bankAddress, string iban, string swift, string remittanceLineNumber = default(string), string agentBankName = default(string), string agentBankSwift = default(string), string documentationFile = default(string), string documentationFileKey = default(string), string fileType = default(string))
+        public async Task<ApiResponse<OtcBankCreateResponse>> CreateOtcBankAsyncWithHttpInfo (string bankAccountName, string bankName, string bankCountry, string bankAddress, string iban, string swift, string remittanceLineNumber = default(string), string agentBankName = default(string), string agentBankSwift = default(string), string documentationFile = default(string), string documentationFileKey = default(string), string fileType = default(string), string requestId = default(string), int? materialSchemaVersion = default(int?), string bankMaterials = default(string), string bindingReason = default(string), string withdrawalRelationship = default(string), string agreementVersion = default(string), bool? agreementAccepted = default(bool?))
         {
             // verify the required parameter 'bankAccountName' is set
             if (bankAccountName == null)
@@ -1709,6 +2131,34 @@ namespace Io.Gate.GateApi.Api
             if (fileType != null)
             {
                 localVarRequestOptions.FormParameters.Add("file_type", ClientUtils.ParameterToString(fileType)); // form parameter
+            }
+            if (requestId != null)
+            {
+                localVarRequestOptions.FormParameters.Add("request_id", ClientUtils.ParameterToString(requestId)); // form parameter
+            }
+            if (materialSchemaVersion != null)
+            {
+                localVarRequestOptions.FormParameters.Add("material_schema_version", ClientUtils.ParameterToString(materialSchemaVersion)); // form parameter
+            }
+            if (bankMaterials != null)
+            {
+                localVarRequestOptions.FormParameters.Add("bank_materials", ClientUtils.ParameterToString(bankMaterials)); // form parameter
+            }
+            if (bindingReason != null)
+            {
+                localVarRequestOptions.FormParameters.Add("binding_reason", ClientUtils.ParameterToString(bindingReason)); // form parameter
+            }
+            if (withdrawalRelationship != null)
+            {
+                localVarRequestOptions.FormParameters.Add("withdrawal_relationship", ClientUtils.ParameterToString(withdrawalRelationship)); // form parameter
+            }
+            if (agreementVersion != null)
+            {
+                localVarRequestOptions.FormParameters.Add("agreement_version", ClientUtils.ParameterToString(agreementVersion)); // form parameter
+            }
+            if (agreementAccepted != null)
+            {
+                localVarRequestOptions.FormParameters.Add("agreement_accepted", ClientUtils.ParameterToString(agreementAccepted)); // form parameter
             }
 
             // authentication (apiv4) required
@@ -1728,7 +2178,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Delete bank card Delete the specified bank card. Corresponds to Inner: &#x60;POST /bank/delete&#x60;.
+        /// Delete bank card Delete a bank account when permitted, including the default account.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcBankIdRequest"></param>
@@ -1740,7 +2190,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Delete bank card Delete the specified bank card. Corresponds to Inner: &#x60;POST /bank/delete&#x60;.
+        /// Delete bank card Delete a bank account when permitted, including the default account.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcBankIdRequest"></param>
@@ -1786,7 +2236,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Delete bank card Delete the specified bank card. Corresponds to Inner: &#x60;POST /bank/delete&#x60;.
+        /// Delete bank card Delete a bank account when permitted, including the default account.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcBankIdRequest"></param>
@@ -1799,7 +2249,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Delete bank card Delete the specified bank card. Corresponds to Inner: &#x60;POST /bank/delete&#x60;.
+        /// Delete bank card Delete a bank account when permitted, including the default account.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcBankIdRequest"></param>
@@ -1847,7 +2297,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Set default bank card Set the specified bank card as default. Corresponds to Inner: &#x60;POST /bank/set_default&#x60;.
+        /// Set default bank card Set a bank account as the default if allowed_actions includes set_default.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcBankIdRequest"></param>
@@ -1859,7 +2309,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Set default bank card Set the specified bank card as default. Corresponds to Inner: &#x60;POST /bank/set_default&#x60;.
+        /// Set default bank card Set a bank account as the default if allowed_actions includes set_default.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcBankIdRequest"></param>
@@ -1905,7 +2355,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Set default bank card Set the specified bank card as default. Corresponds to Inner: &#x60;POST /bank/set_default&#x60;.
+        /// Set default bank card Set a bank account as the default if allowed_actions includes set_default.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcBankIdRequest"></param>
@@ -1918,7 +2368,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Set default bank card Set the specified bank card as default. Corresponds to Inner: &#x60;POST /bank/set_default&#x60;.
+        /// Set default bank card Set a bank account as the default if allowed_actions includes set_default.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcBankIdRequest"></param>
@@ -1966,24 +2416,26 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query the checklist of materials to supplement for a bank card **①** &#x60;bank_id&#x60; must be specified. After verifying that the card belongs to the current user and its status allows supplementary documents, the endpoint returns the required items based on the user&#39;s **approved advanced verification type** (personal/enterprise); each item&#39;s &#x60;description&#x60; states the submission requirements. Corresponding Inner endpoint: &#x60;GET /bank/bank_supplement_checklist&#x60;.
+        /// Query the checklist of materials to supplement for a bank card Get the required documents by original bank_id. Use user_type to select the personal or enterprise endpoint.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="bankId">Bank card ID (otc_rds / the id returned by the list endpoint).</param>
+        /// <param name="bankId">ID of the original bank account, from the id field in the bank account list.</param>
+        /// <param name="supplementType"> (optional)</param>
         /// <returns>OtcBankSupplementChecklistResponse</returns>
-        public OtcBankSupplementChecklistResponse GetOtcBankSupplementChecklist (string bankId)
+        public OtcBankSupplementChecklistResponse GetOtcBankSupplementChecklist (string bankId, string supplementType = default(string))
         {
-             ApiResponse<OtcBankSupplementChecklistResponse> localVarResponse = GetOtcBankSupplementChecklistWithHttpInfo(bankId);
+             ApiResponse<OtcBankSupplementChecklistResponse> localVarResponse = GetOtcBankSupplementChecklistWithHttpInfo(bankId, supplementType);
              return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Query the checklist of materials to supplement for a bank card **①** &#x60;bank_id&#x60; must be specified. After verifying that the card belongs to the current user and its status allows supplementary documents, the endpoint returns the required items based on the user&#39;s **approved advanced verification type** (personal/enterprise); each item&#39;s &#x60;description&#x60; states the submission requirements. Corresponding Inner endpoint: &#x60;GET /bank/bank_supplement_checklist&#x60;.
+        /// Query the checklist of materials to supplement for a bank card Get the required documents by original bank_id. Use user_type to select the personal or enterprise endpoint.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="bankId">Bank card ID (otc_rds / the id returned by the list endpoint).</param>
+        /// <param name="bankId">ID of the original bank account, from the id field in the bank account list.</param>
+        /// <param name="supplementType"> (optional)</param>
         /// <returns>ApiResponse of OtcBankSupplementChecklistResponse</returns>
-        public ApiResponse<OtcBankSupplementChecklistResponse> GetOtcBankSupplementChecklistWithHttpInfo (string bankId)
+        public ApiResponse<OtcBankSupplementChecklistResponse> GetOtcBankSupplementChecklistWithHttpInfo (string bankId, string supplementType = default(string))
         {
             // verify the required parameter 'bankId' is set
             if (bankId == null)
@@ -2006,6 +2458,10 @@ namespace Io.Gate.GateApi.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "bank_id", bankId));
+            if (supplementType != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "supplement_type", supplementType));
+            }
 
             // authentication (apiv4) required
             localVarRequestOptions.RequireApiV4Auth = true;
@@ -2023,25 +2479,27 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Query the checklist of materials to supplement for a bank card **①** &#x60;bank_id&#x60; must be specified. After verifying that the card belongs to the current user and its status allows supplementary documents, the endpoint returns the required items based on the user&#39;s **approved advanced verification type** (personal/enterprise); each item&#39;s &#x60;description&#x60; states the submission requirements. Corresponding Inner endpoint: &#x60;GET /bank/bank_supplement_checklist&#x60;.
+        /// Query the checklist of materials to supplement for a bank card Get the required documents by original bank_id. Use user_type to select the personal or enterprise endpoint.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="bankId">Bank card ID (otc_rds / the id returned by the list endpoint).</param>
+        /// <param name="bankId">ID of the original bank account, from the id field in the bank account list.</param>
+        /// <param name="supplementType"> (optional)</param>
         /// <returns>Task of OtcBankSupplementChecklistResponse</returns>
-        public async Task<OtcBankSupplementChecklistResponse> GetOtcBankSupplementChecklistAsync (string bankId)
+        public async Task<OtcBankSupplementChecklistResponse> GetOtcBankSupplementChecklistAsync (string bankId, string supplementType = default(string))
         {
-             Io.Gate.GateApi.Client.ApiResponse<OtcBankSupplementChecklistResponse> localVarResponse = await GetOtcBankSupplementChecklistAsyncWithHttpInfo(bankId);
+             Io.Gate.GateApi.Client.ApiResponse<OtcBankSupplementChecklistResponse> localVarResponse = await GetOtcBankSupplementChecklistAsyncWithHttpInfo(bankId, supplementType);
              return localVarResponse.Data;
 
         }
 
         /// <summary>
-        /// Query the checklist of materials to supplement for a bank card **①** &#x60;bank_id&#x60; must be specified. After verifying that the card belongs to the current user and its status allows supplementary documents, the endpoint returns the required items based on the user&#39;s **approved advanced verification type** (personal/enterprise); each item&#39;s &#x60;description&#x60; states the submission requirements. Corresponding Inner endpoint: &#x60;GET /bank/bank_supplement_checklist&#x60;.
+        /// Query the checklist of materials to supplement for a bank card Get the required documents by original bank_id. Use user_type to select the personal or enterprise endpoint.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="bankId">Bank card ID (otc_rds / the id returned by the list endpoint).</param>
+        /// <param name="bankId">ID of the original bank account, from the id field in the bank account list.</param>
+        /// <param name="supplementType"> (optional)</param>
         /// <returns>Task of ApiResponse (OtcBankSupplementChecklistResponse)</returns>
-        public async Task<ApiResponse<OtcBankSupplementChecklistResponse>> GetOtcBankSupplementChecklistAsyncWithHttpInfo (string bankId)
+        public async Task<ApiResponse<OtcBankSupplementChecklistResponse>> GetOtcBankSupplementChecklistAsyncWithHttpInfo (string bankId, string supplementType = default(string))
         {
             // verify the required parameter 'bankId' is set
             if (bankId == null)
@@ -2065,6 +2523,10 @@ namespace Io.Gate.GateApi.Api
                 localVarRequestOptions.HeaderParameters.Add("Accept", _accept);
 
             localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "bank_id", bankId));
+            if (supplementType != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "supplement_type", supplementType));
+            }
 
             // authentication (apiv4) required
             localVarRequestOptions.RequireApiV4Auth = true;
@@ -2083,7 +2545,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Submit Bank Card Supplement Materials (Personal) **Personal professional verification (type&#x3D;1)** users submit non-same-person/supplementary materials. Must match &#x60;user_type&#x3D;personal&#x60; from &#x60;GET /otc/bank/bank_supplement_checklist?bank_id&#x3D;&#x60;; otherwise rejected.  Two submission methods (can be mixed):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;) to upload to the temporary bucket, then fill file items by category in the &#x60;relationship_proof&#x60; JSON; pass **&#x60;key&#x60; as plaintext** object path (&#x60;base64_decode(pre_upload.file_key)&#x60;, e.g. &#x60;otc_temp/{uid}/bank/xxx.png&#x60;), and &#x60;file_type&#x60; as plaintext MIME; the server base64-encodes before persistence—do not pass base64 &#x60;file_key&#x60; directly; 2. **Multipart direct upload**: one file field per material item; field names match checklist &#x60;code&#x60; (&#x60;id_document_front&#x60;, &#x60;id_document_back&#x60;, &#x60;address_proof&#x60;).
+        /// Submit Bank Card Supplement Materials (Personal) Submit documents for a personal bank account as listed in the checklist. Use relationship_proof for ordinary requests and bank_materials for compliance supplements.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bankId"></param>
@@ -2091,15 +2553,23 @@ namespace Io.Gate.GateApi.Api
         /// <param name="idDocumentBack">ID document back-side file content (multipart file field, binary/Base64) (optional)</param>
         /// <param name="addressProof">Proof-of-address file content (multipart file field, binary/Base64) (optional)</param>
         /// <param name="relationshipProof">Optional. JSON string of relationship_proof. (optional)</param>
+        /// <param name="supplementType">material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)</param>
+        /// <param name="requestId">Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)</param>
+        /// <param name="materialSchemaVersion">2&#x3D;categorized material schema. (optional)</param>
+        /// <param name="bindingReason">Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)</param>
+        /// <param name="withdrawalRelationship">Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)</param>
+        /// <param name="agreementVersion">Send agreement.version only when requires_confirmation&#x3D;true. (optional)</param>
+        /// <param name="agreementAccepted">Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)</param>
+        /// <param name="bankMaterials">JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)</param>
         /// <returns>OtcActionResponse</returns>
-        public OtcActionResponse SubmitOtcBankPersonalSupplement (string bankId, string idDocumentFront = default(string), string idDocumentBack = default(string), string addressProof = default(string), string relationshipProof = default(string))
+        public OtcActionResponse SubmitOtcBankPersonalSupplement (string bankId, string idDocumentFront = default(string), string idDocumentBack = default(string), string addressProof = default(string), string relationshipProof = default(string), string supplementType = default(string), string requestId = default(string), int? materialSchemaVersion = default(int?), string bindingReason = default(string), string withdrawalRelationship = default(string), string agreementVersion = default(string), bool? agreementAccepted = default(bool?), string bankMaterials = default(string))
         {
-             ApiResponse<OtcActionResponse> localVarResponse = SubmitOtcBankPersonalSupplementWithHttpInfo(bankId, idDocumentFront, idDocumentBack, addressProof, relationshipProof);
+             ApiResponse<OtcActionResponse> localVarResponse = SubmitOtcBankPersonalSupplementWithHttpInfo(bankId, idDocumentFront, idDocumentBack, addressProof, relationshipProof, supplementType, requestId, materialSchemaVersion, bindingReason, withdrawalRelationship, agreementVersion, agreementAccepted, bankMaterials);
              return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Submit Bank Card Supplement Materials (Personal) **Personal professional verification (type&#x3D;1)** users submit non-same-person/supplementary materials. Must match &#x60;user_type&#x3D;personal&#x60; from &#x60;GET /otc/bank/bank_supplement_checklist?bank_id&#x3D;&#x60;; otherwise rejected.  Two submission methods (can be mixed):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;) to upload to the temporary bucket, then fill file items by category in the &#x60;relationship_proof&#x60; JSON; pass **&#x60;key&#x60; as plaintext** object path (&#x60;base64_decode(pre_upload.file_key)&#x60;, e.g. &#x60;otc_temp/{uid}/bank/xxx.png&#x60;), and &#x60;file_type&#x60; as plaintext MIME; the server base64-encodes before persistence—do not pass base64 &#x60;file_key&#x60; directly; 2. **Multipart direct upload**: one file field per material item; field names match checklist &#x60;code&#x60; (&#x60;id_document_front&#x60;, &#x60;id_document_back&#x60;, &#x60;address_proof&#x60;).
+        /// Submit Bank Card Supplement Materials (Personal) Submit documents for a personal bank account as listed in the checklist. Use relationship_proof for ordinary requests and bank_materials for compliance supplements.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bankId"></param>
@@ -2107,8 +2577,16 @@ namespace Io.Gate.GateApi.Api
         /// <param name="idDocumentBack">ID document back-side file content (multipart file field, binary/Base64) (optional)</param>
         /// <param name="addressProof">Proof-of-address file content (multipart file field, binary/Base64) (optional)</param>
         /// <param name="relationshipProof">Optional. JSON string of relationship_proof. (optional)</param>
+        /// <param name="supplementType">material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)</param>
+        /// <param name="requestId">Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)</param>
+        /// <param name="materialSchemaVersion">2&#x3D;categorized material schema. (optional)</param>
+        /// <param name="bindingReason">Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)</param>
+        /// <param name="withdrawalRelationship">Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)</param>
+        /// <param name="agreementVersion">Send agreement.version only when requires_confirmation&#x3D;true. (optional)</param>
+        /// <param name="agreementAccepted">Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)</param>
+        /// <param name="bankMaterials">JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)</param>
         /// <returns>ApiResponse of OtcActionResponse</returns>
-        public ApiResponse<OtcActionResponse> SubmitOtcBankPersonalSupplementWithHttpInfo (string bankId, string idDocumentFront = default(string), string idDocumentBack = default(string), string addressProof = default(string), string relationshipProof = default(string))
+        public ApiResponse<OtcActionResponse> SubmitOtcBankPersonalSupplementWithHttpInfo (string bankId, string idDocumentFront = default(string), string idDocumentBack = default(string), string addressProof = default(string), string relationshipProof = default(string), string supplementType = default(string), string requestId = default(string), int? materialSchemaVersion = default(int?), string bindingReason = default(string), string withdrawalRelationship = default(string), string agreementVersion = default(string), bool? agreementAccepted = default(bool?), string bankMaterials = default(string))
         {
             // verify the required parameter 'bankId' is set
             if (bankId == null)
@@ -2148,6 +2626,38 @@ namespace Io.Gate.GateApi.Api
             {
                 localVarRequestOptions.FormParameters.Add("relationship_proof", ClientUtils.ParameterToString(relationshipProof)); // form parameter
             }
+            if (supplementType != null)
+            {
+                localVarRequestOptions.FormParameters.Add("supplement_type", ClientUtils.ParameterToString(supplementType)); // form parameter
+            }
+            if (requestId != null)
+            {
+                localVarRequestOptions.FormParameters.Add("request_id", ClientUtils.ParameterToString(requestId)); // form parameter
+            }
+            if (materialSchemaVersion != null)
+            {
+                localVarRequestOptions.FormParameters.Add("material_schema_version", ClientUtils.ParameterToString(materialSchemaVersion)); // form parameter
+            }
+            if (bindingReason != null)
+            {
+                localVarRequestOptions.FormParameters.Add("binding_reason", ClientUtils.ParameterToString(bindingReason)); // form parameter
+            }
+            if (withdrawalRelationship != null)
+            {
+                localVarRequestOptions.FormParameters.Add("withdrawal_relationship", ClientUtils.ParameterToString(withdrawalRelationship)); // form parameter
+            }
+            if (agreementVersion != null)
+            {
+                localVarRequestOptions.FormParameters.Add("agreement_version", ClientUtils.ParameterToString(agreementVersion)); // form parameter
+            }
+            if (agreementAccepted != null)
+            {
+                localVarRequestOptions.FormParameters.Add("agreement_accepted", ClientUtils.ParameterToString(agreementAccepted)); // form parameter
+            }
+            if (bankMaterials != null)
+            {
+                localVarRequestOptions.FormParameters.Add("bank_materials", ClientUtils.ParameterToString(bankMaterials)); // form parameter
+            }
 
             // authentication (apiv4) required
             localVarRequestOptions.RequireApiV4Auth = true;
@@ -2165,7 +2675,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Submit Bank Card Supplement Materials (Personal) **Personal professional verification (type&#x3D;1)** users submit non-same-person/supplementary materials. Must match &#x60;user_type&#x3D;personal&#x60; from &#x60;GET /otc/bank/bank_supplement_checklist?bank_id&#x3D;&#x60;; otherwise rejected.  Two submission methods (can be mixed):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;) to upload to the temporary bucket, then fill file items by category in the &#x60;relationship_proof&#x60; JSON; pass **&#x60;key&#x60; as plaintext** object path (&#x60;base64_decode(pre_upload.file_key)&#x60;, e.g. &#x60;otc_temp/{uid}/bank/xxx.png&#x60;), and &#x60;file_type&#x60; as plaintext MIME; the server base64-encodes before persistence—do not pass base64 &#x60;file_key&#x60; directly; 2. **Multipart direct upload**: one file field per material item; field names match checklist &#x60;code&#x60; (&#x60;id_document_front&#x60;, &#x60;id_document_back&#x60;, &#x60;address_proof&#x60;).
+        /// Submit Bank Card Supplement Materials (Personal) Submit documents for a personal bank account as listed in the checklist. Use relationship_proof for ordinary requests and bank_materials for compliance supplements.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bankId"></param>
@@ -2173,16 +2683,24 @@ namespace Io.Gate.GateApi.Api
         /// <param name="idDocumentBack">ID document back-side file content (multipart file field, binary/Base64) (optional)</param>
         /// <param name="addressProof">Proof-of-address file content (multipart file field, binary/Base64) (optional)</param>
         /// <param name="relationshipProof">Optional. JSON string of relationship_proof. (optional)</param>
+        /// <param name="supplementType">material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)</param>
+        /// <param name="requestId">Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)</param>
+        /// <param name="materialSchemaVersion">2&#x3D;categorized material schema. (optional)</param>
+        /// <param name="bindingReason">Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)</param>
+        /// <param name="withdrawalRelationship">Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)</param>
+        /// <param name="agreementVersion">Send agreement.version only when requires_confirmation&#x3D;true. (optional)</param>
+        /// <param name="agreementAccepted">Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)</param>
+        /// <param name="bankMaterials">JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)</param>
         /// <returns>Task of OtcActionResponse</returns>
-        public async Task<OtcActionResponse> SubmitOtcBankPersonalSupplementAsync (string bankId, string idDocumentFront = default(string), string idDocumentBack = default(string), string addressProof = default(string), string relationshipProof = default(string))
+        public async Task<OtcActionResponse> SubmitOtcBankPersonalSupplementAsync (string bankId, string idDocumentFront = default(string), string idDocumentBack = default(string), string addressProof = default(string), string relationshipProof = default(string), string supplementType = default(string), string requestId = default(string), int? materialSchemaVersion = default(int?), string bindingReason = default(string), string withdrawalRelationship = default(string), string agreementVersion = default(string), bool? agreementAccepted = default(bool?), string bankMaterials = default(string))
         {
-             Io.Gate.GateApi.Client.ApiResponse<OtcActionResponse> localVarResponse = await SubmitOtcBankPersonalSupplementAsyncWithHttpInfo(bankId, idDocumentFront, idDocumentBack, addressProof, relationshipProof);
+             Io.Gate.GateApi.Client.ApiResponse<OtcActionResponse> localVarResponse = await SubmitOtcBankPersonalSupplementAsyncWithHttpInfo(bankId, idDocumentFront, idDocumentBack, addressProof, relationshipProof, supplementType, requestId, materialSchemaVersion, bindingReason, withdrawalRelationship, agreementVersion, agreementAccepted, bankMaterials);
              return localVarResponse.Data;
 
         }
 
         /// <summary>
-        /// Submit Bank Card Supplement Materials (Personal) **Personal professional verification (type&#x3D;1)** users submit non-same-person/supplementary materials. Must match &#x60;user_type&#x3D;personal&#x60; from &#x60;GET /otc/bank/bank_supplement_checklist?bank_id&#x3D;&#x60;; otherwise rejected.  Two submission methods (can be mixed):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;) to upload to the temporary bucket, then fill file items by category in the &#x60;relationship_proof&#x60; JSON; pass **&#x60;key&#x60; as plaintext** object path (&#x60;base64_decode(pre_upload.file_key)&#x60;, e.g. &#x60;otc_temp/{uid}/bank/xxx.png&#x60;), and &#x60;file_type&#x60; as plaintext MIME; the server base64-encodes before persistence—do not pass base64 &#x60;file_key&#x60; directly; 2. **Multipart direct upload**: one file field per material item; field names match checklist &#x60;code&#x60; (&#x60;id_document_front&#x60;, &#x60;id_document_back&#x60;, &#x60;address_proof&#x60;).
+        /// Submit Bank Card Supplement Materials (Personal) Submit documents for a personal bank account as listed in the checklist. Use relationship_proof for ordinary requests and bank_materials for compliance supplements.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bankId"></param>
@@ -2190,8 +2708,16 @@ namespace Io.Gate.GateApi.Api
         /// <param name="idDocumentBack">ID document back-side file content (multipart file field, binary/Base64) (optional)</param>
         /// <param name="addressProof">Proof-of-address file content (multipart file field, binary/Base64) (optional)</param>
         /// <param name="relationshipProof">Optional. JSON string of relationship_proof. (optional)</param>
+        /// <param name="supplementType">material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)</param>
+        /// <param name="requestId">Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)</param>
+        /// <param name="materialSchemaVersion">2&#x3D;categorized material schema. (optional)</param>
+        /// <param name="bindingReason">Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)</param>
+        /// <param name="withdrawalRelationship">Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)</param>
+        /// <param name="agreementVersion">Send agreement.version only when requires_confirmation&#x3D;true. (optional)</param>
+        /// <param name="agreementAccepted">Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)</param>
+        /// <param name="bankMaterials">JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)</param>
         /// <returns>Task of ApiResponse (OtcActionResponse)</returns>
-        public async Task<ApiResponse<OtcActionResponse>> SubmitOtcBankPersonalSupplementAsyncWithHttpInfo (string bankId, string idDocumentFront = default(string), string idDocumentBack = default(string), string addressProof = default(string), string relationshipProof = default(string))
+        public async Task<ApiResponse<OtcActionResponse>> SubmitOtcBankPersonalSupplementAsyncWithHttpInfo (string bankId, string idDocumentFront = default(string), string idDocumentBack = default(string), string addressProof = default(string), string relationshipProof = default(string), string supplementType = default(string), string requestId = default(string), int? materialSchemaVersion = default(int?), string bindingReason = default(string), string withdrawalRelationship = default(string), string agreementVersion = default(string), bool? agreementAccepted = default(bool?), string bankMaterials = default(string))
         {
             // verify the required parameter 'bankId' is set
             if (bankId == null)
@@ -2231,6 +2757,38 @@ namespace Io.Gate.GateApi.Api
             if (relationshipProof != null)
             {
                 localVarRequestOptions.FormParameters.Add("relationship_proof", ClientUtils.ParameterToString(relationshipProof)); // form parameter
+            }
+            if (supplementType != null)
+            {
+                localVarRequestOptions.FormParameters.Add("supplement_type", ClientUtils.ParameterToString(supplementType)); // form parameter
+            }
+            if (requestId != null)
+            {
+                localVarRequestOptions.FormParameters.Add("request_id", ClientUtils.ParameterToString(requestId)); // form parameter
+            }
+            if (materialSchemaVersion != null)
+            {
+                localVarRequestOptions.FormParameters.Add("material_schema_version", ClientUtils.ParameterToString(materialSchemaVersion)); // form parameter
+            }
+            if (bindingReason != null)
+            {
+                localVarRequestOptions.FormParameters.Add("binding_reason", ClientUtils.ParameterToString(bindingReason)); // form parameter
+            }
+            if (withdrawalRelationship != null)
+            {
+                localVarRequestOptions.FormParameters.Add("withdrawal_relationship", ClientUtils.ParameterToString(withdrawalRelationship)); // form parameter
+            }
+            if (agreementVersion != null)
+            {
+                localVarRequestOptions.FormParameters.Add("agreement_version", ClientUtils.ParameterToString(agreementVersion)); // form parameter
+            }
+            if (agreementAccepted != null)
+            {
+                localVarRequestOptions.FormParameters.Add("agreement_accepted", ClientUtils.ParameterToString(agreementAccepted)); // form parameter
+            }
+            if (bankMaterials != null)
+            {
+                localVarRequestOptions.FormParameters.Add("bank_materials", ClientUtils.ParameterToString(bankMaterials)); // form parameter
             }
 
             // authentication (apiv4) required
@@ -2250,7 +2808,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Submit Bank Card Supplement Materials (Enterprise) **Enterprise professional verification (type&#x3D;2)** users submit supplementary materials. Must match &#x60;user_type&#x3D;enterprise&#x60; from the checklist.  Two submission methods (can be mixed):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;), fill file items by category in &#x60;relationship_proof&#x60;; pass **&#x60;key&#x60; as plaintext** object path (&#x60;base64_decode(pre_upload.file_key)&#x60;), and &#x60;file_type&#x60; as plaintext MIME; 2. **Multipart direct upload**: file field names &#x60;certificate&#x60;, &#x60;share_holders&#x60;, &#x60;passport&#x60;, &#x60;share_holding_structure&#x60;; optional &#x60;funds_statement&#x60;, &#x60;additional&#x60;.
+        /// Submit Bank Card Supplement Materials (Enterprise) Submit documents for an enterprise bank account as listed in the checklist. Use relationship_proof for ordinary requests and bank_materials for compliance supplements.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bankId"></param>
@@ -2262,15 +2820,23 @@ namespace Io.Gate.GateApi.Api
         /// <param name="fundsStatement">Proof-of-funds file content (multipart file field, binary/Base64, optional) (optional)</param>
         /// <param name="additional">Other supplementary material file content (multipart file field, binary/Base64, optional) (optional)</param>
         /// <param name="relationshipProof">Optional. JSON string of relationship_proof. (optional)</param>
+        /// <param name="supplementType">material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)</param>
+        /// <param name="requestId">Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)</param>
+        /// <param name="materialSchemaVersion">2&#x3D;categorized material schema. (optional)</param>
+        /// <param name="bindingReason">Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)</param>
+        /// <param name="withdrawalRelationship">Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)</param>
+        /// <param name="agreementVersion">Send agreement.version only when requires_confirmation&#x3D;true. (optional)</param>
+        /// <param name="agreementAccepted">Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)</param>
+        /// <param name="bankMaterials">JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)</param>
         /// <returns>OtcActionResponse</returns>
-        public OtcActionResponse SubmitOtcBankEnterpriseSupplement (string bankId, string uid = default(string), string certificate = default(string), string shareHolders = default(string), string passport = default(string), string shareHoldingStructure = default(string), string fundsStatement = default(string), string additional = default(string), string relationshipProof = default(string))
+        public OtcActionResponse SubmitOtcBankEnterpriseSupplement (string bankId, string uid = default(string), string certificate = default(string), string shareHolders = default(string), string passport = default(string), string shareHoldingStructure = default(string), string fundsStatement = default(string), string additional = default(string), string relationshipProof = default(string), string supplementType = default(string), string requestId = default(string), int? materialSchemaVersion = default(int?), string bindingReason = default(string), string withdrawalRelationship = default(string), string agreementVersion = default(string), bool? agreementAccepted = default(bool?), string bankMaterials = default(string))
         {
-             ApiResponse<OtcActionResponse> localVarResponse = SubmitOtcBankEnterpriseSupplementWithHttpInfo(bankId, uid, certificate, shareHolders, passport, shareHoldingStructure, fundsStatement, additional, relationshipProof);
+             ApiResponse<OtcActionResponse> localVarResponse = SubmitOtcBankEnterpriseSupplementWithHttpInfo(bankId, uid, certificate, shareHolders, passport, shareHoldingStructure, fundsStatement, additional, relationshipProof, supplementType, requestId, materialSchemaVersion, bindingReason, withdrawalRelationship, agreementVersion, agreementAccepted, bankMaterials);
              return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Submit Bank Card Supplement Materials (Enterprise) **Enterprise professional verification (type&#x3D;2)** users submit supplementary materials. Must match &#x60;user_type&#x3D;enterprise&#x60; from the checklist.  Two submission methods (can be mixed):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;), fill file items by category in &#x60;relationship_proof&#x60;; pass **&#x60;key&#x60; as plaintext** object path (&#x60;base64_decode(pre_upload.file_key)&#x60;), and &#x60;file_type&#x60; as plaintext MIME; 2. **Multipart direct upload**: file field names &#x60;certificate&#x60;, &#x60;share_holders&#x60;, &#x60;passport&#x60;, &#x60;share_holding_structure&#x60;; optional &#x60;funds_statement&#x60;, &#x60;additional&#x60;.
+        /// Submit Bank Card Supplement Materials (Enterprise) Submit documents for an enterprise bank account as listed in the checklist. Use relationship_proof for ordinary requests and bank_materials for compliance supplements.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bankId"></param>
@@ -2282,8 +2848,16 @@ namespace Io.Gate.GateApi.Api
         /// <param name="fundsStatement">Proof-of-funds file content (multipart file field, binary/Base64, optional) (optional)</param>
         /// <param name="additional">Other supplementary material file content (multipart file field, binary/Base64, optional) (optional)</param>
         /// <param name="relationshipProof">Optional. JSON string of relationship_proof. (optional)</param>
+        /// <param name="supplementType">material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)</param>
+        /// <param name="requestId">Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)</param>
+        /// <param name="materialSchemaVersion">2&#x3D;categorized material schema. (optional)</param>
+        /// <param name="bindingReason">Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)</param>
+        /// <param name="withdrawalRelationship">Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)</param>
+        /// <param name="agreementVersion">Send agreement.version only when requires_confirmation&#x3D;true. (optional)</param>
+        /// <param name="agreementAccepted">Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)</param>
+        /// <param name="bankMaterials">JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)</param>
         /// <returns>ApiResponse of OtcActionResponse</returns>
-        public ApiResponse<OtcActionResponse> SubmitOtcBankEnterpriseSupplementWithHttpInfo (string bankId, string uid = default(string), string certificate = default(string), string shareHolders = default(string), string passport = default(string), string shareHoldingStructure = default(string), string fundsStatement = default(string), string additional = default(string), string relationshipProof = default(string))
+        public ApiResponse<OtcActionResponse> SubmitOtcBankEnterpriseSupplementWithHttpInfo (string bankId, string uid = default(string), string certificate = default(string), string shareHolders = default(string), string passport = default(string), string shareHoldingStructure = default(string), string fundsStatement = default(string), string additional = default(string), string relationshipProof = default(string), string supplementType = default(string), string requestId = default(string), int? materialSchemaVersion = default(int?), string bindingReason = default(string), string withdrawalRelationship = default(string), string agreementVersion = default(string), bool? agreementAccepted = default(bool?), string bankMaterials = default(string))
         {
             // verify the required parameter 'bankId' is set
             if (bankId == null)
@@ -2339,6 +2913,38 @@ namespace Io.Gate.GateApi.Api
             {
                 localVarRequestOptions.FormParameters.Add("relationship_proof", ClientUtils.ParameterToString(relationshipProof)); // form parameter
             }
+            if (supplementType != null)
+            {
+                localVarRequestOptions.FormParameters.Add("supplement_type", ClientUtils.ParameterToString(supplementType)); // form parameter
+            }
+            if (requestId != null)
+            {
+                localVarRequestOptions.FormParameters.Add("request_id", ClientUtils.ParameterToString(requestId)); // form parameter
+            }
+            if (materialSchemaVersion != null)
+            {
+                localVarRequestOptions.FormParameters.Add("material_schema_version", ClientUtils.ParameterToString(materialSchemaVersion)); // form parameter
+            }
+            if (bindingReason != null)
+            {
+                localVarRequestOptions.FormParameters.Add("binding_reason", ClientUtils.ParameterToString(bindingReason)); // form parameter
+            }
+            if (withdrawalRelationship != null)
+            {
+                localVarRequestOptions.FormParameters.Add("withdrawal_relationship", ClientUtils.ParameterToString(withdrawalRelationship)); // form parameter
+            }
+            if (agreementVersion != null)
+            {
+                localVarRequestOptions.FormParameters.Add("agreement_version", ClientUtils.ParameterToString(agreementVersion)); // form parameter
+            }
+            if (agreementAccepted != null)
+            {
+                localVarRequestOptions.FormParameters.Add("agreement_accepted", ClientUtils.ParameterToString(agreementAccepted)); // form parameter
+            }
+            if (bankMaterials != null)
+            {
+                localVarRequestOptions.FormParameters.Add("bank_materials", ClientUtils.ParameterToString(bankMaterials)); // form parameter
+            }
 
             // authentication (apiv4) required
             localVarRequestOptions.RequireApiV4Auth = true;
@@ -2356,7 +2962,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Submit Bank Card Supplement Materials (Enterprise) **Enterprise professional verification (type&#x3D;2)** users submit supplementary materials. Must match &#x60;user_type&#x3D;enterprise&#x60; from the checklist.  Two submission methods (can be mixed):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;), fill file items by category in &#x60;relationship_proof&#x60;; pass **&#x60;key&#x60; as plaintext** object path (&#x60;base64_decode(pre_upload.file_key)&#x60;), and &#x60;file_type&#x60; as plaintext MIME; 2. **Multipart direct upload**: file field names &#x60;certificate&#x60;, &#x60;share_holders&#x60;, &#x60;passport&#x60;, &#x60;share_holding_structure&#x60;; optional &#x60;funds_statement&#x60;, &#x60;additional&#x60;.
+        /// Submit Bank Card Supplement Materials (Enterprise) Submit documents for an enterprise bank account as listed in the checklist. Use relationship_proof for ordinary requests and bank_materials for compliance supplements.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bankId"></param>
@@ -2368,16 +2974,24 @@ namespace Io.Gate.GateApi.Api
         /// <param name="fundsStatement">Proof-of-funds file content (multipart file field, binary/Base64, optional) (optional)</param>
         /// <param name="additional">Other supplementary material file content (multipart file field, binary/Base64, optional) (optional)</param>
         /// <param name="relationshipProof">Optional. JSON string of relationship_proof. (optional)</param>
+        /// <param name="supplementType">material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)</param>
+        /// <param name="requestId">Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)</param>
+        /// <param name="materialSchemaVersion">2&#x3D;categorized material schema. (optional)</param>
+        /// <param name="bindingReason">Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)</param>
+        /// <param name="withdrawalRelationship">Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)</param>
+        /// <param name="agreementVersion">Send agreement.version only when requires_confirmation&#x3D;true. (optional)</param>
+        /// <param name="agreementAccepted">Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)</param>
+        /// <param name="bankMaterials">JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)</param>
         /// <returns>Task of OtcActionResponse</returns>
-        public async Task<OtcActionResponse> SubmitOtcBankEnterpriseSupplementAsync (string bankId, string uid = default(string), string certificate = default(string), string shareHolders = default(string), string passport = default(string), string shareHoldingStructure = default(string), string fundsStatement = default(string), string additional = default(string), string relationshipProof = default(string))
+        public async Task<OtcActionResponse> SubmitOtcBankEnterpriseSupplementAsync (string bankId, string uid = default(string), string certificate = default(string), string shareHolders = default(string), string passport = default(string), string shareHoldingStructure = default(string), string fundsStatement = default(string), string additional = default(string), string relationshipProof = default(string), string supplementType = default(string), string requestId = default(string), int? materialSchemaVersion = default(int?), string bindingReason = default(string), string withdrawalRelationship = default(string), string agreementVersion = default(string), bool? agreementAccepted = default(bool?), string bankMaterials = default(string))
         {
-             Io.Gate.GateApi.Client.ApiResponse<OtcActionResponse> localVarResponse = await SubmitOtcBankEnterpriseSupplementAsyncWithHttpInfo(bankId, uid, certificate, shareHolders, passport, shareHoldingStructure, fundsStatement, additional, relationshipProof);
+             Io.Gate.GateApi.Client.ApiResponse<OtcActionResponse> localVarResponse = await SubmitOtcBankEnterpriseSupplementAsyncWithHttpInfo(bankId, uid, certificate, shareHolders, passport, shareHoldingStructure, fundsStatement, additional, relationshipProof, supplementType, requestId, materialSchemaVersion, bindingReason, withdrawalRelationship, agreementVersion, agreementAccepted, bankMaterials);
              return localVarResponse.Data;
 
         }
 
         /// <summary>
-        /// Submit Bank Card Supplement Materials (Enterprise) **Enterprise professional verification (type&#x3D;2)** users submit supplementary materials. Must match &#x60;user_type&#x3D;enterprise&#x60; from the checklist.  Two submission methods (can be mixed):  1. **Pre-upload (recommended)**: call &#x60;POST /otc/upload/pre_upload&#x60; (&#x60;scene&#x3D;bank&#x60;), fill file items by category in &#x60;relationship_proof&#x60;; pass **&#x60;key&#x60; as plaintext** object path (&#x60;base64_decode(pre_upload.file_key)&#x60;), and &#x60;file_type&#x60; as plaintext MIME; 2. **Multipart direct upload**: file field names &#x60;certificate&#x60;, &#x60;share_holders&#x60;, &#x60;passport&#x60;, &#x60;share_holding_structure&#x60;; optional &#x60;funds_statement&#x60;, &#x60;additional&#x60;.
+        /// Submit Bank Card Supplement Materials (Enterprise) Submit documents for an enterprise bank account as listed in the checklist. Use relationship_proof for ordinary requests and bank_materials for compliance supplements.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bankId"></param>
@@ -2389,8 +3003,16 @@ namespace Io.Gate.GateApi.Api
         /// <param name="fundsStatement">Proof-of-funds file content (multipart file field, binary/Base64, optional) (optional)</param>
         /// <param name="additional">Other supplementary material file content (multipart file field, binary/Base64, optional) (optional)</param>
         /// <param name="relationshipProof">Optional. JSON string of relationship_proof. (optional)</param>
+        /// <param name="supplementType">material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)</param>
+        /// <param name="requestId">Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)</param>
+        /// <param name="materialSchemaVersion">2&#x3D;categorized material schema. (optional)</param>
+        /// <param name="bindingReason">Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)</param>
+        /// <param name="withdrawalRelationship">Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)</param>
+        /// <param name="agreementVersion">Send agreement.version only when requires_confirmation&#x3D;true. (optional)</param>
+        /// <param name="agreementAccepted">Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)</param>
+        /// <param name="bankMaterials">JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)</param>
         /// <returns>Task of ApiResponse (OtcActionResponse)</returns>
-        public async Task<ApiResponse<OtcActionResponse>> SubmitOtcBankEnterpriseSupplementAsyncWithHttpInfo (string bankId, string uid = default(string), string certificate = default(string), string shareHolders = default(string), string passport = default(string), string shareHoldingStructure = default(string), string fundsStatement = default(string), string additional = default(string), string relationshipProof = default(string))
+        public async Task<ApiResponse<OtcActionResponse>> SubmitOtcBankEnterpriseSupplementAsyncWithHttpInfo (string bankId, string uid = default(string), string certificate = default(string), string shareHolders = default(string), string passport = default(string), string shareHoldingStructure = default(string), string fundsStatement = default(string), string additional = default(string), string relationshipProof = default(string), string supplementType = default(string), string requestId = default(string), int? materialSchemaVersion = default(int?), string bindingReason = default(string), string withdrawalRelationship = default(string), string agreementVersion = default(string), bool? agreementAccepted = default(bool?), string bankMaterials = default(string))
         {
             // verify the required parameter 'bankId' is set
             if (bankId == null)
@@ -2447,6 +3069,38 @@ namespace Io.Gate.GateApi.Api
             {
                 localVarRequestOptions.FormParameters.Add("relationship_proof", ClientUtils.ParameterToString(relationshipProof)); // form parameter
             }
+            if (supplementType != null)
+            {
+                localVarRequestOptions.FormParameters.Add("supplement_type", ClientUtils.ParameterToString(supplementType)); // form parameter
+            }
+            if (requestId != null)
+            {
+                localVarRequestOptions.FormParameters.Add("request_id", ClientUtils.ParameterToString(requestId)); // form parameter
+            }
+            if (materialSchemaVersion != null)
+            {
+                localVarRequestOptions.FormParameters.Add("material_schema_version", ClientUtils.ParameterToString(materialSchemaVersion)); // form parameter
+            }
+            if (bindingReason != null)
+            {
+                localVarRequestOptions.FormParameters.Add("binding_reason", ClientUtils.ParameterToString(bindingReason)); // form parameter
+            }
+            if (withdrawalRelationship != null)
+            {
+                localVarRequestOptions.FormParameters.Add("withdrawal_relationship", ClientUtils.ParameterToString(withdrawalRelationship)); // form parameter
+            }
+            if (agreementVersion != null)
+            {
+                localVarRequestOptions.FormParameters.Add("agreement_version", ClientUtils.ParameterToString(agreementVersion)); // form parameter
+            }
+            if (agreementAccepted != null)
+            {
+                localVarRequestOptions.FormParameters.Add("agreement_accepted", ClientUtils.ParameterToString(agreementAccepted)); // form parameter
+            }
+            if (bankMaterials != null)
+            {
+                localVarRequestOptions.FormParameters.Add("bank_materials", ClientUtils.ParameterToString(bankMaterials)); // form parameter
+            }
 
             // authentication (apiv4) required
             localVarRequestOptions.RequireApiV4Auth = true;
@@ -2465,7 +3119,592 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Pre-upload file (temporary bucket) After selecting a file, the client calls this endpoint first to obtain a temporary-bucket POST Policy and &#x60;file_key&#x60;; then upload directly to S3 using the returned &#x60;url&#x60; and &#x60;fields&#x60; (success HTTP 204); finally, in business submit endpoints (e.g. &#x60;POST /otc/order/paid&#x60;, &#x60;POST /otc/bank/create&#x60;), pass the **same base64 &#x60;file_key&#x60; unchanged** (do not decode). The server validates ownership and object existence, then moves to the production bucket and persists. Unsubmitted files remain in the temporary bucket and are reclaimed by lifecycle rules.  Corresponds to Inner: &#x60;POST /upload/pre_upload&#x60;.  **&#x60;content_type&#x60; must be sent as base64** (plaintext containing &#x60;/&#x60; may be blocked by the gateway). Only the following MIME types are supported:  | MIME | base64 | Extension | | - -- | - -- | - -- | | image/png | aW1hZ2UvcG5n | .png | | image/jpeg | aW1hZ2UvanBlZw&#x3D;&#x3D; | .jpeg | | image/jpg | aW1hZ2UvanBn | .jpg | | application/pdf | YXBwbGljYXRpb24vcGRm | .pdf |  **&#x60;scene&#x60; mapping to downstream endpoints**:  | scene | Typical use | | - -- | - -- | | general | Fiat buy payment receipt (&#x60;payment_receipt_file_key&#x60; in &#x60;POST /otc/order/paid&#x60;) | | bank | Add card, bank card supplementary materials | | assessment | Professional verification materials | | credit | Credit limit increase materials |  **Credential validity**: response &#x60;expires_in&#x60; is **5400 seconds (90 minutes)**; &#x60;fields.Policy&#x60; &#x60;expiration&#x60; matches it. Complete the S3 direct upload within this window; after expiry, call this endpoint again for a new credential.  **File size**: the S3 POST Policy enforces &#x60;content-length-range&#x60; **1 byte ~ 10MB** (10485760 bytes). Uploads exceeding the limit are rejected by S3; all &#x60;scene&#x60; values share this limit.  **Direct S3 upload**: &#x60;url&#x60; is the upload address; send each key-value pair in &#x60;fields&#x60; unchanged as form-data; the &#x60;file&#x60; field must be last. Object path is generated as &#x60;otc_temp/{uid}/{scene}/{unique filename}&#x60;; uid is taken from the login session.  This endpoint returns &#x60;content type is required.&#x60; when &#x60;content_type&#x60; is missing. Ownership and object-existence checks for &#x60;file_key&#x60; are performed by the subsequent business submission endpoint.
+        /// Query bank compliance requirements and quota When adding a bank account, first call this endpoint without parameters to check your quota. An empty data.items array at this step does not mean that no documents are required. Then pass the account holder name in plain UTF-8 text as bank_account_name to retrieve the required documents and agreement. To supplement an existing account, pass its bank_id to retrieve the documents already on file.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bankId">Omit this parameter when adding a bank account. To submit additional documents, pass the ID of the original bank account. (optional)</param>
+        /// <param name="bankAccountName">Account holder name in plain UTF-8 text. Omit it to check only the quota for new accounts. To change the name when resubmitting a rejected application, pass the new name together with bank_id. (optional)</param>
+        /// <returns>OtcBankRequirementsResponse</returns>
+        public OtcBankRequirementsResponse GetOtcBankRequirements (string bankId = default(string), string bankAccountName = default(string))
+        {
+             ApiResponse<OtcBankRequirementsResponse> localVarResponse = GetOtcBankRequirementsWithHttpInfo(bankId, bankAccountName);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Query bank compliance requirements and quota When adding a bank account, first call this endpoint without parameters to check your quota. An empty data.items array at this step does not mean that no documents are required. Then pass the account holder name in plain UTF-8 text as bank_account_name to retrieve the required documents and agreement. To supplement an existing account, pass its bank_id to retrieve the documents already on file.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bankId">Omit this parameter when adding a bank account. To submit additional documents, pass the ID of the original bank account. (optional)</param>
+        /// <param name="bankAccountName">Account holder name in plain UTF-8 text. Omit it to check only the quota for new accounts. To change the name when resubmitting a rejected application, pass the new name together with bank_id. (optional)</param>
+        /// <returns>ApiResponse of OtcBankRequirementsResponse</returns>
+        public ApiResponse<OtcBankRequirementsResponse> GetOtcBankRequirementsWithHttpInfo (string bankId = default(string), string bankAccountName = default(string))
+        {
+            RequestOptions localVarRequestOptions = new RequestOptions();
+
+            string[] _contentTypes = {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = {
+                "application/json"
+            };
+
+            var localVarContentType = ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (bankId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "bank_id", bankId));
+            }
+            if (bankAccountName != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "bank_account_name", bankAccountName));
+            }
+
+            // authentication (apiv4) required
+            localVarRequestOptions.RequireApiV4Auth = true;
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<OtcBankRequirementsResponse>("/otc/bank/requirements", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetOtcBankRequirements", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Query bank compliance requirements and quota When adding a bank account, first call this endpoint without parameters to check your quota. An empty data.items array at this step does not mean that no documents are required. Then pass the account holder name in plain UTF-8 text as bank_account_name to retrieve the required documents and agreement. To supplement an existing account, pass its bank_id to retrieve the documents already on file.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bankId">Omit this parameter when adding a bank account. To submit additional documents, pass the ID of the original bank account. (optional)</param>
+        /// <param name="bankAccountName">Account holder name in plain UTF-8 text. Omit it to check only the quota for new accounts. To change the name when resubmitting a rejected application, pass the new name together with bank_id. (optional)</param>
+        /// <returns>Task of OtcBankRequirementsResponse</returns>
+        public async Task<OtcBankRequirementsResponse> GetOtcBankRequirementsAsync (string bankId = default(string), string bankAccountName = default(string))
+        {
+             Io.Gate.GateApi.Client.ApiResponse<OtcBankRequirementsResponse> localVarResponse = await GetOtcBankRequirementsAsyncWithHttpInfo(bankId, bankAccountName);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Query bank compliance requirements and quota When adding a bank account, first call this endpoint without parameters to check your quota. An empty data.items array at this step does not mean that no documents are required. Then pass the account holder name in plain UTF-8 text as bank_account_name to retrieve the required documents and agreement. To supplement an existing account, pass its bank_id to retrieve the documents already on file.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bankId">Omit this parameter when adding a bank account. To submit additional documents, pass the ID of the original bank account. (optional)</param>
+        /// <param name="bankAccountName">Account holder name in plain UTF-8 text. Omit it to check only the quota for new accounts. To change the name when resubmitting a rejected application, pass the new name together with bank_id. (optional)</param>
+        /// <returns>Task of ApiResponse (OtcBankRequirementsResponse)</returns>
+        public async Task<ApiResponse<OtcBankRequirementsResponse>> GetOtcBankRequirementsAsyncWithHttpInfo (string bankId = default(string), string bankAccountName = default(string))
+        {
+
+            RequestOptions localVarRequestOptions = new RequestOptions();
+
+            String[] _contentTypes = new String[] {
+            };
+
+            // to determine the Accept header
+            String[] _accepts = new String[] {
+                "application/json"
+            };
+
+            foreach (var _contentType in _contentTypes)
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", _contentType);
+
+            foreach (var _accept in _accepts)
+                localVarRequestOptions.HeaderParameters.Add("Accept", _accept);
+
+            if (bankId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "bank_id", bankId));
+            }
+            if (bankAccountName != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "bank_account_name", bankAccountName));
+            }
+
+            // authentication (apiv4) required
+            localVarRequestOptions.RequireApiV4Auth = true;
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<OtcBankRequirementsResponse>("/otc/bank/requirements", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetOtcBankRequirements", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Query bank details and categorized materials Get bank details and documents by category. Account fields are returned directly in data.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bankId">ID of the bank account to retrieve, from the id field in the bank account list.</param>
+        /// <returns>OtcBankDetailResponse</returns>
+        public OtcBankDetailResponse GetOtcBankDetail (string bankId)
+        {
+             ApiResponse<OtcBankDetailResponse> localVarResponse = GetOtcBankDetailWithHttpInfo(bankId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Query bank details and categorized materials Get bank details and documents by category. Account fields are returned directly in data.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bankId">ID of the bank account to retrieve, from the id field in the bank account list.</param>
+        /// <returns>ApiResponse of OtcBankDetailResponse</returns>
+        public ApiResponse<OtcBankDetailResponse> GetOtcBankDetailWithHttpInfo (string bankId)
+        {
+            // verify the required parameter 'bankId' is set
+            if (bankId == null)
+                throw new ApiException(400, "Missing required parameter 'bankId' when calling OTCApi->GetOtcBankDetail");
+
+            RequestOptions localVarRequestOptions = new RequestOptions();
+
+            string[] _contentTypes = {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = {
+                "application/json"
+            };
+
+            var localVarContentType = ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "bank_id", bankId));
+
+            // authentication (apiv4) required
+            localVarRequestOptions.RequireApiV4Auth = true;
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<OtcBankDetailResponse>("/otc/bank/detail", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetOtcBankDetail", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Query bank details and categorized materials Get bank details and documents by category. Account fields are returned directly in data.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bankId">ID of the bank account to retrieve, from the id field in the bank account list.</param>
+        /// <returns>Task of OtcBankDetailResponse</returns>
+        public async Task<OtcBankDetailResponse> GetOtcBankDetailAsync (string bankId)
+        {
+             Io.Gate.GateApi.Client.ApiResponse<OtcBankDetailResponse> localVarResponse = await GetOtcBankDetailAsyncWithHttpInfo(bankId);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Query bank details and categorized materials Get bank details and documents by category. Account fields are returned directly in data.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="bankId">ID of the bank account to retrieve, from the id field in the bank account list.</param>
+        /// <returns>Task of ApiResponse (OtcBankDetailResponse)</returns>
+        public async Task<ApiResponse<OtcBankDetailResponse>> GetOtcBankDetailAsyncWithHttpInfo (string bankId)
+        {
+            // verify the required parameter 'bankId' is set
+            if (bankId == null)
+                throw new ApiException(400, "Missing required parameter 'bankId' when calling OTCApi->GetOtcBankDetail");
+
+
+            RequestOptions localVarRequestOptions = new RequestOptions();
+
+            String[] _contentTypes = new String[] {
+            };
+
+            // to determine the Accept header
+            String[] _accepts = new String[] {
+                "application/json"
+            };
+
+            foreach (var _contentType in _contentTypes)
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", _contentType);
+
+            foreach (var _accept in _accepts)
+                localVarRequestOptions.HeaderParameters.Add("Accept", _accept);
+
+            localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "bank_id", bankId));
+
+            // authentication (apiv4) required
+            localVarRequestOptions.RequireApiV4Auth = true;
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<OtcBankDetailResponse>("/otc/bank/detail", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetOtcBankDetail", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Query pending bank supplementation Get the count and deadline for bank accounts awaiting additional information from the user. Applications under review are excluded. Read data.has_pending only when code&#x3D;0. A value of false means no records currently require additional information.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>OtcBankSupplementSummaryResponse</returns>
+        public OtcBankSupplementSummaryResponse GetOtcBankSupplementSummary ()
+        {
+             ApiResponse<OtcBankSupplementSummaryResponse> localVarResponse = GetOtcBankSupplementSummaryWithHttpInfo();
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Query pending bank supplementation Get the count and deadline for bank accounts awaiting additional information from the user. Applications under review are excluded. Read data.has_pending only when code&#x3D;0. A value of false means no records currently require additional information.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of OtcBankSupplementSummaryResponse</returns>
+        public ApiResponse<OtcBankSupplementSummaryResponse> GetOtcBankSupplementSummaryWithHttpInfo ()
+        {
+            RequestOptions localVarRequestOptions = new RequestOptions();
+
+            string[] _contentTypes = {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = {
+                "application/json"
+            };
+
+            var localVarContentType = ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+            // authentication (apiv4) required
+            localVarRequestOptions.RequireApiV4Auth = true;
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<OtcBankSupplementSummaryResponse>("/otc/bank/supplement_summary", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetOtcBankSupplementSummary", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Query pending bank supplementation Get the count and deadline for bank accounts awaiting additional information from the user. Applications under review are excluded. Read data.has_pending only when code&#x3D;0. A value of false means no records currently require additional information.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>Task of OtcBankSupplementSummaryResponse</returns>
+        public async Task<OtcBankSupplementSummaryResponse> GetOtcBankSupplementSummaryAsync ()
+        {
+             Io.Gate.GateApi.Client.ApiResponse<OtcBankSupplementSummaryResponse> localVarResponse = await GetOtcBankSupplementSummaryAsyncWithHttpInfo();
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Query pending bank supplementation Get the count and deadline for bank accounts awaiting additional information from the user. Applications under review are excluded. Read data.has_pending only when code&#x3D;0. A value of false means no records currently require additional information.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>Task of ApiResponse (OtcBankSupplementSummaryResponse)</returns>
+        public async Task<ApiResponse<OtcBankSupplementSummaryResponse>> GetOtcBankSupplementSummaryAsyncWithHttpInfo ()
+        {
+
+            RequestOptions localVarRequestOptions = new RequestOptions();
+
+            String[] _contentTypes = new String[] {
+            };
+
+            // to determine the Accept header
+            String[] _accepts = new String[] {
+                "application/json"
+            };
+
+            foreach (var _contentType in _contentTypes)
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", _contentType);
+
+            foreach (var _accept in _accepts)
+                localVarRequestOptions.HeaderParameters.Add("Accept", _accept);
+
+
+            // authentication (apiv4) required
+            localVarRequestOptions.RequireApiV4Auth = true;
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<OtcBankSupplementSummaryResponse>("/otc/bank/supplement_summary", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetOtcBankSupplementSummary", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Submit bank compliance supplementation Pass the original bank account ID as original_bank_id to submit supporting documents and explanations. You cannot change the bank details. The new account replaces the original one after both compliance and channel approval.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="otcBankSupplementRequest"></param>
+        /// <returns>OtcBankMutationResponse</returns>
+        public OtcBankMutationResponse SubmitOtcBankComplianceSupplement (OtcBankSupplementRequest otcBankSupplementRequest)
+        {
+             ApiResponse<OtcBankMutationResponse> localVarResponse = SubmitOtcBankComplianceSupplementWithHttpInfo(otcBankSupplementRequest);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Submit bank compliance supplementation Pass the original bank account ID as original_bank_id to submit supporting documents and explanations. You cannot change the bank details. The new account replaces the original one after both compliance and channel approval.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="otcBankSupplementRequest"></param>
+        /// <returns>ApiResponse of OtcBankMutationResponse</returns>
+        public ApiResponse<OtcBankMutationResponse> SubmitOtcBankComplianceSupplementWithHttpInfo (OtcBankSupplementRequest otcBankSupplementRequest)
+        {
+            // verify the required parameter 'otcBankSupplementRequest' is set
+            if (otcBankSupplementRequest == null)
+                throw new ApiException(400, "Missing required parameter 'otcBankSupplementRequest' when calling OTCApi->SubmitOtcBankComplianceSupplement");
+
+            RequestOptions localVarRequestOptions = new RequestOptions();
+
+            string[] _contentTypes = {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = {
+                "application/json"
+            };
+
+            var localVarContentType = ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = otcBankSupplementRequest;
+
+            // authentication (apiv4) required
+            localVarRequestOptions.RequireApiV4Auth = true;
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OtcBankMutationResponse>("/otc/bank/supplement", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SubmitOtcBankComplianceSupplement", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Submit bank compliance supplementation Pass the original bank account ID as original_bank_id to submit supporting documents and explanations. You cannot change the bank details. The new account replaces the original one after both compliance and channel approval.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="otcBankSupplementRequest"></param>
+        /// <returns>Task of OtcBankMutationResponse</returns>
+        public async Task<OtcBankMutationResponse> SubmitOtcBankComplianceSupplementAsync (OtcBankSupplementRequest otcBankSupplementRequest)
+        {
+             Io.Gate.GateApi.Client.ApiResponse<OtcBankMutationResponse> localVarResponse = await SubmitOtcBankComplianceSupplementAsyncWithHttpInfo(otcBankSupplementRequest);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Submit bank compliance supplementation Pass the original bank account ID as original_bank_id to submit supporting documents and explanations. You cannot change the bank details. The new account replaces the original one after both compliance and channel approval.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="otcBankSupplementRequest"></param>
+        /// <returns>Task of ApiResponse (OtcBankMutationResponse)</returns>
+        public async Task<ApiResponse<OtcBankMutationResponse>> SubmitOtcBankComplianceSupplementAsyncWithHttpInfo (OtcBankSupplementRequest otcBankSupplementRequest)
+        {
+            // verify the required parameter 'otcBankSupplementRequest' is set
+            if (otcBankSupplementRequest == null)
+                throw new ApiException(400, "Missing required parameter 'otcBankSupplementRequest' when calling OTCApi->SubmitOtcBankComplianceSupplement");
+
+
+            RequestOptions localVarRequestOptions = new RequestOptions();
+
+            String[] _contentTypes = new String[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            String[] _accepts = new String[] {
+                "application/json"
+            };
+
+            foreach (var _contentType in _contentTypes)
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", _contentType);
+
+            foreach (var _accept in _accepts)
+                localVarRequestOptions.HeaderParameters.Add("Accept", _accept);
+
+            localVarRequestOptions.Data = otcBankSupplementRequest;
+
+            // authentication (apiv4) required
+            localVarRequestOptions.RequireApiV4Auth = true;
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OtcBankMutationResponse>("/otc/bank/supplement", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SubmitOtcBankComplianceSupplement", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Resubmit a rejected bank application Pass the bank_id of the rejected application and the latest review_version. If a request for additional documents was rejected, use the ID of that rejected submission. Omit iban if the account number is unchanged. Otherwise, provide the full account number.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="otcBankResubmitRequest"></param>
+        /// <returns>OtcBankMutationResponse</returns>
+        public OtcBankMutationResponse ResubmitOtcBank (OtcBankResubmitRequest otcBankResubmitRequest)
+        {
+             ApiResponse<OtcBankMutationResponse> localVarResponse = ResubmitOtcBankWithHttpInfo(otcBankResubmitRequest);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Resubmit a rejected bank application Pass the bank_id of the rejected application and the latest review_version. If a request for additional documents was rejected, use the ID of that rejected submission. Omit iban if the account number is unchanged. Otherwise, provide the full account number.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="otcBankResubmitRequest"></param>
+        /// <returns>ApiResponse of OtcBankMutationResponse</returns>
+        public ApiResponse<OtcBankMutationResponse> ResubmitOtcBankWithHttpInfo (OtcBankResubmitRequest otcBankResubmitRequest)
+        {
+            // verify the required parameter 'otcBankResubmitRequest' is set
+            if (otcBankResubmitRequest == null)
+                throw new ApiException(400, "Missing required parameter 'otcBankResubmitRequest' when calling OTCApi->ResubmitOtcBank");
+
+            RequestOptions localVarRequestOptions = new RequestOptions();
+
+            string[] _contentTypes = {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = {
+                "application/json"
+            };
+
+            var localVarContentType = ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = otcBankResubmitRequest;
+
+            // authentication (apiv4) required
+            localVarRequestOptions.RequireApiV4Auth = true;
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OtcBankMutationResponse>("/otc/bank/resubmit", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ResubmitOtcBank", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Resubmit a rejected bank application Pass the bank_id of the rejected application and the latest review_version. If a request for additional documents was rejected, use the ID of that rejected submission. Omit iban if the account number is unchanged. Otherwise, provide the full account number.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="otcBankResubmitRequest"></param>
+        /// <returns>Task of OtcBankMutationResponse</returns>
+        public async Task<OtcBankMutationResponse> ResubmitOtcBankAsync (OtcBankResubmitRequest otcBankResubmitRequest)
+        {
+             Io.Gate.GateApi.Client.ApiResponse<OtcBankMutationResponse> localVarResponse = await ResubmitOtcBankAsyncWithHttpInfo(otcBankResubmitRequest);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Resubmit a rejected bank application Pass the bank_id of the rejected application and the latest review_version. If a request for additional documents was rejected, use the ID of that rejected submission. Omit iban if the account number is unchanged. Otherwise, provide the full account number.
+        /// </summary>
+        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="otcBankResubmitRequest"></param>
+        /// <returns>Task of ApiResponse (OtcBankMutationResponse)</returns>
+        public async Task<ApiResponse<OtcBankMutationResponse>> ResubmitOtcBankAsyncWithHttpInfo (OtcBankResubmitRequest otcBankResubmitRequest)
+        {
+            // verify the required parameter 'otcBankResubmitRequest' is set
+            if (otcBankResubmitRequest == null)
+                throw new ApiException(400, "Missing required parameter 'otcBankResubmitRequest' when calling OTCApi->ResubmitOtcBank");
+
+
+            RequestOptions localVarRequestOptions = new RequestOptions();
+
+            String[] _contentTypes = new String[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            String[] _accepts = new String[] {
+                "application/json"
+            };
+
+            foreach (var _contentType in _contentTypes)
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", _contentType);
+
+            foreach (var _accept in _accepts)
+                localVarRequestOptions.HeaderParameters.Add("Accept", _accept);
+
+            localVarRequestOptions.Data = otcBankResubmitRequest;
+
+            // authentication (apiv4) required
+            localVarRequestOptions.RequireApiV4Auth = true;
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OtcBankMutationResponse>("/otc/bank/resubmit", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ResubmitOtcBank", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Pre-upload file (temporary bucket) Get temporary upload credentials. Post fields unchanged to url, add file last (1 byte to 10 MB), then submit the business request after upload.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcUploadPreUploadRequest"></param>
@@ -2477,7 +3716,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Pre-upload file (temporary bucket) After selecting a file, the client calls this endpoint first to obtain a temporary-bucket POST Policy and &#x60;file_key&#x60;; then upload directly to S3 using the returned &#x60;url&#x60; and &#x60;fields&#x60; (success HTTP 204); finally, in business submit endpoints (e.g. &#x60;POST /otc/order/paid&#x60;, &#x60;POST /otc/bank/create&#x60;), pass the **same base64 &#x60;file_key&#x60; unchanged** (do not decode). The server validates ownership and object existence, then moves to the production bucket and persists. Unsubmitted files remain in the temporary bucket and are reclaimed by lifecycle rules.  Corresponds to Inner: &#x60;POST /upload/pre_upload&#x60;.  **&#x60;content_type&#x60; must be sent as base64** (plaintext containing &#x60;/&#x60; may be blocked by the gateway). Only the following MIME types are supported:  | MIME | base64 | Extension | | - -- | - -- | - -- | | image/png | aW1hZ2UvcG5n | .png | | image/jpeg | aW1hZ2UvanBlZw&#x3D;&#x3D; | .jpeg | | image/jpg | aW1hZ2UvanBn | .jpg | | application/pdf | YXBwbGljYXRpb24vcGRm | .pdf |  **&#x60;scene&#x60; mapping to downstream endpoints**:  | scene | Typical use | | - -- | - -- | | general | Fiat buy payment receipt (&#x60;payment_receipt_file_key&#x60; in &#x60;POST /otc/order/paid&#x60;) | | bank | Add card, bank card supplementary materials | | assessment | Professional verification materials | | credit | Credit limit increase materials |  **Credential validity**: response &#x60;expires_in&#x60; is **5400 seconds (90 minutes)**; &#x60;fields.Policy&#x60; &#x60;expiration&#x60; matches it. Complete the S3 direct upload within this window; after expiry, call this endpoint again for a new credential.  **File size**: the S3 POST Policy enforces &#x60;content-length-range&#x60; **1 byte ~ 10MB** (10485760 bytes). Uploads exceeding the limit are rejected by S3; all &#x60;scene&#x60; values share this limit.  **Direct S3 upload**: &#x60;url&#x60; is the upload address; send each key-value pair in &#x60;fields&#x60; unchanged as form-data; the &#x60;file&#x60; field must be last. Object path is generated as &#x60;otc_temp/{uid}/{scene}/{unique filename}&#x60;; uid is taken from the login session.  This endpoint returns &#x60;content type is required.&#x60; when &#x60;content_type&#x60; is missing. Ownership and object-existence checks for &#x60;file_key&#x60; are performed by the subsequent business submission endpoint.
+        /// Pre-upload file (temporary bucket) Get temporary upload credentials. Post fields unchanged to url, add file last (1 byte to 10 MB), then submit the business request after upload.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcUploadPreUploadRequest"></param>
@@ -2523,7 +3762,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Pre-upload file (temporary bucket) After selecting a file, the client calls this endpoint first to obtain a temporary-bucket POST Policy and &#x60;file_key&#x60;; then upload directly to S3 using the returned &#x60;url&#x60; and &#x60;fields&#x60; (success HTTP 204); finally, in business submit endpoints (e.g. &#x60;POST /otc/order/paid&#x60;, &#x60;POST /otc/bank/create&#x60;), pass the **same base64 &#x60;file_key&#x60; unchanged** (do not decode). The server validates ownership and object existence, then moves to the production bucket and persists. Unsubmitted files remain in the temporary bucket and are reclaimed by lifecycle rules.  Corresponds to Inner: &#x60;POST /upload/pre_upload&#x60;.  **&#x60;content_type&#x60; must be sent as base64** (plaintext containing &#x60;/&#x60; may be blocked by the gateway). Only the following MIME types are supported:  | MIME | base64 | Extension | | - -- | - -- | - -- | | image/png | aW1hZ2UvcG5n | .png | | image/jpeg | aW1hZ2UvanBlZw&#x3D;&#x3D; | .jpeg | | image/jpg | aW1hZ2UvanBn | .jpg | | application/pdf | YXBwbGljYXRpb24vcGRm | .pdf |  **&#x60;scene&#x60; mapping to downstream endpoints**:  | scene | Typical use | | - -- | - -- | | general | Fiat buy payment receipt (&#x60;payment_receipt_file_key&#x60; in &#x60;POST /otc/order/paid&#x60;) | | bank | Add card, bank card supplementary materials | | assessment | Professional verification materials | | credit | Credit limit increase materials |  **Credential validity**: response &#x60;expires_in&#x60; is **5400 seconds (90 minutes)**; &#x60;fields.Policy&#x60; &#x60;expiration&#x60; matches it. Complete the S3 direct upload within this window; after expiry, call this endpoint again for a new credential.  **File size**: the S3 POST Policy enforces &#x60;content-length-range&#x60; **1 byte ~ 10MB** (10485760 bytes). Uploads exceeding the limit are rejected by S3; all &#x60;scene&#x60; values share this limit.  **Direct S3 upload**: &#x60;url&#x60; is the upload address; send each key-value pair in &#x60;fields&#x60; unchanged as form-data; the &#x60;file&#x60; field must be last. Object path is generated as &#x60;otc_temp/{uid}/{scene}/{unique filename}&#x60;; uid is taken from the login session.  This endpoint returns &#x60;content type is required.&#x60; when &#x60;content_type&#x60; is missing. Ownership and object-existence checks for &#x60;file_key&#x60; are performed by the subsequent business submission endpoint.
+        /// Pre-upload file (temporary bucket) Get temporary upload credentials. Post fields unchanged to url, add file last (1 byte to 10 MB), then submit the business request after upload.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcUploadPreUploadRequest"></param>
@@ -2536,7 +3775,7 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Pre-upload file (temporary bucket) After selecting a file, the client calls this endpoint first to obtain a temporary-bucket POST Policy and &#x60;file_key&#x60;; then upload directly to S3 using the returned &#x60;url&#x60; and &#x60;fields&#x60; (success HTTP 204); finally, in business submit endpoints (e.g. &#x60;POST /otc/order/paid&#x60;, &#x60;POST /otc/bank/create&#x60;), pass the **same base64 &#x60;file_key&#x60; unchanged** (do not decode). The server validates ownership and object existence, then moves to the production bucket and persists. Unsubmitted files remain in the temporary bucket and are reclaimed by lifecycle rules.  Corresponds to Inner: &#x60;POST /upload/pre_upload&#x60;.  **&#x60;content_type&#x60; must be sent as base64** (plaintext containing &#x60;/&#x60; may be blocked by the gateway). Only the following MIME types are supported:  | MIME | base64 | Extension | | - -- | - -- | - -- | | image/png | aW1hZ2UvcG5n | .png | | image/jpeg | aW1hZ2UvanBlZw&#x3D;&#x3D; | .jpeg | | image/jpg | aW1hZ2UvanBn | .jpg | | application/pdf | YXBwbGljYXRpb24vcGRm | .pdf |  **&#x60;scene&#x60; mapping to downstream endpoints**:  | scene | Typical use | | - -- | - -- | | general | Fiat buy payment receipt (&#x60;payment_receipt_file_key&#x60; in &#x60;POST /otc/order/paid&#x60;) | | bank | Add card, bank card supplementary materials | | assessment | Professional verification materials | | credit | Credit limit increase materials |  **Credential validity**: response &#x60;expires_in&#x60; is **5400 seconds (90 minutes)**; &#x60;fields.Policy&#x60; &#x60;expiration&#x60; matches it. Complete the S3 direct upload within this window; after expiry, call this endpoint again for a new credential.  **File size**: the S3 POST Policy enforces &#x60;content-length-range&#x60; **1 byte ~ 10MB** (10485760 bytes). Uploads exceeding the limit are rejected by S3; all &#x60;scene&#x60; values share this limit.  **Direct S3 upload**: &#x60;url&#x60; is the upload address; send each key-value pair in &#x60;fields&#x60; unchanged as form-data; the &#x60;file&#x60; field must be last. Object path is generated as &#x60;otc_temp/{uid}/{scene}/{unique filename}&#x60;; uid is taken from the login session.  This endpoint returns &#x60;content type is required.&#x60; when &#x60;content_type&#x60; is missing. Ownership and object-existence checks for &#x60;file_key&#x60; are performed by the subsequent business submission endpoint.
+        /// Pre-upload file (temporary bucket) Get temporary upload credentials. Post fields unchanged to url, add file last (1 byte to 10 MB), then submit the business request after upload.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="otcUploadPreUploadRequest"></param>
@@ -3194,24 +4433,26 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Stablecoin order details Use the &#x60;data.lists[].id&#x60; returned by the stablecoin order list as &#x60;order_id&#x60; to retrieve one online stablecoin order. Only online orders are supported. &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are strings scaled by 10^8. Divide each detail value by 10^8 to recover its actual value. The order list returns display values. &#x60;status&#x60; is the order display status. &#x60;PROCESSING&#x60; means in progress, &#x60;DONE&#x60; means completed, and &#x60;FAILED&#x60; means failed. &#x60;transfer_status&#x60; retains the raw transfer status.
+        /// Stablecoin order details Retrieve one online stablecoin order for the current user. Provide exactly one of &#x60;order_id&#x60; and &#x60;merchant_order_id&#x60;. For an online order with a merchant order ID, both lookup methods return the stored &#x60;merchant_order_id&#x60;. The field is omitted if no ID was assigned. For example, if the creation response was lost, use &#x60;GET /otc/stable_coin/order/detail?merchant_order_id&#x3D;SC-82&#x60;. The Flash Swap ID, &#x60;client_order_id&#x60;, cannot be used for this query. The strings &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are scaled by 10^8. Divide each by 10^8 for the actual value. The order list returns display values. Before funds are issued, &#x60;actual_get_amount&#x60; may be null. No conversion is needed in that case. A response with &#x60;code&#x3D;0&#x60; indicates a successful query. The order status is &#x60;PROCESSING&#x60; (in progress), &#x60;DONE&#x60; (completed) or &#x60;FAILED&#x60; (failed). The &#x60;transfer_status&#x60; field retains the raw transfer status.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="orderId">Online stablecoin order ID from the order list field data.lists[].id</param>
+        /// <param name="orderId">Platform order ID from data.order_id in the creation response or data.lists[].id in the order list. Specify this or merchant_order_id. (optional)</param>
+        /// <param name="merchantOrderId">Merchant order ID supplied at creation. Specify this or order_id. (optional)</param>
         /// <returns>OtcStableCoinOrderDetailResponse</returns>
-        public OtcStableCoinOrderDetailResponse GetStableCoinOrderDetail (long orderId)
+        public OtcStableCoinOrderDetailResponse GetStableCoinOrderDetail (long? orderId = default(long?), string merchantOrderId = default(string))
         {
-             ApiResponse<OtcStableCoinOrderDetailResponse> localVarResponse = GetStableCoinOrderDetailWithHttpInfo(orderId);
+             ApiResponse<OtcStableCoinOrderDetailResponse> localVarResponse = GetStableCoinOrderDetailWithHttpInfo(orderId, merchantOrderId);
              return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Stablecoin order details Use the &#x60;data.lists[].id&#x60; returned by the stablecoin order list as &#x60;order_id&#x60; to retrieve one online stablecoin order. Only online orders are supported. &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are strings scaled by 10^8. Divide each detail value by 10^8 to recover its actual value. The order list returns display values. &#x60;status&#x60; is the order display status. &#x60;PROCESSING&#x60; means in progress, &#x60;DONE&#x60; means completed, and &#x60;FAILED&#x60; means failed. &#x60;transfer_status&#x60; retains the raw transfer status.
+        /// Stablecoin order details Retrieve one online stablecoin order for the current user. Provide exactly one of &#x60;order_id&#x60; and &#x60;merchant_order_id&#x60;. For an online order with a merchant order ID, both lookup methods return the stored &#x60;merchant_order_id&#x60;. The field is omitted if no ID was assigned. For example, if the creation response was lost, use &#x60;GET /otc/stable_coin/order/detail?merchant_order_id&#x3D;SC-82&#x60;. The Flash Swap ID, &#x60;client_order_id&#x60;, cannot be used for this query. The strings &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are scaled by 10^8. Divide each by 10^8 for the actual value. The order list returns display values. Before funds are issued, &#x60;actual_get_amount&#x60; may be null. No conversion is needed in that case. A response with &#x60;code&#x3D;0&#x60; indicates a successful query. The order status is &#x60;PROCESSING&#x60; (in progress), &#x60;DONE&#x60; (completed) or &#x60;FAILED&#x60; (failed). The &#x60;transfer_status&#x60; field retains the raw transfer status.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="orderId">Online stablecoin order ID from the order list field data.lists[].id</param>
+        /// <param name="orderId">Platform order ID from data.order_id in the creation response or data.lists[].id in the order list. Specify this or merchant_order_id. (optional)</param>
+        /// <param name="merchantOrderId">Merchant order ID supplied at creation. Specify this or order_id. (optional)</param>
         /// <returns>ApiResponse of OtcStableCoinOrderDetailResponse</returns>
-        public ApiResponse<OtcStableCoinOrderDetailResponse> GetStableCoinOrderDetailWithHttpInfo (long orderId)
+        public ApiResponse<OtcStableCoinOrderDetailResponse> GetStableCoinOrderDetailWithHttpInfo (long? orderId = default(long?), string merchantOrderId = default(string))
         {
             RequestOptions localVarRequestOptions = new RequestOptions();
 
@@ -3229,7 +4470,14 @@ namespace Io.Gate.GateApi.Api
             var localVarAccept = ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "order_id", orderId));
+            if (orderId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "order_id", orderId));
+            }
+            if (merchantOrderId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "merchant_order_id", merchantOrderId));
+            }
 
             // authentication (apiv4) required
             localVarRequestOptions.RequireApiV4Auth = true;
@@ -3247,25 +4495,27 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Stablecoin order details Use the &#x60;data.lists[].id&#x60; returned by the stablecoin order list as &#x60;order_id&#x60; to retrieve one online stablecoin order. Only online orders are supported. &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are strings scaled by 10^8. Divide each detail value by 10^8 to recover its actual value. The order list returns display values. &#x60;status&#x60; is the order display status. &#x60;PROCESSING&#x60; means in progress, &#x60;DONE&#x60; means completed, and &#x60;FAILED&#x60; means failed. &#x60;transfer_status&#x60; retains the raw transfer status.
+        /// Stablecoin order details Retrieve one online stablecoin order for the current user. Provide exactly one of &#x60;order_id&#x60; and &#x60;merchant_order_id&#x60;. For an online order with a merchant order ID, both lookup methods return the stored &#x60;merchant_order_id&#x60;. The field is omitted if no ID was assigned. For example, if the creation response was lost, use &#x60;GET /otc/stable_coin/order/detail?merchant_order_id&#x3D;SC-82&#x60;. The Flash Swap ID, &#x60;client_order_id&#x60;, cannot be used for this query. The strings &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are scaled by 10^8. Divide each by 10^8 for the actual value. The order list returns display values. Before funds are issued, &#x60;actual_get_amount&#x60; may be null. No conversion is needed in that case. A response with &#x60;code&#x3D;0&#x60; indicates a successful query. The order status is &#x60;PROCESSING&#x60; (in progress), &#x60;DONE&#x60; (completed) or &#x60;FAILED&#x60; (failed). The &#x60;transfer_status&#x60; field retains the raw transfer status.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="orderId">Online stablecoin order ID from the order list field data.lists[].id</param>
+        /// <param name="orderId">Platform order ID from data.order_id in the creation response or data.lists[].id in the order list. Specify this or merchant_order_id. (optional)</param>
+        /// <param name="merchantOrderId">Merchant order ID supplied at creation. Specify this or order_id. (optional)</param>
         /// <returns>Task of OtcStableCoinOrderDetailResponse</returns>
-        public async Task<OtcStableCoinOrderDetailResponse> GetStableCoinOrderDetailAsync (long orderId)
+        public async Task<OtcStableCoinOrderDetailResponse> GetStableCoinOrderDetailAsync (long? orderId = default(long?), string merchantOrderId = default(string))
         {
-             Io.Gate.GateApi.Client.ApiResponse<OtcStableCoinOrderDetailResponse> localVarResponse = await GetStableCoinOrderDetailAsyncWithHttpInfo(orderId);
+             Io.Gate.GateApi.Client.ApiResponse<OtcStableCoinOrderDetailResponse> localVarResponse = await GetStableCoinOrderDetailAsyncWithHttpInfo(orderId, merchantOrderId);
              return localVarResponse.Data;
 
         }
 
         /// <summary>
-        /// Stablecoin order details Use the &#x60;data.lists[].id&#x60; returned by the stablecoin order list as &#x60;order_id&#x60; to retrieve one online stablecoin order. Only online orders are supported. &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are strings scaled by 10^8. Divide each detail value by 10^8 to recover its actual value. The order list returns display values. &#x60;status&#x60; is the order display status. &#x60;PROCESSING&#x60; means in progress, &#x60;DONE&#x60; means completed, and &#x60;FAILED&#x60; means failed. &#x60;transfer_status&#x60; retains the raw transfer status.
+        /// Stablecoin order details Retrieve one online stablecoin order for the current user. Provide exactly one of &#x60;order_id&#x60; and &#x60;merchant_order_id&#x60;. For an online order with a merchant order ID, both lookup methods return the stored &#x60;merchant_order_id&#x60;. The field is omitted if no ID was assigned. For example, if the creation response was lost, use &#x60;GET /otc/stable_coin/order/detail?merchant_order_id&#x3D;SC-82&#x60;. The Flash Swap ID, &#x60;client_order_id&#x60;, cannot be used for this query. The strings &#x60;pay_amount&#x60;, &#x60;get_amount&#x60;, &#x60;actual_get_amount&#x60; and &#x60;rate&#x60; are scaled by 10^8. Divide each by 10^8 for the actual value. The order list returns display values. Before funds are issued, &#x60;actual_get_amount&#x60; may be null. No conversion is needed in that case. A response with &#x60;code&#x3D;0&#x60; indicates a successful query. The order status is &#x60;PROCESSING&#x60; (in progress), &#x60;DONE&#x60; (completed) or &#x60;FAILED&#x60; (failed). The &#x60;transfer_status&#x60; field retains the raw transfer status.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="orderId">Online stablecoin order ID from the order list field data.lists[].id</param>
+        /// <param name="orderId">Platform order ID from data.order_id in the creation response or data.lists[].id in the order list. Specify this or merchant_order_id. (optional)</param>
+        /// <param name="merchantOrderId">Merchant order ID supplied at creation. Specify this or order_id. (optional)</param>
         /// <returns>Task of ApiResponse (OtcStableCoinOrderDetailResponse)</returns>
-        public async Task<ApiResponse<OtcStableCoinOrderDetailResponse>> GetStableCoinOrderDetailAsyncWithHttpInfo (long orderId)
+        public async Task<ApiResponse<OtcStableCoinOrderDetailResponse>> GetStableCoinOrderDetailAsyncWithHttpInfo (long? orderId = default(long?), string merchantOrderId = default(string))
         {
 
             RequestOptions localVarRequestOptions = new RequestOptions();
@@ -3284,7 +4534,14 @@ namespace Io.Gate.GateApi.Api
             foreach (var _accept in _accepts)
                 localVarRequestOptions.HeaderParameters.Add("Accept", _accept);
 
-            localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "order_id", orderId));
+            if (orderId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "order_id", orderId));
+            }
+            if (merchantOrderId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "merchant_order_id", merchantOrderId));
+            }
 
             // authentication (apiv4) required
             localVarRequestOptions.RequireApiV4Auth = true;
@@ -3303,29 +4560,29 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Fiat order details Query fiat order details
+        /// Fiat order details Retrieve a fiat order for the current user. Provide exactly one of &#x60;order_id&#x60; and &#x60;merchant_order_id&#x60;. For an online order with a merchant order ID, both lookup methods return the stored &#x60;merchant_order_id&#x60;. The field is omitted if no ID was assigned. Only online orders support lookup by merchant order ID, for example &#x60;GET /otc/order/detail?merchant_order_id&#x3D;FIAT-265&#x60;. Omit &#x60;order_type&#x60; or set it to &#x60;1&#x60; for this lookup.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="orderId">Order ID</param>
+        /// <param name="orderId">Platform order ID. Specify this or merchant_order_id. (optional)</param>
+        /// <param name="merchantOrderId">Merchant order ID supplied at creation. Specify this or order_id. (optional)</param>
+        /// <param name="orderType">Order type. 1 for online, 2 for offline. When querying by merchant order ID, omit this parameter or use 1. (optional, default to 1)</param>
         /// <returns>OtcOrderDetailResponse</returns>
-        public OtcOrderDetailResponse GetOtcOrderDetail (string orderId)
+        public OtcOrderDetailResponse GetOtcOrderDetail (string orderId = default(string), string merchantOrderId = default(string), int? orderType = default(int?))
         {
-             ApiResponse<OtcOrderDetailResponse> localVarResponse = GetOtcOrderDetailWithHttpInfo(orderId);
+             ApiResponse<OtcOrderDetailResponse> localVarResponse = GetOtcOrderDetailWithHttpInfo(orderId, merchantOrderId, orderType);
              return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Fiat order details Query fiat order details
+        /// Fiat order details Retrieve a fiat order for the current user. Provide exactly one of &#x60;order_id&#x60; and &#x60;merchant_order_id&#x60;. For an online order with a merchant order ID, both lookup methods return the stored &#x60;merchant_order_id&#x60;. The field is omitted if no ID was assigned. Only online orders support lookup by merchant order ID, for example &#x60;GET /otc/order/detail?merchant_order_id&#x3D;FIAT-265&#x60;. Omit &#x60;order_type&#x60; or set it to &#x60;1&#x60; for this lookup.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="orderId">Order ID</param>
+        /// <param name="orderId">Platform order ID. Specify this or merchant_order_id. (optional)</param>
+        /// <param name="merchantOrderId">Merchant order ID supplied at creation. Specify this or order_id. (optional)</param>
+        /// <param name="orderType">Order type. 1 for online, 2 for offline. When querying by merchant order ID, omit this parameter or use 1. (optional, default to 1)</param>
         /// <returns>ApiResponse of OtcOrderDetailResponse</returns>
-        public ApiResponse<OtcOrderDetailResponse> GetOtcOrderDetailWithHttpInfo (string orderId)
+        public ApiResponse<OtcOrderDetailResponse> GetOtcOrderDetailWithHttpInfo (string orderId = default(string), string merchantOrderId = default(string), int? orderType = default(int?))
         {
-            // verify the required parameter 'orderId' is set
-            if (orderId == null)
-                throw new ApiException(400, "Missing required parameter 'orderId' when calling OTCApi->GetOtcOrderDetail");
-
             RequestOptions localVarRequestOptions = new RequestOptions();
 
             string[] _contentTypes = {
@@ -3342,7 +4599,18 @@ namespace Io.Gate.GateApi.Api
             var localVarAccept = ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "order_id", orderId));
+            if (orderId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "order_id", orderId));
+            }
+            if (merchantOrderId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "merchant_order_id", merchantOrderId));
+            }
+            if (orderType != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "order_type", orderType));
+            }
 
             // authentication (apiv4) required
             localVarRequestOptions.RequireApiV4Auth = true;
@@ -3360,30 +4628,30 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Fiat order details Query fiat order details
+        /// Fiat order details Retrieve a fiat order for the current user. Provide exactly one of &#x60;order_id&#x60; and &#x60;merchant_order_id&#x60;. For an online order with a merchant order ID, both lookup methods return the stored &#x60;merchant_order_id&#x60;. The field is omitted if no ID was assigned. Only online orders support lookup by merchant order ID, for example &#x60;GET /otc/order/detail?merchant_order_id&#x3D;FIAT-265&#x60;. Omit &#x60;order_type&#x60; or set it to &#x60;1&#x60; for this lookup.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="orderId">Order ID</param>
+        /// <param name="orderId">Platform order ID. Specify this or merchant_order_id. (optional)</param>
+        /// <param name="merchantOrderId">Merchant order ID supplied at creation. Specify this or order_id. (optional)</param>
+        /// <param name="orderType">Order type. 1 for online, 2 for offline. When querying by merchant order ID, omit this parameter or use 1. (optional, default to 1)</param>
         /// <returns>Task of OtcOrderDetailResponse</returns>
-        public async Task<OtcOrderDetailResponse> GetOtcOrderDetailAsync (string orderId)
+        public async Task<OtcOrderDetailResponse> GetOtcOrderDetailAsync (string orderId = default(string), string merchantOrderId = default(string), int? orderType = default(int?))
         {
-             Io.Gate.GateApi.Client.ApiResponse<OtcOrderDetailResponse> localVarResponse = await GetOtcOrderDetailAsyncWithHttpInfo(orderId);
+             Io.Gate.GateApi.Client.ApiResponse<OtcOrderDetailResponse> localVarResponse = await GetOtcOrderDetailAsyncWithHttpInfo(orderId, merchantOrderId, orderType);
              return localVarResponse.Data;
 
         }
 
         /// <summary>
-        /// Fiat order details Query fiat order details
+        /// Fiat order details Retrieve a fiat order for the current user. Provide exactly one of &#x60;order_id&#x60; and &#x60;merchant_order_id&#x60;. For an online order with a merchant order ID, both lookup methods return the stored &#x60;merchant_order_id&#x60;. The field is omitted if no ID was assigned. Only online orders support lookup by merchant order ID, for example &#x60;GET /otc/order/detail?merchant_order_id&#x3D;FIAT-265&#x60;. Omit &#x60;order_type&#x60; or set it to &#x60;1&#x60; for this lookup.
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="orderId">Order ID</param>
+        /// <param name="orderId">Platform order ID. Specify this or merchant_order_id. (optional)</param>
+        /// <param name="merchantOrderId">Merchant order ID supplied at creation. Specify this or order_id. (optional)</param>
+        /// <param name="orderType">Order type. 1 for online, 2 for offline. When querying by merchant order ID, omit this parameter or use 1. (optional, default to 1)</param>
         /// <returns>Task of ApiResponse (OtcOrderDetailResponse)</returns>
-        public async Task<ApiResponse<OtcOrderDetailResponse>> GetOtcOrderDetailAsyncWithHttpInfo (string orderId)
+        public async Task<ApiResponse<OtcOrderDetailResponse>> GetOtcOrderDetailAsyncWithHttpInfo (string orderId = default(string), string merchantOrderId = default(string), int? orderType = default(int?))
         {
-            // verify the required parameter 'orderId' is set
-            if (orderId == null)
-                throw new ApiException(400, "Missing required parameter 'orderId' when calling OTCApi->GetOtcOrderDetail");
-
 
             RequestOptions localVarRequestOptions = new RequestOptions();
 
@@ -3401,7 +4669,18 @@ namespace Io.Gate.GateApi.Api
             foreach (var _accept in _accepts)
                 localVarRequestOptions.HeaderParameters.Add("Accept", _accept);
 
-            localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "order_id", orderId));
+            if (orderId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "order_id", orderId));
+            }
+            if (merchantOrderId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "merchant_order_id", merchantOrderId));
+            }
+            if (orderType != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "order_type", orderType));
+            }
 
             // authentication (apiv4) required
             localVarRequestOptions.RequireApiV4Auth = true;

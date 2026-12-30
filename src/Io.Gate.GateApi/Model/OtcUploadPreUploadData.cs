@@ -38,7 +38,7 @@ namespace Io.Gate.GateApi.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="OtcUploadPreUploadData" /> class.
         /// </summary>
-        /// <param name="fileKey">Base64 temporary object path; pass back **unchanged** on business submit—do not decode (required).</param>
+        /// <param name="fileKey">Base64 file path. Pass it unchanged for payment receipts. Decode once for the key in bank_materials and relationship_proof. (required).</param>
         /// <param name="url">S3 direct upload URL (required).</param>
         /// <param name="fields">fields (required).</param>
         /// <param name="expiresIn">Policy validity period in seconds; currently 5400 (90 minutes); aligns with &#x60;expiration&#x60; in &#x60;fields.Policy&#x60;; call this endpoint again after expiry (required).</param>
@@ -54,9 +54,9 @@ namespace Io.Gate.GateApi.Model
         }
 
         /// <summary>
-        /// Base64 temporary object path; pass back **unchanged** on business submit—do not decode
+        /// Base64 file path. Pass it unchanged for payment receipts. Decode once for the key in bank_materials and relationship_proof.
         /// </summary>
-        /// <value>Base64 temporary object path; pass back **unchanged** on business submit—do not decode</value>
+        /// <value>Base64 file path. Pass it unchanged for payment receipts. Decode once for the key in bank_materials and relationship_proof.</value>
         [DataMember(Name="file_key")]
         
         public string FileKey { get; set; }

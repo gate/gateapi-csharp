@@ -74,27 +74,6 @@ namespace Io.Gate.GateApi.Api
         /// <returns>ApiResponse of List&lt;AccountBookResponse&gt;</returns>
         ApiResponse<List<AccountBookResponse>> ListAlphaAccountBookWithHttpInfo (long from, long? to = default(long?), int? page = default(int?), int? limit = default(int?));
         /// <summary>
-        /// Alpha Quote API
-        /// </summary>
-        /// <remarks>
-        /// The quote_id returned by the price inquiry interface is valid for one minute; an order must be placed within this minute. If it times out, a new price inquiry is required. Rate-limited at 10 requests per second per user.
-        /// </remarks>
-        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="quoteRequest"></param>
-        /// <returns>QuoteResponse</returns>
-        QuoteResponse QuoteAlphaOrder (QuoteRequest quoteRequest);
-
-        /// <summary>
-        /// Alpha Quote API
-        /// </summary>
-        /// <remarks>
-        /// The quote_id returned by the price inquiry interface is valid for one minute; an order must be placed within this minute. If it times out, a new price inquiry is required. Rate-limited at 10 requests per second per user.
-        /// </remarks>
-        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="quoteRequest"></param>
-        /// <returns>ApiResponse of QuoteResponse</returns>
-        ApiResponse<QuoteResponse> QuoteAlphaOrderWithHttpInfo (QuoteRequest quoteRequest);
-        /// <summary>
         /// Alpha Order List API
         /// </summary>
         /// <remarks>
@@ -127,27 +106,6 @@ namespace Io.Gate.GateApi.Api
         /// <param name="page">Page number (optional, default to 1)</param>
         /// <returns>ApiResponse of List&lt;OrderResponse&gt;</returns>
         ApiResponse<List<OrderResponse>> ListAlphaOrderWithHttpInfo (string currency = default(string), string side = default(string), int? status = default(int?), long? from = default(long?), long? to = default(long?), int? limit = default(int?), int? page = default(int?));
-        /// <summary>
-        /// Alpha Order API
-        /// </summary>
-        /// <remarks>
-        /// Order placement interface, rate-limited at 5 requests per second per user.
-        /// </remarks>
-        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="placeOrderRequest"></param>
-        /// <returns>PlaceOrderResponse</returns>
-        PlaceOrderResponse PlaceAlphaOrder (PlaceOrderRequest placeOrderRequest);
-
-        /// <summary>
-        /// Alpha Order API
-        /// </summary>
-        /// <remarks>
-        /// Order placement interface, rate-limited at 5 requests per second per user.
-        /// </remarks>
-        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="placeOrderRequest"></param>
-        /// <returns>ApiResponse of PlaceOrderResponse</returns>
-        ApiResponse<PlaceOrderResponse> PlaceAlphaOrderWithHttpInfo (PlaceOrderRequest placeOrderRequest);
         /// <summary>
         /// Alpha Single Order Query API
         /// </summary>
@@ -302,27 +260,6 @@ namespace Io.Gate.GateApi.Api
         /// <returns>Task of ApiResponse (List&lt;AccountBookResponse&gt;)</returns>
         Task<ApiResponse<List<AccountBookResponse>>> ListAlphaAccountBookAsyncWithHttpInfo (long from, long? to = default(long?), int? page = default(int?), int? limit = default(int?));
         /// <summary>
-        /// Alpha Quote API
-        /// </summary>
-        /// <remarks>
-        /// The quote_id returned by the price inquiry interface is valid for one minute; an order must be placed within this minute. If it times out, a new price inquiry is required. Rate-limited at 10 requests per second per user.
-        /// </remarks>
-        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="quoteRequest"></param>
-        /// <returns>Task of QuoteResponse</returns>
-        Task<QuoteResponse> QuoteAlphaOrderAsync (QuoteRequest quoteRequest);
-
-        /// <summary>
-        /// Alpha Quote API
-        /// </summary>
-        /// <remarks>
-        /// The quote_id returned by the price inquiry interface is valid for one minute; an order must be placed within this minute. If it times out, a new price inquiry is required. Rate-limited at 10 requests per second per user.
-        /// </remarks>
-        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="quoteRequest"></param>
-        /// <returns>Task of ApiResponse (QuoteResponse)</returns>
-        Task<ApiResponse<QuoteResponse>> QuoteAlphaOrderAsyncWithHttpInfo (QuoteRequest quoteRequest);
-        /// <summary>
         /// Alpha Order List API
         /// </summary>
         /// <remarks>
@@ -355,27 +292,6 @@ namespace Io.Gate.GateApi.Api
         /// <param name="page">Page number (optional, default to 1)</param>
         /// <returns>Task of ApiResponse (List&lt;OrderResponse&gt;)</returns>
         Task<ApiResponse<List<OrderResponse>>> ListAlphaOrderAsyncWithHttpInfo (string currency = default(string), string side = default(string), int? status = default(int?), long? from = default(long?), long? to = default(long?), int? limit = default(int?), int? page = default(int?));
-        /// <summary>
-        /// Alpha Order API
-        /// </summary>
-        /// <remarks>
-        /// Order placement interface, rate-limited at 5 requests per second per user.
-        /// </remarks>
-        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="placeOrderRequest"></param>
-        /// <returns>Task of PlaceOrderResponse</returns>
-        Task<PlaceOrderResponse> PlaceAlphaOrderAsync (PlaceOrderRequest placeOrderRequest);
-
-        /// <summary>
-        /// Alpha Order API
-        /// </summary>
-        /// <remarks>
-        /// Order placement interface, rate-limited at 5 requests per second per user.
-        /// </remarks>
-        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="placeOrderRequest"></param>
-        /// <returns>Task of ApiResponse (PlaceOrderResponse)</returns>
-        Task<ApiResponse<PlaceOrderResponse>> PlaceAlphaOrderAsyncWithHttpInfo (PlaceOrderRequest placeOrderRequest);
         /// <summary>
         /// Alpha Single Order Query API
         /// </summary>
@@ -843,125 +759,6 @@ namespace Io.Gate.GateApi.Api
         }
 
         /// <summary>
-        /// Alpha Quote API The quote_id returned by the price inquiry interface is valid for one minute; an order must be placed within this minute. If it times out, a new price inquiry is required. Rate-limited at 10 requests per second per user.
-        /// </summary>
-        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="quoteRequest"></param>
-        /// <returns>QuoteResponse</returns>
-        public QuoteResponse QuoteAlphaOrder (QuoteRequest quoteRequest)
-        {
-             ApiResponse<QuoteResponse> localVarResponse = QuoteAlphaOrderWithHttpInfo(quoteRequest);
-             return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Alpha Quote API The quote_id returned by the price inquiry interface is valid for one minute; an order must be placed within this minute. If it times out, a new price inquiry is required. Rate-limited at 10 requests per second per user.
-        /// </summary>
-        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="quoteRequest"></param>
-        /// <returns>ApiResponse of QuoteResponse</returns>
-        public ApiResponse<QuoteResponse> QuoteAlphaOrderWithHttpInfo (QuoteRequest quoteRequest)
-        {
-            // verify the required parameter 'quoteRequest' is set
-            if (quoteRequest == null)
-                throw new ApiException(400, "Missing required parameter 'quoteRequest' when calling AlphaApi->QuoteAlphaOrder");
-
-            RequestOptions localVarRequestOptions = new RequestOptions();
-
-            string[] _contentTypes = {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = {
-                "application/json"
-            };
-
-            var localVarContentType = ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = quoteRequest;
-
-            // authentication (apiv4) required
-            localVarRequestOptions.RequireApiV4Auth = true;
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Post<QuoteResponse>("/alpha/quote", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("QuoteAlphaOrder", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Alpha Quote API The quote_id returned by the price inquiry interface is valid for one minute; an order must be placed within this minute. If it times out, a new price inquiry is required. Rate-limited at 10 requests per second per user.
-        /// </summary>
-        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="quoteRequest"></param>
-        /// <returns>Task of QuoteResponse</returns>
-        public async Task<QuoteResponse> QuoteAlphaOrderAsync (QuoteRequest quoteRequest)
-        {
-             Io.Gate.GateApi.Client.ApiResponse<QuoteResponse> localVarResponse = await QuoteAlphaOrderAsyncWithHttpInfo(quoteRequest);
-             return localVarResponse.Data;
-
-        }
-
-        /// <summary>
-        /// Alpha Quote API The quote_id returned by the price inquiry interface is valid for one minute; an order must be placed within this minute. If it times out, a new price inquiry is required. Rate-limited at 10 requests per second per user.
-        /// </summary>
-        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="quoteRequest"></param>
-        /// <returns>Task of ApiResponse (QuoteResponse)</returns>
-        public async Task<ApiResponse<QuoteResponse>> QuoteAlphaOrderAsyncWithHttpInfo (QuoteRequest quoteRequest)
-        {
-            // verify the required parameter 'quoteRequest' is set
-            if (quoteRequest == null)
-                throw new ApiException(400, "Missing required parameter 'quoteRequest' when calling AlphaApi->QuoteAlphaOrder");
-
-
-            RequestOptions localVarRequestOptions = new RequestOptions();
-
-            String[] _contentTypes = new String[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            String[] _accepts = new String[] {
-                "application/json"
-            };
-
-            foreach (var _contentType in _contentTypes)
-                localVarRequestOptions.HeaderParameters.Add("Content-Type", _contentType);
-
-            foreach (var _accept in _accepts)
-                localVarRequestOptions.HeaderParameters.Add("Accept", _accept);
-
-            localVarRequestOptions.Data = quoteRequest;
-
-            // authentication (apiv4) required
-            localVarRequestOptions.RequireApiV4Auth = true;
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.PostAsync<QuoteResponse>("/alpha/quote", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("QuoteAlphaOrder", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
         /// Alpha Order List API 
         /// </summary>
         /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
@@ -1142,125 +939,6 @@ namespace Io.Gate.GateApi.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ListAlphaOrder", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Alpha Order API Order placement interface, rate-limited at 5 requests per second per user.
-        /// </summary>
-        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="placeOrderRequest"></param>
-        /// <returns>PlaceOrderResponse</returns>
-        public PlaceOrderResponse PlaceAlphaOrder (PlaceOrderRequest placeOrderRequest)
-        {
-             ApiResponse<PlaceOrderResponse> localVarResponse = PlaceAlphaOrderWithHttpInfo(placeOrderRequest);
-             return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Alpha Order API Order placement interface, rate-limited at 5 requests per second per user.
-        /// </summary>
-        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="placeOrderRequest"></param>
-        /// <returns>ApiResponse of PlaceOrderResponse</returns>
-        public ApiResponse<PlaceOrderResponse> PlaceAlphaOrderWithHttpInfo (PlaceOrderRequest placeOrderRequest)
-        {
-            // verify the required parameter 'placeOrderRequest' is set
-            if (placeOrderRequest == null)
-                throw new ApiException(400, "Missing required parameter 'placeOrderRequest' when calling AlphaApi->PlaceAlphaOrder");
-
-            RequestOptions localVarRequestOptions = new RequestOptions();
-
-            string[] _contentTypes = {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = {
-                "application/json"
-            };
-
-            var localVarContentType = ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = placeOrderRequest;
-
-            // authentication (apiv4) required
-            localVarRequestOptions.RequireApiV4Auth = true;
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Post<PlaceOrderResponse>("/alpha/orders", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("PlaceAlphaOrder", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Alpha Order API Order placement interface, rate-limited at 5 requests per second per user.
-        /// </summary>
-        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="placeOrderRequest"></param>
-        /// <returns>Task of PlaceOrderResponse</returns>
-        public async Task<PlaceOrderResponse> PlaceAlphaOrderAsync (PlaceOrderRequest placeOrderRequest)
-        {
-             Io.Gate.GateApi.Client.ApiResponse<PlaceOrderResponse> localVarResponse = await PlaceAlphaOrderAsyncWithHttpInfo(placeOrderRequest);
-             return localVarResponse.Data;
-
-        }
-
-        /// <summary>
-        /// Alpha Order API Order placement interface, rate-limited at 5 requests per second per user.
-        /// </summary>
-        /// <exception cref="Io.Gate.GateApi.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="placeOrderRequest"></param>
-        /// <returns>Task of ApiResponse (PlaceOrderResponse)</returns>
-        public async Task<ApiResponse<PlaceOrderResponse>> PlaceAlphaOrderAsyncWithHttpInfo (PlaceOrderRequest placeOrderRequest)
-        {
-            // verify the required parameter 'placeOrderRequest' is set
-            if (placeOrderRequest == null)
-                throw new ApiException(400, "Missing required parameter 'placeOrderRequest' when calling AlphaApi->PlaceAlphaOrder");
-
-
-            RequestOptions localVarRequestOptions = new RequestOptions();
-
-            String[] _contentTypes = new String[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            String[] _accepts = new String[] {
-                "application/json"
-            };
-
-            foreach (var _contentType in _contentTypes)
-                localVarRequestOptions.HeaderParameters.Add("Content-Type", _contentType);
-
-            foreach (var _accept in _accepts)
-                localVarRequestOptions.HeaderParameters.Add("Accept", _accept);
-
-            localVarRequestOptions.Data = placeOrderRequest;
-
-            // authentication (apiv4) required
-            localVarRequestOptions.RequireApiV4Auth = true;
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.PostAsync<PlaceOrderResponse>("/alpha/orders", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("PlaceAlphaOrder", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

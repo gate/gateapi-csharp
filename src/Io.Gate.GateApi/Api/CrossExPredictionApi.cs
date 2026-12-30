@@ -747,6 +747,8 @@ namespace Io.Gate.GateApi.Api
                 localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "symbols", symbols));
             }
 
+            // authentication (apiv4) required
+            localVarRequestOptions.RequireApiV4Auth = true;
 
             // make the HTTP request
             var localVarResponse = this.Client.Get<List<CrossexPredictionSymbolInfo>>("/crossex/prediction/rule/symbols", localVarRequestOptions, this.Configuration);
@@ -803,6 +805,8 @@ namespace Io.Gate.GateApi.Api
                 localVarRequestOptions.QueryParameters.Add(ClientUtils.ParameterToMultiMap("", "symbols", symbols));
             }
 
+            // authentication (apiv4) required
+            localVarRequestOptions.RequireApiV4Auth = true;
 
             // make the HTTP request
 

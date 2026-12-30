@@ -25,42 +25,37 @@ using OpenAPIDateConverter = Io.Gate.GateApi.Client.OpenAPIDateConverter;
 namespace Io.Gate.GateApi.Model
 {
     /// <summary>
-    /// OtcBankCreateResponseData
+    /// OtcBankMaterialReuse
     /// </summary>
     [DataContract]
-    public partial class OtcBankCreateResponseData :  IEquatable<OtcBankCreateResponseData>, IValidatableObject
+    public partial class OtcBankMaterialReuse :  IEquatable<OtcBankMaterialReuse>, IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="OtcBankCreateResponseData" /> class.
+        /// Initializes a new instance of the <see cref="OtcBankMaterialReuse" /> class.
         /// </summary>
-        [JsonConstructorAttribute]
-        protected OtcBankCreateResponseData() { }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="OtcBankCreateResponseData" /> class.
-        /// </summary>
-        /// <param name="bankId">Bank card primary key in otc_rds. (required).</param>
-        /// <param name="status">Review status (e.g., pending review). (required).</param>
-        public OtcBankCreateResponseData(int bankId = default(int), int status = default(int))
+        /// <param name="available">Approved documents meeting current requirements can be reused for the same user, entity and company account name. Channel review still applies..</param>
+        /// <param name="sourceBankId">Source bank ID; null when no source is available..</param>
+        public OtcBankMaterialReuse(bool available = default(bool), string sourceBankId = default(string))
         {
-            this.BankId = bankId;
-            this.Status = status;
+            this.Available = available;
+            this.SourceBankId = sourceBankId;
         }
 
         /// <summary>
-        /// Bank card primary key in otc_rds.
+        /// Approved documents meeting current requirements can be reused for the same user, entity and company account name. Channel review still applies.
         /// </summary>
-        /// <value>Bank card primary key in otc_rds.</value>
-        [DataMember(Name="bank_id")]
+        /// <value>Approved documents meeting current requirements can be reused for the same user, entity and company account name. Channel review still applies.</value>
+        [DataMember(Name="available")]
         
-        public int BankId { get; set; }
+        public bool Available { get; set; }
 
         /// <summary>
-        /// Review status (e.g., pending review).
+        /// Source bank ID; null when no source is available.
         /// </summary>
-        /// <value>Review status (e.g., pending review).</value>
-        [DataMember(Name="status")]
+        /// <value>Source bank ID; null when no source is available.</value>
+        [DataMember(Name="source_bank_id")]
         
-        public int Status { get; set; }
+        public string SourceBankId { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -69,9 +64,9 @@ namespace Io.Gate.GateApi.Model
         public override string ToString()
         {
             var sb = new StringBuilder();
-            sb.Append("class OtcBankCreateResponseData {\n");
-            sb.Append("  BankId: ").Append(BankId).Append("\n");
-            sb.Append("  Status: ").Append(Status).Append("\n");
+            sb.Append("class OtcBankMaterialReuse {\n");
+            sb.Append("  Available: ").Append(Available).Append("\n");
+            sb.Append("  SourceBankId: ").Append(SourceBankId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -92,27 +87,28 @@ namespace Io.Gate.GateApi.Model
         /// <returns>Boolean</returns>
         public override bool Equals(object input)
         {
-            return this.Equals(input as OtcBankCreateResponseData);
+            return this.Equals(input as OtcBankMaterialReuse);
         }
 
         /// <summary>
-        /// Returns true if OtcBankCreateResponseData instances are equal
+        /// Returns true if OtcBankMaterialReuse instances are equal
         /// </summary>
-        /// <param name="input">Instance of OtcBankCreateResponseData to be compared</param>
+        /// <param name="input">Instance of OtcBankMaterialReuse to be compared</param>
         /// <returns>Boolean</returns>
-        public bool Equals(OtcBankCreateResponseData input)
+        public bool Equals(OtcBankMaterialReuse input)
         {
             if (input == null)
                 return false;
 
             return 
                 (
-                    this.BankId == input.BankId ||
-                    this.BankId.Equals(input.BankId)
+                    this.Available == input.Available ||
+                    this.Available.Equals(input.Available)
                 ) && 
                 (
-                    this.Status == input.Status ||
-                    this.Status.Equals(input.Status)
+                    this.SourceBankId == input.SourceBankId ||
+                    (this.SourceBankId != null &&
+                    this.SourceBankId.Equals(input.SourceBankId))
                 );
         }
 
@@ -125,8 +121,9 @@ namespace Io.Gate.GateApi.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-                hashCode = hashCode * 59 + this.BankId.GetHashCode();
-                hashCode = hashCode * 59 + this.Status.GetHashCode();
+                hashCode = hashCode * 59 + this.Available.GetHashCode();
+                if (this.SourceBankId != null)
+                    hashCode = hashCode * 59 + this.SourceBankId.GetHashCode();
                 return hashCode;
             }
         }
@@ -138,6 +135,13 @@ namespace Io.Gate.GateApi.Model
         /// <returns>Validation Result</returns>
         IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // SourceBankId (string) pattern
+            Regex regexSourceBankId = new Regex(@"^[1-9][0-9]*$", RegexOptions.CultureInvariant);
+            if (false == regexSourceBankId.Match(this.SourceBankId).Success)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for SourceBankId, must match a pattern of " + regexSourceBankId, new [] { "SourceBankId" });
+            }
+
             yield break;
         }
     }

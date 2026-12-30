@@ -45,7 +45,8 @@ namespace Io.Gate.GateApi.Model
         /// <param name="side">The side returned by the quote endpoint (used for order validation). For backward compatibility, &#x60;PAY&#x60;/&#x60;GET&#x60; are accepted; new integrations should use the value returned by the quote response. (required).</param>
         /// <param name="promotionCode">Promotion code (optional).</param>
         /// <param name="quoteToken">Parameter returned by the quote API (required).</param>
-        public OtcStableCoinOrderRequest(string payCoin = default(string), string getCoin = default(string), string payAmount = default(string), string getAmount = default(string), string side = default(string), string promotionCode = default(string), string quoteToken = default(string))
+        /// <param name="merchantOrderId">Optional case-sensitive merchant order ID of 1 to 64 letters (A-Z or a-z), digits, periods, underscores or hyphens. A user cannot reuse an ID for a new order in the same category..</param>
+        public OtcStableCoinOrderRequest(string payCoin = default(string), string getCoin = default(string), string payAmount = default(string), string getAmount = default(string), string side = default(string), string promotionCode = default(string), string quoteToken = default(string), string merchantOrderId = default(string))
         {
             // to ensure "payCoin" is required (not null)
             this.PayCoin = payCoin ?? throw new ArgumentNullException("payCoin", "payCoin is a required property for OtcStableCoinOrderRequest and cannot be null");
@@ -60,6 +61,7 @@ namespace Io.Gate.GateApi.Model
             // to ensure "quoteToken" is required (not null)
             this.QuoteToken = quoteToken ?? throw new ArgumentNullException("quoteToken", "quoteToken is a required property for OtcStableCoinOrderRequest and cannot be null");
             this.PromotionCode = promotionCode;
+            this.MerchantOrderId = merchantOrderId;
         }
 
         /// <summary>
@@ -119,6 +121,14 @@ namespace Io.Gate.GateApi.Model
         public string QuoteToken { get; set; }
 
         /// <summary>
+        /// Optional case-sensitive merchant order ID of 1 to 64 letters (A-Z or a-z), digits, periods, underscores or hyphens. A user cannot reuse an ID for a new order in the same category.
+        /// </summary>
+        /// <value>Optional case-sensitive merchant order ID of 1 to 64 letters (A-Z or a-z), digits, periods, underscores or hyphens. A user cannot reuse an ID for a new order in the same category.</value>
+        [DataMember(Name="merchant_order_id")]
+        
+        public string MerchantOrderId { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -133,6 +143,7 @@ namespace Io.Gate.GateApi.Model
             sb.Append("  Side: ").Append(Side).Append("\n");
             sb.Append("  PromotionCode: ").Append(PromotionCode).Append("\n");
             sb.Append("  QuoteToken: ").Append(QuoteToken).Append("\n");
+            sb.Append("  MerchantOrderId: ").Append(MerchantOrderId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -201,6 +212,11 @@ namespace Io.Gate.GateApi.Model
                     this.QuoteToken == input.QuoteToken ||
                     (this.QuoteToken != null &&
                     this.QuoteToken.Equals(input.QuoteToken))
+                ) && 
+                (
+                    this.MerchantOrderId == input.MerchantOrderId ||
+                    (this.MerchantOrderId != null &&
+                    this.MerchantOrderId.Equals(input.MerchantOrderId))
                 );
         }
 
@@ -227,6 +243,8 @@ namespace Io.Gate.GateApi.Model
                     hashCode = hashCode * 59 + this.PromotionCode.GetHashCode();
                 if (this.QuoteToken != null)
                     hashCode = hashCode * 59 + this.QuoteToken.GetHashCode();
+                if (this.MerchantOrderId != null)
+                    hashCode = hashCode * 59 + this.MerchantOrderId.GetHashCode();
                 return hashCode;
             }
         }
@@ -238,6 +256,25 @@ namespace Io.Gate.GateApi.Model
         /// <returns>Validation Result</returns>
         IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // MerchantOrderId (string) maxLength
+            if(this.MerchantOrderId != null && this.MerchantOrderId.Length > 64)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MerchantOrderId, length must be less than 64.", new [] { "MerchantOrderId" });
+            }
+
+            // MerchantOrderId (string) minLength
+            if(this.MerchantOrderId != null && this.MerchantOrderId.Length < 1)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MerchantOrderId, length must be greater than 1.", new [] { "MerchantOrderId" });
+            }
+
+            // MerchantOrderId (string) pattern
+            Regex regexMerchantOrderId = new Regex(@"^[A-Za-z0-9._-]+$", RegexOptions.CultureInvariant);
+            if (false == regexMerchantOrderId.Match(this.MerchantOrderId).Success)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MerchantOrderId, must match a pattern of " + regexMerchantOrderId, new [] { "MerchantOrderId" });
+            }
+
             yield break;
         }
     }

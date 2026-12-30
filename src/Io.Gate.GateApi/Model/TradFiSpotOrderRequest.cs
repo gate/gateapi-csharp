@@ -155,7 +155,7 @@ namespace Io.Gate.GateApi.Model
         /// <param name="tradingSession">Trading session. Limit orders support only all, while market orders support only regular. (required).</param>
         /// <param name="timeInForce">Time in force. - day: Day order. (required).</param>
         /// <param name="price">Order price, used for limit orders.</param>
-        /// <param name="clientOrderId">Client-defined order ID.</param>
+        /// <param name="clientOrderId">Client-defined order ID. Maximum length: 30 characters..</param>
         public TradFiSpotOrderRequest(string volume = default(string), string symbol = default(string), SideEnum side = default(SideEnum), PriceTypeEnum priceType = default(PriceTypeEnum), TradingSessionEnum tradingSession = default(TradingSessionEnum), TimeInForceEnum timeInForce = default(TimeInForceEnum), string price = default(string), string clientOrderId = default(string))
         {
             // to ensure "volume" is required (not null)
@@ -195,9 +195,9 @@ namespace Io.Gate.GateApi.Model
         public string Price { get; set; }
 
         /// <summary>
-        /// Client-defined order ID
+        /// Client-defined order ID. Maximum length: 30 characters.
         /// </summary>
-        /// <value>Client-defined order ID</value>
+        /// <value>Client-defined order ID. Maximum length: 30 characters.</value>
         [DataMember(Name="client_order_id")]
         
         public string ClientOrderId { get; set; }
@@ -322,6 +322,12 @@ namespace Io.Gate.GateApi.Model
         /// <returns>Validation Result</returns>
         IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // ClientOrderId (string) maxLength
+            if(this.ClientOrderId != null && this.ClientOrderId.Length > 30)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ClientOrderId, length must be less than 30.", new [] { "ClientOrderId" });
+            }
+
             yield break;
         }
     }

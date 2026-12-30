@@ -25,15 +25,41 @@ using OpenAPIDateConverter = Io.Gate.GateApi.Client.OpenAPIDateConverter;
 namespace Io.Gate.GateApi.Model
 {
     /// <summary>
-    /// Inner create-bank-card &#x60;multipart/form-data&#x60;. Account-opening proof file (choose one):  - **Pre-upload**: &#x60;documentation_file_key&#x60; + &#x60;file_type&#x60; (call &#x60;POST /otc/upload/pre_upload&#x60; first, &#x60;scene&#x3D;bank&#x60;); - **Multipart direct upload**: &#x60;documentation_file&#x60; file field.
+    /// Form request for adding a bank account. In the compliance flow, send bank_materials as a serialized JSON object in a single form field. When submitting proof of account opening in the legacy flow, upload documentation_file directly or submit both documentation_file_key and file_type from the pre-upload flow. API bank creation is exempt from address-proof and liveness checks.
     /// </summary>
     [DataContract]
     public partial class OtcBankCreateMultipartRequest :  IEquatable<OtcBankCreateMultipartRequest>, IValidatableObject
     {
         /// <summary>
+        /// 2&#x3D;categorized material schema.
+        /// </summary>
+        /// <value>2&#x3D;categorized material schema.</value>
+        
+        public enum MaterialSchemaVersionEnum
+        {
+            /// <summary>
+            /// Enum value NUMBER_2
+            /// </summary>
+            NUMBER_2 = 2
+
+        }
+
+        /// <summary>
+        /// 2&#x3D;categorized material schema.
+        /// </summary>
+        /// <value>2&#x3D;categorized material schema.</value>
+        [DataMember(Name="material_schema_version")]
+        
+        public MaterialSchemaVersionEnum? MaterialSchemaVersion { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="OtcBankCreateMultipartRequest" /> class.
         /// </summary>
-        /// <param name="bankAccountName">bankAccountName (required).</param>
+        [JsonConstructorAttribute]
+        protected OtcBankCreateMultipartRequest() { }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="OtcBankCreateMultipartRequest" /> class.
+        /// </summary>
+        /// <param name="bankAccountName">Bank account holder name in plain UTF-8. (required).</param>
         /// <param name="bankName">bankName (required).</param>
         /// <param name="bankCountry">bankCountry (required).</param>
         /// <param name="bankAddress">bankAddress (required).</param>
@@ -45,7 +71,14 @@ namespace Io.Gate.GateApi.Model
         /// <param name="documentationFile">Multipart direct upload; mutually exclusive with documentation_file_key.</param>
         /// <param name="documentationFileKey">Pre-upload mode; file_key returned by pre_upload (plaintext or base64 accepted).</param>
         /// <param name="fileType">Required when using documentation_file_key; plaintext MIME or its base64.</param>
-        public OtcBankCreateMultipartRequest(string bankAccountName = default(string), string bankName = default(string), string bankCountry = default(string), string bankAddress = default(string), string iban = default(string), string swift = default(string), string remittanceLineNumber = default(string), string agentBankName = default(string), string agentBankSwift = default(string), string documentationFile = default(string), string documentationFileKey = default(string), string fileType = default(string))
+        /// <param name="requestId">Action idempotency key. The same key and payload replay the original result; a changed payload conflicts..</param>
+        /// <param name="materialSchemaVersion">2&#x3D;categorized material schema..</param>
+        /// <param name="bankMaterials">JSON object text containing categorized key/file_type references. An empty object does not clear all categories..</param>
+        /// <param name="bindingReason">Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason..</param>
+        /// <param name="withdrawalRelationship">Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship..</param>
+        /// <param name="agreementVersion">Send agreement.version only when requires_confirmation&#x3D;true..</param>
+        /// <param name="agreementAccepted">Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field..</param>
+        public OtcBankCreateMultipartRequest(string bankAccountName = default(string), string bankName = default(string), string bankCountry = default(string), string bankAddress = default(string), string iban = default(string), string swift = default(string), string remittanceLineNumber = default(string), string agentBankName = default(string), string agentBankSwift = default(string), string documentationFile = default(string), string documentationFileKey = default(string), string fileType = default(string), string requestId = default(string), MaterialSchemaVersionEnum? materialSchemaVersion = default(MaterialSchemaVersionEnum?), string bankMaterials = default(string), string bindingReason = default(string), string withdrawalRelationship = default(string), string agreementVersion = default(string), bool agreementAccepted = default(bool))
         {
             // to ensure "bankAccountName" is required (not null)
             this.BankAccountName = bankAccountName ?? throw new ArgumentNullException("bankAccountName", "bankAccountName is a required property for OtcBankCreateMultipartRequest and cannot be null");
@@ -65,11 +98,19 @@ namespace Io.Gate.GateApi.Model
             this.DocumentationFile = documentationFile;
             this.DocumentationFileKey = documentationFileKey;
             this.FileType = fileType;
+            this.RequestId = requestId;
+            this.MaterialSchemaVersion = materialSchemaVersion;
+            this.BankMaterials = bankMaterials;
+            this.BindingReason = bindingReason;
+            this.WithdrawalRelationship = withdrawalRelationship;
+            this.AgreementVersion = agreementVersion;
+            this.AgreementAccepted = agreementAccepted;
         }
 
         /// <summary>
-        /// Gets or Sets BankAccountName
+        /// Bank account holder name in plain UTF-8.
         /// </summary>
+        /// <value>Bank account holder name in plain UTF-8.</value>
         [DataMember(Name="bank_account_name")]
         
         public string BankAccountName { get; set; }
@@ -155,6 +196,54 @@ namespace Io.Gate.GateApi.Model
         public string FileType { get; set; }
 
         /// <summary>
+        /// Action idempotency key. The same key and payload replay the original result; a changed payload conflicts.
+        /// </summary>
+        /// <value>Action idempotency key. The same key and payload replay the original result; a changed payload conflicts.</value>
+        [DataMember(Name="request_id")]
+        
+        public string RequestId { get; set; }
+
+        /// <summary>
+        /// JSON object text containing categorized key/file_type references. An empty object does not clear all categories.
+        /// </summary>
+        /// <value>JSON object text containing categorized key/file_type references. An empty object does not clear all categories.</value>
+        [DataMember(Name="bank_materials")]
+        
+        public string BankMaterials { get; set; }
+
+        /// <summary>
+        /// Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason.
+        /// </summary>
+        /// <value>Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason.</value>
+        [DataMember(Name="binding_reason")]
+        
+        public string BindingReason { get; set; }
+
+        /// <summary>
+        /// Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship.
+        /// </summary>
+        /// <value>Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship.</value>
+        [DataMember(Name="withdrawal_relationship")]
+        
+        public string WithdrawalRelationship { get; set; }
+
+        /// <summary>
+        /// Send agreement.version only when requires_confirmation&#x3D;true.
+        /// </summary>
+        /// <value>Send agreement.version only when requires_confirmation&#x3D;true.</value>
+        [DataMember(Name="agreement_version")]
+        
+        public string AgreementVersion { get; set; }
+
+        /// <summary>
+        /// Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field.
+        /// </summary>
+        /// <value>Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field.</value>
+        [DataMember(Name="agreement_accepted")]
+        
+        public bool AgreementAccepted { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -174,6 +263,13 @@ namespace Io.Gate.GateApi.Model
             sb.Append("  DocumentationFile: ").Append(DocumentationFile).Append("\n");
             sb.Append("  DocumentationFileKey: ").Append(DocumentationFileKey).Append("\n");
             sb.Append("  FileType: ").Append(FileType).Append("\n");
+            sb.Append("  RequestId: ").Append(RequestId).Append("\n");
+            sb.Append("  MaterialSchemaVersion: ").Append(MaterialSchemaVersion).Append("\n");
+            sb.Append("  BankMaterials: ").Append(BankMaterials).Append("\n");
+            sb.Append("  BindingReason: ").Append(BindingReason).Append("\n");
+            sb.Append("  WithdrawalRelationship: ").Append(WithdrawalRelationship).Append("\n");
+            sb.Append("  AgreementVersion: ").Append(AgreementVersion).Append("\n");
+            sb.Append("  AgreementAccepted: ").Append(AgreementAccepted).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -267,6 +363,39 @@ namespace Io.Gate.GateApi.Model
                     this.FileType == input.FileType ||
                     (this.FileType != null &&
                     this.FileType.Equals(input.FileType))
+                ) && 
+                (
+                    this.RequestId == input.RequestId ||
+                    (this.RequestId != null &&
+                    this.RequestId.Equals(input.RequestId))
+                ) && 
+                (
+                    this.MaterialSchemaVersion == input.MaterialSchemaVersion ||
+                    this.MaterialSchemaVersion.Equals(input.MaterialSchemaVersion)
+                ) && 
+                (
+                    this.BankMaterials == input.BankMaterials ||
+                    (this.BankMaterials != null &&
+                    this.BankMaterials.Equals(input.BankMaterials))
+                ) && 
+                (
+                    this.BindingReason == input.BindingReason ||
+                    (this.BindingReason != null &&
+                    this.BindingReason.Equals(input.BindingReason))
+                ) && 
+                (
+                    this.WithdrawalRelationship == input.WithdrawalRelationship ||
+                    (this.WithdrawalRelationship != null &&
+                    this.WithdrawalRelationship.Equals(input.WithdrawalRelationship))
+                ) && 
+                (
+                    this.AgreementVersion == input.AgreementVersion ||
+                    (this.AgreementVersion != null &&
+                    this.AgreementVersion.Equals(input.AgreementVersion))
+                ) && 
+                (
+                    this.AgreementAccepted == input.AgreementAccepted ||
+                    this.AgreementAccepted.Equals(input.AgreementAccepted)
                 );
         }
 
@@ -303,6 +432,18 @@ namespace Io.Gate.GateApi.Model
                     hashCode = hashCode * 59 + this.DocumentationFileKey.GetHashCode();
                 if (this.FileType != null)
                     hashCode = hashCode * 59 + this.FileType.GetHashCode();
+                if (this.RequestId != null)
+                    hashCode = hashCode * 59 + this.RequestId.GetHashCode();
+                hashCode = hashCode * 59 + this.MaterialSchemaVersion.GetHashCode();
+                if (this.BankMaterials != null)
+                    hashCode = hashCode * 59 + this.BankMaterials.GetHashCode();
+                if (this.BindingReason != null)
+                    hashCode = hashCode * 59 + this.BindingReason.GetHashCode();
+                if (this.WithdrawalRelationship != null)
+                    hashCode = hashCode * 59 + this.WithdrawalRelationship.GetHashCode();
+                if (this.AgreementVersion != null)
+                    hashCode = hashCode * 59 + this.AgreementVersion.GetHashCode();
+                hashCode = hashCode * 59 + this.AgreementAccepted.GetHashCode();
                 return hashCode;
             }
         }
@@ -314,6 +455,36 @@ namespace Io.Gate.GateApi.Model
         /// <returns>Validation Result</returns>
         IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // RequestId (string) maxLength
+            if(this.RequestId != null && this.RequestId.Length > 64)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for RequestId, length must be less than 64.", new [] { "RequestId" });
+            }
+
+            // RequestId (string) minLength
+            if(this.RequestId != null && this.RequestId.Length < 1)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for RequestId, length must be greater than 1.", new [] { "RequestId" });
+            }
+
+            // BindingReason (string) maxLength
+            if(this.BindingReason != null && this.BindingReason.Length > 500)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for BindingReason, length must be less than 500.", new [] { "BindingReason" });
+            }
+
+            // WithdrawalRelationship (string) maxLength
+            if(this.WithdrawalRelationship != null && this.WithdrawalRelationship.Length > 500)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for WithdrawalRelationship, length must be less than 500.", new [] { "WithdrawalRelationship" });
+            }
+
+            // AgreementVersion (string) maxLength
+            if(this.AgreementVersion != null && this.AgreementVersion.Length > 64)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for AgreementVersion, length must be less than 64.", new [] { "AgreementVersion" });
+            }
+
             yield break;
         }
     }

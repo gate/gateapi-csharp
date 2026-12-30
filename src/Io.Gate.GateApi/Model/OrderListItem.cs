@@ -73,9 +73,9 @@ namespace Io.Gate.GateApi.Model
         
         public ExchangeEnum? Exchange { get; set; }
         /// <summary>
-        /// Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market.
+        /// Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market. - night_market: Overnight trading session.
         /// </summary>
-        /// <value>Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market.</value>
+        /// <value>Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market. - night_market: Overnight trading session.</value>
         
         [JsonConverter(typeof(StringEnumConverter))]
         
@@ -97,14 +97,20 @@ namespace Io.Gate.GateApi.Model
             /// Enum value Postmarket
             /// </summary>
             [EnumMember(Value = "post_market")]
-            Postmarket = 3
+            Postmarket = 3,
+
+            /// <summary>
+            /// Enum value Nightmarket
+            /// </summary>
+            [EnumMember(Value = "night_market")]
+            Nightmarket = 4
 
         }
 
         /// <summary>
-        /// Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market.
+        /// Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market. - night_market: Overnight trading session.
         /// </summary>
-        /// <value>Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market.</value>
+        /// <value>Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market. - night_market: Overnight trading session.</value>
         [DataMember(Name="trade_status")]
         
         public TradeStatusEnum? TradeStatus { get; set; }
@@ -275,7 +281,7 @@ namespace Io.Gate.GateApi.Model
         /// <param name="quoteCurrency">Quote currency.</param>
         /// <param name="fxRate">Quote currency to USD exchange rate.</param>
         /// <param name="symbolDesc">Symbol description.</param>
-        /// <param name="tradeStatus">Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market..</param>
+        /// <param name="tradeStatus">Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market. - night_market: Overnight trading session..</param>
         /// <param name="tradeMode">Current session trading mode. - 0: Trading disabled. - 1: Buy only. - 2: Sell only. - 4: Buy and sell supported. - 5: Trading suspended..</param>
         /// <param name="priceType">Price type (market &#x3D; market order, limit &#x3D; limit order).</param>
         /// <param name="side">Side (1&#x3D;sell, 2&#x3D;buy).</param>

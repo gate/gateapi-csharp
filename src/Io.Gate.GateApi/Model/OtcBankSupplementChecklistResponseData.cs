@@ -31,9 +31,9 @@ namespace Io.Gate.GateApi.Model
     public partial class OtcBankSupplementChecklistResponseData :  IEquatable<OtcBankSupplementChecklistResponseData>, IValidatableObject
     {
         /// <summary>
-        /// &#x60;personal&#x60; or &#x60;enterprise&#x60;, matching the supplementary document submission type; &#x60;items[].description&#x60; describes the submission requirements for each item
+        /// personal&#x3D;individual; enterprise&#x3D;enterprise.
         /// </summary>
-        /// <value>&#x60;personal&#x60; or &#x60;enterprise&#x60;, matching the supplementary document submission type; &#x60;items[].description&#x60; describes the submission requirements for each item</value>
+        /// <value>personal&#x3D;individual; enterprise&#x3D;enterprise.</value>
         
         [JsonConverter(typeof(StringEnumConverter))]
         
@@ -54,12 +54,68 @@ namespace Io.Gate.GateApi.Model
         }
 
         /// <summary>
-        /// &#x60;personal&#x60; or &#x60;enterprise&#x60;, matching the supplementary document submission type; &#x60;items[].description&#x60; describes the submission requirements for each item
+        /// personal&#x3D;individual; enterprise&#x3D;enterprise.
         /// </summary>
-        /// <value>&#x60;personal&#x60; or &#x60;enterprise&#x60;, matching the supplementary document submission type; &#x60;items[].description&#x60; describes the submission requirements for each item</value>
+        /// <value>personal&#x3D;individual; enterprise&#x3D;enterprise.</value>
         [DataMember(Name="user_type")]
         
         public UserTypeEnum UserType { get; set; }
+        /// <summary>
+        /// 0&#x3D;non-same-name; 1&#x3D;same-name; null&#x3D;no holder-name context.
+        /// </summary>
+        /// <value>0&#x3D;non-same-name; 1&#x3D;same-name; null&#x3D;no holder-name context.</value>
+        
+        public enum IsSameNameAccountEnum
+        {
+            /// <summary>
+            /// Enum value NUMBER_0
+            /// </summary>
+            NUMBER_0 = 0,
+
+            /// <summary>
+            /// Enum value NUMBER_1
+            /// </summary>
+            NUMBER_1 = 1
+
+        }
+
+        /// <summary>
+        /// 0&#x3D;non-same-name; 1&#x3D;same-name; null&#x3D;no holder-name context.
+        /// </summary>
+        /// <value>0&#x3D;non-same-name; 1&#x3D;same-name; null&#x3D;no holder-name context.</value>
+        [DataMember(Name="is_same_name_account")]
+        
+        public IsSameNameAccountEnum? IsSameNameAccount { get; set; }
+        /// <summary>
+        /// material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically.
+        /// </summary>
+        /// <value>material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically.</value>
+        
+        [JsonConverter(typeof(StringEnumConverter))]
+        
+        public enum SupplementTypeEnum
+        {
+            /// <summary>
+            /// Enum value Materialsupplement
+            /// </summary>
+            [EnumMember(Value = "material_supplement")]
+            Materialsupplement = 1,
+
+            /// <summary>
+            /// Enum value Compliancesupplement
+            /// </summary>
+            [EnumMember(Value = "compliance_supplement")]
+            Compliancesupplement = 2
+
+        }
+
+        /// <summary>
+        /// material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically.
+        /// </summary>
+        /// <value>material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically.</value>
+        [DataMember(Name="supplement_type")]
+        
+        public SupplementTypeEnum? SupplementType { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="OtcBankSupplementChecklistResponseData" /> class.
         /// </summary>
@@ -68,13 +124,49 @@ namespace Io.Gate.GateApi.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="OtcBankSupplementChecklistResponseData" /> class.
         /// </summary>
-        /// <param name="userType">&#x60;personal&#x60; or &#x60;enterprise&#x60;, matching the supplementary document submission type; &#x60;items[].description&#x60; describes the submission requirements for each item (required).</param>
+        /// <param name="userType">personal&#x3D;individual; enterprise&#x3D;enterprise. (required).</param>
         /// <param name="items">items (required).</param>
-        public OtcBankSupplementChecklistResponseData(UserTypeEnum userType = default(UserTypeEnum), List<OtcBankSupplementChecklistItem> items = default(List<OtcBankSupplementChecklistItem>))
+        /// <param name="quota">quota.</param>
+        /// <param name="isSameNameAccount">0&#x3D;non-same-name; 1&#x3D;same-name; null&#x3D;no holder-name context..</param>
+        /// <param name="materialRuleVersion">Current material-rule version. A fallback version does not establish submission readiness..</param>
+        /// <param name="skipMaterialPage">Whether document entry can be skipped. For a company account in another name, both explanations are required even when documents are reused, so this is false..</param>
+        /// <param name="materialReuse">materialReuse.</param>
+        /// <param name="agreement">agreement.</param>
+        /// <param name="readiness">readiness.</param>
+        /// <param name="pendingDependencies">Pending dependencies. items&#x3D;[] does not mean that no materials are required..</param>
+        /// <param name="kycPendingItems">Markers for new KYC dependencies; they do not change the API exemptions for address proof and liveness..</param>
+        /// <param name="bank">bank.</param>
+        /// <param name="errorKey">Business error identifier..</param>
+        /// <param name="messageKey">Translation key..</param>
+        /// <param name="messageParams">messageParams.</param>
+        /// <param name="limit">Effective limit..</param>
+        /// <param name="addBankPermission">addBankPermission.</param>
+        /// <param name="errors">Mapping from field paths to errors, such as bank_materials.bank_statement.0.key..</param>
+        /// <param name="currentBankId">Bank ID as a decimal string..</param>
+        /// <param name="supplementType">material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically..</param>
+        public OtcBankSupplementChecklistResponseData(UserTypeEnum userType = default(UserTypeEnum), List<OtcBankSupplementChecklistItem> items = default(List<OtcBankSupplementChecklistItem>), OtcBankQuota quota = default(OtcBankQuota), IsSameNameAccountEnum? isSameNameAccount = default(IsSameNameAccountEnum?), string materialRuleVersion = default(string), bool skipMaterialPage = default(bool), OtcBankMaterialReuse materialReuse = default(OtcBankMaterialReuse), OtcBankAgreement agreement = default(OtcBankAgreement), OtcBankReadiness readiness = default(OtcBankReadiness), List<string> pendingDependencies = default(List<string>), List<string> kycPendingItems = default(List<string>), OtcBankComplianceDetail bank = default(OtcBankComplianceDetail), string errorKey = default(string), string messageKey = default(string), OtcBankMessageParams messageParams = default(OtcBankMessageParams), int limit = default(int), OtcBankAddPermission addBankPermission = default(OtcBankAddPermission), Dictionary<string, string> errors = default(Dictionary<string, string>), string currentBankId = default(string), SupplementTypeEnum? supplementType = default(SupplementTypeEnum?))
         {
             this.UserType = userType;
             // to ensure "items" is required (not null)
             this.Items = items ?? throw new ArgumentNullException("items", "items is a required property for OtcBankSupplementChecklistResponseData and cannot be null");
+            this.Quota = quota;
+            this.IsSameNameAccount = isSameNameAccount;
+            this.MaterialRuleVersion = materialRuleVersion;
+            this.SkipMaterialPage = skipMaterialPage;
+            this.MaterialReuse = materialReuse;
+            this.Agreement = agreement;
+            this.Readiness = readiness;
+            this.PendingDependencies = pendingDependencies;
+            this.KycPendingItems = kycPendingItems;
+            this.Bank = bank;
+            this.ErrorKey = errorKey;
+            this.MessageKey = messageKey;
+            this.MessageParams = messageParams;
+            this.Limit = limit;
+            this.AddBankPermission = addBankPermission;
+            this.Errors = errors;
+            this.CurrentBankId = currentBankId;
+            this.SupplementType = supplementType;
         }
 
         /// <summary>
@@ -83,6 +175,127 @@ namespace Io.Gate.GateApi.Model
         [DataMember(Name="items")]
         
         public List<OtcBankSupplementChecklistItem> Items { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Quota
+        /// </summary>
+        [DataMember(Name="quota")]
+        
+        public OtcBankQuota Quota { get; set; }
+
+        /// <summary>
+        /// Current material-rule version. A fallback version does not establish submission readiness.
+        /// </summary>
+        /// <value>Current material-rule version. A fallback version does not establish submission readiness.</value>
+        [DataMember(Name="material_rule_version")]
+        
+        public string MaterialRuleVersion { get; set; }
+
+        /// <summary>
+        /// Whether document entry can be skipped. For a company account in another name, both explanations are required even when documents are reused, so this is false.
+        /// </summary>
+        /// <value>Whether document entry can be skipped. For a company account in another name, both explanations are required even when documents are reused, so this is false.</value>
+        [DataMember(Name="skip_material_page")]
+        
+        public bool SkipMaterialPage { get; set; }
+
+        /// <summary>
+        /// Gets or Sets MaterialReuse
+        /// </summary>
+        [DataMember(Name="material_reuse")]
+        
+        public OtcBankMaterialReuse MaterialReuse { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Agreement
+        /// </summary>
+        [DataMember(Name="agreement")]
+        
+        public OtcBankAgreement Agreement { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Readiness
+        /// </summary>
+        [DataMember(Name="readiness")]
+        
+        public OtcBankReadiness Readiness { get; set; }
+
+        /// <summary>
+        /// Pending dependencies. items&#x3D;[] does not mean that no materials are required.
+        /// </summary>
+        /// <value>Pending dependencies. items&#x3D;[] does not mean that no materials are required.</value>
+        [DataMember(Name="pending_dependencies")]
+        
+        public List<string> PendingDependencies { get; set; }
+
+        /// <summary>
+        /// Markers for new KYC dependencies; they do not change the API exemptions for address proof and liveness.
+        /// </summary>
+        /// <value>Markers for new KYC dependencies; they do not change the API exemptions for address proof and liveness.</value>
+        [DataMember(Name="kyc_pending_items")]
+        
+        public List<string> KycPendingItems { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Bank
+        /// </summary>
+        [DataMember(Name="bank")]
+        
+        public OtcBankComplianceDetail Bank { get; set; }
+
+        /// <summary>
+        /// Business error identifier.
+        /// </summary>
+        /// <value>Business error identifier.</value>
+        [DataMember(Name="error_key")]
+        
+        public string ErrorKey { get; set; }
+
+        /// <summary>
+        /// Translation key.
+        /// </summary>
+        /// <value>Translation key.</value>
+        [DataMember(Name="message_key")]
+        
+        public string MessageKey { get; set; }
+
+        /// <summary>
+        /// Gets or Sets MessageParams
+        /// </summary>
+        [DataMember(Name="message_params")]
+        
+        public OtcBankMessageParams MessageParams { get; set; }
+
+        /// <summary>
+        /// Effective limit.
+        /// </summary>
+        /// <value>Effective limit.</value>
+        [DataMember(Name="limit")]
+        
+        public int Limit { get; set; }
+
+        /// <summary>
+        /// Gets or Sets AddBankPermission
+        /// </summary>
+        [DataMember(Name="add_bank_permission")]
+        
+        public OtcBankAddPermission AddBankPermission { get; set; }
+
+        /// <summary>
+        /// Mapping from field paths to errors, such as bank_materials.bank_statement.0.key.
+        /// </summary>
+        /// <value>Mapping from field paths to errors, such as bank_materials.bank_statement.0.key.</value>
+        [DataMember(Name="errors")]
+        
+        public Dictionary<string, string> Errors { get; set; }
+
+        /// <summary>
+        /// Bank ID as a decimal string.
+        /// </summary>
+        /// <value>Bank ID as a decimal string.</value>
+        [DataMember(Name="current_bank_id")]
+        
+        public string CurrentBankId { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -94,6 +307,24 @@ namespace Io.Gate.GateApi.Model
             sb.Append("class OtcBankSupplementChecklistResponseData {\n");
             sb.Append("  UserType: ").Append(UserType).Append("\n");
             sb.Append("  Items: ").Append(Items).Append("\n");
+            sb.Append("  Quota: ").Append(Quota).Append("\n");
+            sb.Append("  IsSameNameAccount: ").Append(IsSameNameAccount).Append("\n");
+            sb.Append("  MaterialRuleVersion: ").Append(MaterialRuleVersion).Append("\n");
+            sb.Append("  SkipMaterialPage: ").Append(SkipMaterialPage).Append("\n");
+            sb.Append("  MaterialReuse: ").Append(MaterialReuse).Append("\n");
+            sb.Append("  Agreement: ").Append(Agreement).Append("\n");
+            sb.Append("  Readiness: ").Append(Readiness).Append("\n");
+            sb.Append("  PendingDependencies: ").Append(PendingDependencies).Append("\n");
+            sb.Append("  KycPendingItems: ").Append(KycPendingItems).Append("\n");
+            sb.Append("  Bank: ").Append(Bank).Append("\n");
+            sb.Append("  ErrorKey: ").Append(ErrorKey).Append("\n");
+            sb.Append("  MessageKey: ").Append(MessageKey).Append("\n");
+            sb.Append("  MessageParams: ").Append(MessageParams).Append("\n");
+            sb.Append("  Limit: ").Append(Limit).Append("\n");
+            sb.Append("  AddBankPermission: ").Append(AddBankPermission).Append("\n");
+            sb.Append("  Errors: ").Append(Errors).Append("\n");
+            sb.Append("  CurrentBankId: ").Append(CurrentBankId).Append("\n");
+            sb.Append("  SupplementType: ").Append(SupplementType).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -137,6 +368,95 @@ namespace Io.Gate.GateApi.Model
                     this.Items != null &&
                     input.Items != null &&
                     this.Items.SequenceEqual(input.Items)
+                ) && 
+                (
+                    this.Quota == input.Quota ||
+                    (this.Quota != null &&
+                    this.Quota.Equals(input.Quota))
+                ) && 
+                (
+                    this.IsSameNameAccount == input.IsSameNameAccount ||
+                    this.IsSameNameAccount.Equals(input.IsSameNameAccount)
+                ) && 
+                (
+                    this.MaterialRuleVersion == input.MaterialRuleVersion ||
+                    (this.MaterialRuleVersion != null &&
+                    this.MaterialRuleVersion.Equals(input.MaterialRuleVersion))
+                ) && 
+                (
+                    this.SkipMaterialPage == input.SkipMaterialPage ||
+                    this.SkipMaterialPage.Equals(input.SkipMaterialPage)
+                ) && 
+                (
+                    this.MaterialReuse == input.MaterialReuse ||
+                    (this.MaterialReuse != null &&
+                    this.MaterialReuse.Equals(input.MaterialReuse))
+                ) && 
+                (
+                    this.Agreement == input.Agreement ||
+                    (this.Agreement != null &&
+                    this.Agreement.Equals(input.Agreement))
+                ) && 
+                (
+                    this.Readiness == input.Readiness ||
+                    (this.Readiness != null &&
+                    this.Readiness.Equals(input.Readiness))
+                ) && 
+                (
+                    this.PendingDependencies == input.PendingDependencies ||
+                    this.PendingDependencies != null &&
+                    input.PendingDependencies != null &&
+                    this.PendingDependencies.SequenceEqual(input.PendingDependencies)
+                ) && 
+                (
+                    this.KycPendingItems == input.KycPendingItems ||
+                    this.KycPendingItems != null &&
+                    input.KycPendingItems != null &&
+                    this.KycPendingItems.SequenceEqual(input.KycPendingItems)
+                ) && 
+                (
+                    this.Bank == input.Bank ||
+                    (this.Bank != null &&
+                    this.Bank.Equals(input.Bank))
+                ) && 
+                (
+                    this.ErrorKey == input.ErrorKey ||
+                    (this.ErrorKey != null &&
+                    this.ErrorKey.Equals(input.ErrorKey))
+                ) && 
+                (
+                    this.MessageKey == input.MessageKey ||
+                    (this.MessageKey != null &&
+                    this.MessageKey.Equals(input.MessageKey))
+                ) && 
+                (
+                    this.MessageParams == input.MessageParams ||
+                    (this.MessageParams != null &&
+                    this.MessageParams.Equals(input.MessageParams))
+                ) && 
+                (
+                    this.Limit == input.Limit ||
+                    this.Limit.Equals(input.Limit)
+                ) && 
+                (
+                    this.AddBankPermission == input.AddBankPermission ||
+                    (this.AddBankPermission != null &&
+                    this.AddBankPermission.Equals(input.AddBankPermission))
+                ) && 
+                (
+                    this.Errors == input.Errors ||
+                    this.Errors != null &&
+                    input.Errors != null &&
+                    this.Errors.SequenceEqual(input.Errors)
+                ) && 
+                (
+                    this.CurrentBankId == input.CurrentBankId ||
+                    (this.CurrentBankId != null &&
+                    this.CurrentBankId.Equals(input.CurrentBankId))
+                ) && 
+                (
+                    this.SupplementType == input.SupplementType ||
+                    this.SupplementType.Equals(input.SupplementType)
                 );
         }
 
@@ -152,6 +472,38 @@ namespace Io.Gate.GateApi.Model
                 hashCode = hashCode * 59 + this.UserType.GetHashCode();
                 if (this.Items != null)
                     hashCode = hashCode * 59 + this.Items.GetHashCode();
+                if (this.Quota != null)
+                    hashCode = hashCode * 59 + this.Quota.GetHashCode();
+                hashCode = hashCode * 59 + this.IsSameNameAccount.GetHashCode();
+                if (this.MaterialRuleVersion != null)
+                    hashCode = hashCode * 59 + this.MaterialRuleVersion.GetHashCode();
+                hashCode = hashCode * 59 + this.SkipMaterialPage.GetHashCode();
+                if (this.MaterialReuse != null)
+                    hashCode = hashCode * 59 + this.MaterialReuse.GetHashCode();
+                if (this.Agreement != null)
+                    hashCode = hashCode * 59 + this.Agreement.GetHashCode();
+                if (this.Readiness != null)
+                    hashCode = hashCode * 59 + this.Readiness.GetHashCode();
+                if (this.PendingDependencies != null)
+                    hashCode = hashCode * 59 + this.PendingDependencies.GetHashCode();
+                if (this.KycPendingItems != null)
+                    hashCode = hashCode * 59 + this.KycPendingItems.GetHashCode();
+                if (this.Bank != null)
+                    hashCode = hashCode * 59 + this.Bank.GetHashCode();
+                if (this.ErrorKey != null)
+                    hashCode = hashCode * 59 + this.ErrorKey.GetHashCode();
+                if (this.MessageKey != null)
+                    hashCode = hashCode * 59 + this.MessageKey.GetHashCode();
+                if (this.MessageParams != null)
+                    hashCode = hashCode * 59 + this.MessageParams.GetHashCode();
+                hashCode = hashCode * 59 + this.Limit.GetHashCode();
+                if (this.AddBankPermission != null)
+                    hashCode = hashCode * 59 + this.AddBankPermission.GetHashCode();
+                if (this.Errors != null)
+                    hashCode = hashCode * 59 + this.Errors.GetHashCode();
+                if (this.CurrentBankId != null)
+                    hashCode = hashCode * 59 + this.CurrentBankId.GetHashCode();
+                hashCode = hashCode * 59 + this.SupplementType.GetHashCode();
                 return hashCode;
             }
         }
@@ -163,6 +515,13 @@ namespace Io.Gate.GateApi.Model
         /// <returns>Validation Result</returns>
         IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // CurrentBankId (string) pattern
+            Regex regexCurrentBankId = new Regex(@"^[1-9][0-9]*$", RegexOptions.CultureInvariant);
+            if (false == regexCurrentBankId.Match(this.CurrentBankId).Success)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for CurrentBankId, must match a pattern of " + regexCurrentBankId, new [] { "CurrentBankId" });
+            }
+
             yield break;
         }
     }

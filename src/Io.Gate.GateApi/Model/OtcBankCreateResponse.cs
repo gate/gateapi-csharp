@@ -25,7 +25,7 @@ using OpenAPIDateConverter = Io.Gate.GateApi.Client.OpenAPIDateConverter;
 namespace Io.Gate.GateApi.Model
 {
     /// <summary>
-    /// Bank card created successfully (Inner returns bank_id and status).
+    /// On success, bank_id is an integer. New same-name accounts start with compliance pending, channel approved and status 2. For validation error 71100100, see data.errors.
     /// </summary>
     [DataContract]
     public partial class OtcBankCreateResponse :  IEquatable<OtcBankCreateResponse>, IValidatableObject
@@ -42,7 +42,7 @@ namespace Io.Gate.GateApi.Model
         /// <param name="message">message (required).</param>
         /// <param name="data">data (required).</param>
         /// <param name="timestamp">timestamp.</param>
-        public OtcBankCreateResponse(int code = default(int), string message = default(string), OtcBankCreateResponseData data = default(OtcBankCreateResponseData), int timestamp = default(int))
+        public OtcBankCreateResponse(int code = default(int), string message = default(string), OtcBankCreateResult data = default(OtcBankCreateResult), int timestamp = default(int))
         {
             this.Code = code;
             // to ensure "message" is required (not null)
@@ -71,7 +71,7 @@ namespace Io.Gate.GateApi.Model
         /// </summary>
         [DataMember(Name="data")]
         
-        public OtcBankCreateResponseData Data { get; set; }
+        public OtcBankCreateResult Data { get; set; }
 
         /// <summary>
         /// Gets or Sets Timestamp

@@ -31,18 +31,306 @@ namespace Io.Gate.GateApi.Model
     public partial class OtcBankSupplementChecklistItem :  IEquatable<OtcBankSupplementChecklistItem>, IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="OtcBankSupplementChecklistItem" /> class.
+        /// Checklist category: proof_account_opening &#x3D; proof of bank account opening; bank_statement &#x3D; bank statements for the last three months; address_proof &#x3D; proof of address; certificate &#x3D; business or registration evidence; hk_incorporation_certificate &#x3D; Hong Kong Certificate of Incorporation; share_holders &#x3D; director and shareholder evidence; hk_annual_return &#x3D; Hong Kong NAR1 or NNC1; passport &#x3D; director and shareholder identity evidence; share_holding_structure &#x3D; ownership chart; additional &#x3D; additional evidence; id_document_front &#x3D; legacy identity document front; id_document_back &#x3D; legacy identity document back; funds_statement &#x3D; legacy funds evidence. Do not automatically map the last three legacy categories to compliance categories.
         /// </summary>
-        [JsonConstructorAttribute]
-        protected OtcBankSupplementChecklistItem() { }
+        /// <value>Checklist category: proof_account_opening &#x3D; proof of bank account opening; bank_statement &#x3D; bank statements for the last three months; address_proof &#x3D; proof of address; certificate &#x3D; business or registration evidence; hk_incorporation_certificate &#x3D; Hong Kong Certificate of Incorporation; share_holders &#x3D; director and shareholder evidence; hk_annual_return &#x3D; Hong Kong NAR1 or NNC1; passport &#x3D; director and shareholder identity evidence; share_holding_structure &#x3D; ownership chart; additional &#x3D; additional evidence; id_document_front &#x3D; legacy identity document front; id_document_back &#x3D; legacy identity document back; funds_statement &#x3D; legacy funds evidence. Do not automatically map the last three legacy categories to compliance categories.</value>
+        
+        [JsonConverter(typeof(StringEnumConverter))]
+        
+        public enum CodeEnum
+        {
+            /// <summary>
+            /// Enum value Proofaccountopening
+            /// </summary>
+            [EnumMember(Value = "proof_account_opening")]
+            Proofaccountopening = 1,
+
+            /// <summary>
+            /// Enum value Bankstatement
+            /// </summary>
+            [EnumMember(Value = "bank_statement")]
+            Bankstatement = 2,
+
+            /// <summary>
+            /// Enum value Addressproof
+            /// </summary>
+            [EnumMember(Value = "address_proof")]
+            Addressproof = 3,
+
+            /// <summary>
+            /// Enum value Certificate
+            /// </summary>
+            [EnumMember(Value = "certificate")]
+            Certificate = 4,
+
+            /// <summary>
+            /// Enum value Hkincorporationcertificate
+            /// </summary>
+            [EnumMember(Value = "hk_incorporation_certificate")]
+            Hkincorporationcertificate = 5,
+
+            /// <summary>
+            /// Enum value Shareholders
+            /// </summary>
+            [EnumMember(Value = "share_holders")]
+            Shareholders = 6,
+
+            /// <summary>
+            /// Enum value Hkannualreturn
+            /// </summary>
+            [EnumMember(Value = "hk_annual_return")]
+            Hkannualreturn = 7,
+
+            /// <summary>
+            /// Enum value Passport
+            /// </summary>
+            [EnumMember(Value = "passport")]
+            Passport = 8,
+
+            /// <summary>
+            /// Enum value Shareholdingstructure
+            /// </summary>
+            [EnumMember(Value = "share_holding_structure")]
+            Shareholdingstructure = 9,
+
+            /// <summary>
+            /// Enum value Additional
+            /// </summary>
+            [EnumMember(Value = "additional")]
+            Additional = 10,
+
+            /// <summary>
+            /// Enum value Iddocumentfront
+            /// </summary>
+            [EnumMember(Value = "id_document_front")]
+            Iddocumentfront = 11,
+
+            /// <summary>
+            /// Enum value Iddocumentback
+            /// </summary>
+            [EnumMember(Value = "id_document_back")]
+            Iddocumentback = 12,
+
+            /// <summary>
+            /// Enum value Fundsstatement
+            /// </summary>
+            [EnumMember(Value = "funds_statement")]
+            Fundsstatement = 13
+
+        }
+
+        /// <summary>
+        /// Checklist category: proof_account_opening &#x3D; proof of bank account opening; bank_statement &#x3D; bank statements for the last three months; address_proof &#x3D; proof of address; certificate &#x3D; business or registration evidence; hk_incorporation_certificate &#x3D; Hong Kong Certificate of Incorporation; share_holders &#x3D; director and shareholder evidence; hk_annual_return &#x3D; Hong Kong NAR1 or NNC1; passport &#x3D; director and shareholder identity evidence; share_holding_structure &#x3D; ownership chart; additional &#x3D; additional evidence; id_document_front &#x3D; legacy identity document front; id_document_back &#x3D; legacy identity document back; funds_statement &#x3D; legacy funds evidence. Do not automatically map the last three legacy categories to compliance categories.
+        /// </summary>
+        /// <value>Checklist category: proof_account_opening &#x3D; proof of bank account opening; bank_statement &#x3D; bank statements for the last three months; address_proof &#x3D; proof of address; certificate &#x3D; business or registration evidence; hk_incorporation_certificate &#x3D; Hong Kong Certificate of Incorporation; share_holders &#x3D; director and shareholder evidence; hk_annual_return &#x3D; Hong Kong NAR1 or NNC1; passport &#x3D; director and shareholder identity evidence; share_holding_structure &#x3D; ownership chart; additional &#x3D; additional evidence; id_document_front &#x3D; legacy identity document front; id_document_back &#x3D; legacy identity document back; funds_statement &#x3D; legacy funds evidence. Do not automatically map the last three legacy categories to compliance categories.</value>
+        [DataMember(Name="code")]
+        
+        public CodeEnum? Code { get; set; }
+        /// <summary>
+        /// bank&#x3D;current bank; company&#x3D;company; account&#x3D;account identity.
+        /// </summary>
+        /// <value>bank&#x3D;current bank; company&#x3D;company; account&#x3D;account identity.</value>
+        
+        [JsonConverter(typeof(StringEnumConverter))]
+        
+        public enum ScopeEnum
+        {
+            /// <summary>
+            /// Enum value Bank
+            /// </summary>
+            [EnumMember(Value = "bank")]
+            Bank = 1,
+
+            /// <summary>
+            /// Enum value Company
+            /// </summary>
+            [EnumMember(Value = "company")]
+            Company = 2,
+
+            /// <summary>
+            /// Enum value Account
+            /// </summary>
+            [EnumMember(Value = "account")]
+            Account = 3
+
+        }
+
+        /// <summary>
+        /// bank&#x3D;current bank; company&#x3D;company; account&#x3D;account identity.
+        /// </summary>
+        /// <value>bank&#x3D;current bank; company&#x3D;company; account&#x3D;account identity.</value>
+        [DataMember(Name="scope")]
+        
+        public ScopeEnum? Scope { get; set; }
+        /// <summary>
+        /// At most 5 files per category.
+        /// </summary>
+        /// <value>At most 5 files per category.</value>
+        
+        public enum MaxFilesEnum
+        {
+            /// <summary>
+            /// Enum value NUMBER_5
+            /// </summary>
+            NUMBER_5 = 5
+
+        }
+
+        /// <summary>
+        /// At most 5 files per category.
+        /// </summary>
+        /// <value>At most 5 files per category.</value>
+        [DataMember(Name="max_files")]
+        
+        public MaxFilesEnum? MaxFiles { get; set; }
+        /// <summary>
+        /// At least 1 byte per file.
+        /// </summary>
+        /// <value>At least 1 byte per file.</value>
+        
+        public enum MinFileBytesEnum
+        {
+            /// <summary>
+            /// Enum value NUMBER_1
+            /// </summary>
+            NUMBER_1 = 1
+
+        }
+
+        /// <summary>
+        /// At least 1 byte per file.
+        /// </summary>
+        /// <value>At least 1 byte per file.</value>
+        [DataMember(Name="min_file_bytes")]
+        
+        public MinFileBytesEnum? MinFileBytes { get; set; }
+        /// <summary>
+        /// At most 10485760 bytes (10MB) per file.
+        /// </summary>
+        /// <value>At most 10485760 bytes (10MB) per file.</value>
+        
+        public enum MaxFileBytesEnum
+        {
+            /// <summary>
+            /// Enum value NUMBER_10485760
+            /// </summary>
+            NUMBER_10485760 = 10485760
+
+        }
+
+        /// <summary>
+        /// At most 10485760 bytes (10MB) per file.
+        /// </summary>
+        /// <value>At most 10485760 bytes (10MB) per file.</value>
+        [DataMember(Name="max_file_bytes")]
+        
+        public MaxFileBytesEnum? MaxFileBytes { get; set; }
+        /// <summary>
+        /// File MIME type, such as application/pdf.
+        /// </summary>
+        /// <value>File MIME type, such as application/pdf.</value>
+        
+        [JsonConverter(typeof(StringEnumConverter))]
+        
+        public enum AllowedFileTypesEnum
+        {
+            /// <summary>
+            /// Enum value ImageJpeg
+            /// </summary>
+            [EnumMember(Value = "image/jpeg")]
+            ImageJpeg = 1,
+
+            /// <summary>
+            /// Enum value ImagePng
+            /// </summary>
+            [EnumMember(Value = "image/png")]
+            ImagePng = 2,
+
+            /// <summary>
+            /// Enum value ApplicationPdf
+            /// </summary>
+            [EnumMember(Value = "application/pdf")]
+            ApplicationPdf = 3
+
+        }
+
+
+        /// <summary>
+        /// File MIME types allowed for the current material category. When submitting files in this category, use one of these values as the plain-text file_type.
+        /// </summary>
+        /// <value>File MIME types allowed for the current material category. When submitting files in this category, use one of these values as the plain-text file_type.</value>
+        [DataMember(Name="allowed_file_types")]
+        
+        public List<AllowedFileTypesEnum> AllowedFileTypes { get; set; }
+        /// <summary>
+        /// available&#x3D;reusable; unavailable&#x3D;not reusable; pending&#x3D;reuse evidence is pending.
+        /// </summary>
+        /// <value>available&#x3D;reusable; unavailable&#x3D;not reusable; pending&#x3D;reuse evidence is pending.</value>
+        
+        [JsonConverter(typeof(StringEnumConverter))]
+        
+        public enum ReuseStatusEnum
+        {
+            /// <summary>
+            /// Enum value Available
+            /// </summary>
+            [EnumMember(Value = "available")]
+            Available = 1,
+
+            /// <summary>
+            /// Enum value Unavailable
+            /// </summary>
+            [EnumMember(Value = "unavailable")]
+            Unavailable = 2,
+
+            /// <summary>
+            /// Enum value Pending
+            /// </summary>
+            [EnumMember(Value = "pending")]
+            Pending = 3
+
+        }
+
+        /// <summary>
+        /// available&#x3D;reusable; unavailable&#x3D;not reusable; pending&#x3D;reuse evidence is pending.
+        /// </summary>
+        /// <value>available&#x3D;reusable; unavailable&#x3D;not reusable; pending&#x3D;reuse evidence is pending.</value>
+        [DataMember(Name="reuse_status")]
+        
+        public ReuseStatusEnum? ReuseStatus { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="OtcBankSupplementChecklistItem" /> class.
         /// </summary>
-        /// <param name="description">Supplementary document submission description (required).</param>
-        public OtcBankSupplementChecklistItem(string description = default(string))
+        /// <param name="description">Supplementary document submission description.</param>
+        /// <param name="code">Checklist category: proof_account_opening &#x3D; proof of bank account opening; bank_statement &#x3D; bank statements for the last three months; address_proof &#x3D; proof of address; certificate &#x3D; business or registration evidence; hk_incorporation_certificate &#x3D; Hong Kong Certificate of Incorporation; share_holders &#x3D; director and shareholder evidence; hk_annual_return &#x3D; Hong Kong NAR1 or NNC1; passport &#x3D; director and shareholder identity evidence; share_holding_structure &#x3D; ownership chart; additional &#x3D; additional evidence; id_document_front &#x3D; legacy identity document front; id_document_back &#x3D; legacy identity document back; funds_statement &#x3D; legacy funds evidence. Do not automatically map the last three legacy categories to compliance categories..</param>
+        /// <param name="required">true&#x3D;required; false&#x3D;optional; an omitted field means applicability is unresolved and must not be treated as false..</param>
+        /// <param name="scope">bank&#x3D;current bank; company&#x3D;company; account&#x3D;account identity..</param>
+        /// <param name="minFiles">Minimum number of files; null when applicability is unresolved..</param>
+        /// <param name="maxFiles">At most 5 files per category..</param>
+        /// <param name="minFileBytes">At least 1 byte per file..</param>
+        /// <param name="maxFileBytes">At most 10485760 bytes (10MB) per file..</param>
+        /// <param name="allowedFileTypes">File MIME types allowed for the current material category. When submitting files in this category, use one of these values as the plain-text file_type..</param>
+        /// <param name="reuseStatus">available&#x3D;reusable; unavailable&#x3D;not reusable; pending&#x3D;reuse evidence is pending..</param>
+        /// <param name="reusableFiles">reusableFiles.</param>
+        /// <param name="reuseReason">Reason for reuse availability or unavailability..</param>
+        /// <param name="zh">Chinese label for a legacy checklist item.</param>
+        /// <param name="en">English label for a legacy checklist item.</param>
+        public OtcBankSupplementChecklistItem(string description = default(string), CodeEnum? code = default(CodeEnum?), bool required = default(bool), ScopeEnum? scope = default(ScopeEnum?), int? minFiles = default(int?), MaxFilesEnum? maxFiles = default(MaxFilesEnum?), MinFileBytesEnum? minFileBytes = default(MinFileBytesEnum?), MaxFileBytesEnum? maxFileBytes = default(MaxFileBytesEnum?), List<AllowedFileTypesEnum> allowedFileTypes = default(List<AllowedFileTypesEnum>), ReuseStatusEnum? reuseStatus = default(ReuseStatusEnum?), List<OtcBankMaterialViewFile> reusableFiles = default(List<OtcBankMaterialViewFile>), string reuseReason = default(string), string zh = default(string), string en = default(string))
         {
-            // to ensure "description" is required (not null)
-            this.Description = description ?? throw new ArgumentNullException("description", "description is a required property for OtcBankSupplementChecklistItem and cannot be null");
+            this.Description = description;
+            this.Code = code;
+            this.Required = required;
+            this.Scope = scope;
+            this.MinFiles = minFiles;
+            this.MaxFiles = maxFiles;
+            this.MinFileBytes = minFileBytes;
+            this.MaxFileBytes = maxFileBytes;
+            this.AllowedFileTypes = allowedFileTypes;
+            this.ReuseStatus = reuseStatus;
+            this.ReusableFiles = reusableFiles;
+            this.ReuseReason = reuseReason;
+            this.Zh = zh;
+            this.En = en;
         }
 
         /// <summary>
@@ -54,6 +342,53 @@ namespace Io.Gate.GateApi.Model
         public string Description { get; set; }
 
         /// <summary>
+        /// true&#x3D;required; false&#x3D;optional; an omitted field means applicability is unresolved and must not be treated as false.
+        /// </summary>
+        /// <value>true&#x3D;required; false&#x3D;optional; an omitted field means applicability is unresolved and must not be treated as false.</value>
+        [DataMember(Name="required")]
+        
+        public bool Required { get; set; }
+
+        /// <summary>
+        /// Minimum number of files; null when applicability is unresolved.
+        /// </summary>
+        /// <value>Minimum number of files; null when applicability is unresolved.</value>
+        [DataMember(Name="min_files")]
+        
+        public int? MinFiles { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ReusableFiles
+        /// </summary>
+        [DataMember(Name="reusable_files")]
+        
+        public List<OtcBankMaterialViewFile> ReusableFiles { get; set; }
+
+        /// <summary>
+        /// Reason for reuse availability or unavailability.
+        /// </summary>
+        /// <value>Reason for reuse availability or unavailability.</value>
+        [DataMember(Name="reuse_reason")]
+        
+        public string ReuseReason { get; set; }
+
+        /// <summary>
+        /// Chinese label for a legacy checklist item
+        /// </summary>
+        /// <value>Chinese label for a legacy checklist item</value>
+        [DataMember(Name="zh")]
+        
+        public string Zh { get; set; }
+
+        /// <summary>
+        /// English label for a legacy checklist item
+        /// </summary>
+        /// <value>English label for a legacy checklist item</value>
+        [DataMember(Name="en")]
+        
+        public string En { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -62,6 +397,19 @@ namespace Io.Gate.GateApi.Model
             var sb = new StringBuilder();
             sb.Append("class OtcBankSupplementChecklistItem {\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
+            sb.Append("  Code: ").Append(Code).Append("\n");
+            sb.Append("  Required: ").Append(Required).Append("\n");
+            sb.Append("  Scope: ").Append(Scope).Append("\n");
+            sb.Append("  MinFiles: ").Append(MinFiles).Append("\n");
+            sb.Append("  MaxFiles: ").Append(MaxFiles).Append("\n");
+            sb.Append("  MinFileBytes: ").Append(MinFileBytes).Append("\n");
+            sb.Append("  MaxFileBytes: ").Append(MaxFileBytes).Append("\n");
+            sb.Append("  AllowedFileTypes: ").Append(AllowedFileTypes).Append("\n");
+            sb.Append("  ReuseStatus: ").Append(ReuseStatus).Append("\n");
+            sb.Append("  ReusableFiles: ").Append(ReusableFiles).Append("\n");
+            sb.Append("  ReuseReason: ").Append(ReuseReason).Append("\n");
+            sb.Append("  Zh: ").Append(Zh).Append("\n");
+            sb.Append("  En: ").Append(En).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -100,6 +448,64 @@ namespace Io.Gate.GateApi.Model
                     this.Description == input.Description ||
                     (this.Description != null &&
                     this.Description.Equals(input.Description))
+                ) && 
+                (
+                    this.Code == input.Code ||
+                    this.Code.Equals(input.Code)
+                ) && 
+                (
+                    this.Required == input.Required ||
+                    this.Required.Equals(input.Required)
+                ) && 
+                (
+                    this.Scope == input.Scope ||
+                    this.Scope.Equals(input.Scope)
+                ) && 
+                (
+                    this.MinFiles == input.MinFiles ||
+                    (this.MinFiles != null &&
+                    this.MinFiles.Equals(input.MinFiles))
+                ) && 
+                (
+                    this.MaxFiles == input.MaxFiles ||
+                    this.MaxFiles.Equals(input.MaxFiles)
+                ) && 
+                (
+                    this.MinFileBytes == input.MinFileBytes ||
+                    this.MinFileBytes.Equals(input.MinFileBytes)
+                ) && 
+                (
+                    this.MaxFileBytes == input.MaxFileBytes ||
+                    this.MaxFileBytes.Equals(input.MaxFileBytes)
+                ) && 
+                (
+                    this.AllowedFileTypes == input.AllowedFileTypes ||
+                    this.AllowedFileTypes.SequenceEqual(input.AllowedFileTypes)
+                ) && 
+                (
+                    this.ReuseStatus == input.ReuseStatus ||
+                    this.ReuseStatus.Equals(input.ReuseStatus)
+                ) && 
+                (
+                    this.ReusableFiles == input.ReusableFiles ||
+                    this.ReusableFiles != null &&
+                    input.ReusableFiles != null &&
+                    this.ReusableFiles.SequenceEqual(input.ReusableFiles)
+                ) && 
+                (
+                    this.ReuseReason == input.ReuseReason ||
+                    (this.ReuseReason != null &&
+                    this.ReuseReason.Equals(input.ReuseReason))
+                ) && 
+                (
+                    this.Zh == input.Zh ||
+                    (this.Zh != null &&
+                    this.Zh.Equals(input.Zh))
+                ) && 
+                (
+                    this.En == input.En ||
+                    (this.En != null &&
+                    this.En.Equals(input.En))
                 );
         }
 
@@ -114,6 +520,24 @@ namespace Io.Gate.GateApi.Model
                 int hashCode = 41;
                 if (this.Description != null)
                     hashCode = hashCode * 59 + this.Description.GetHashCode();
+                hashCode = hashCode * 59 + this.Code.GetHashCode();
+                hashCode = hashCode * 59 + this.Required.GetHashCode();
+                hashCode = hashCode * 59 + this.Scope.GetHashCode();
+                if (this.MinFiles != null)
+                    hashCode = hashCode * 59 + this.MinFiles.GetHashCode();
+                hashCode = hashCode * 59 + this.MaxFiles.GetHashCode();
+                hashCode = hashCode * 59 + this.MinFileBytes.GetHashCode();
+                hashCode = hashCode * 59 + this.MaxFileBytes.GetHashCode();
+                hashCode = hashCode * 59 + this.AllowedFileTypes.GetHashCode();
+                hashCode = hashCode * 59 + this.ReuseStatus.GetHashCode();
+                if (this.ReusableFiles != null)
+                    hashCode = hashCode * 59 + this.ReusableFiles.GetHashCode();
+                if (this.ReuseReason != null)
+                    hashCode = hashCode * 59 + this.ReuseReason.GetHashCode();
+                if (this.Zh != null)
+                    hashCode = hashCode * 59 + this.Zh.GetHashCode();
+                if (this.En != null)
+                    hashCode = hashCode * 59 + this.En.GetHashCode();
                 return hashCode;
             }
         }
@@ -125,6 +549,12 @@ namespace Io.Gate.GateApi.Model
         /// <returns>Validation Result</returns>
         IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // MinFiles (int?) minimum
+            if(this.MinFiles < (int?)0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MinFiles, must be a value greater than or equal to 0.", new [] { "MinFiles" });
+            }
+
             yield break;
         }
     }

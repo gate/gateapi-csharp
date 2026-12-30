@@ -41,12 +41,14 @@ namespace Io.Gate.GateApi.Model
         /// <param name="code">Business code; 0 indicates success (required).</param>
         /// <param name="message">Message (required).</param>
         /// <param name="timestamp">Server Unix timestamp in seconds (required).</param>
-        public OtcStableCoinOrderCreateResponse(int code = default(int), string message = default(string), int timestamp = default(int))
+        /// <param name="data">data.</param>
+        public OtcStableCoinOrderCreateResponse(int code = default(int), string message = default(string), int timestamp = default(int), OtcStableCoinOrderCreateData data = default(OtcStableCoinOrderCreateData))
         {
             this.Code = code;
             // to ensure "message" is required (not null)
             this.Message = message ?? throw new ArgumentNullException("message", "message is a required property for OtcStableCoinOrderCreateResponse and cannot be null");
             this.Timestamp = timestamp;
+            this.Data = data;
         }
 
         /// <summary>
@@ -74,6 +76,13 @@ namespace Io.Gate.GateApi.Model
         public int Timestamp { get; set; }
 
         /// <summary>
+        /// Gets or Sets Data
+        /// </summary>
+        [DataMember(Name="data")]
+        
+        public OtcStableCoinOrderCreateData Data { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -84,6 +93,7 @@ namespace Io.Gate.GateApi.Model
             sb.Append("  Code: ").Append(Code).Append("\n");
             sb.Append("  Message: ").Append(Message).Append("\n");
             sb.Append("  Timestamp: ").Append(Timestamp).Append("\n");
+            sb.Append("  Data: ").Append(Data).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -130,6 +140,11 @@ namespace Io.Gate.GateApi.Model
                 (
                     this.Timestamp == input.Timestamp ||
                     this.Timestamp.Equals(input.Timestamp)
+                ) && 
+                (
+                    this.Data == input.Data ||
+                    (this.Data != null &&
+                    this.Data.Equals(input.Data))
                 );
         }
 
@@ -146,6 +161,8 @@ namespace Io.Gate.GateApi.Model
                 if (this.Message != null)
                     hashCode = hashCode * 59 + this.Message.GetHashCode();
                 hashCode = hashCode * 59 + this.Timestamp.GetHashCode();
+                if (this.Data != null)
+                    hashCode = hashCode * 59 + this.Data.GetHashCode();
                 return hashCode;
             }
         }

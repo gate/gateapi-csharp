@@ -66,7 +66,8 @@ namespace Io.Gate.GateApi.Model
         /// <param name="gateReferenceCode">Be sure to include the reference code when making the transfer so that your order can be processed promptly. (Mutually exclusive with &#x60;gate_transfer_remark&#x60;.).</param>
         /// <param name="status">Status (required).</param>
         /// <param name="createTime">Created time (required).</param>
-        public OtcOrderDetail(string orderId = default(string), string uid = default(string), string type = default(string), string fiatCurrency = default(string), string fiatAmount = default(string), string cryptoCurrency = default(string), string cryptoAmount = default(string), string rate = default(string), string bankAccountName = default(string), string bankName = default(string), string bankCountry = default(string), string bankAddress = default(string), string bankAccountNumberIban = default(string), string swiftCode = default(string), string intermediateBankName = default(string), string intermediaryBankSwiftCode = default(string), string gateBankAccountName = default(string), string gateBankName = default(string), string gateBankCountry = default(string), string gateBankAddress = default(string), string gateBankAccountNumberIban = default(string), string gateSwiftCode = default(string), string gateIntermediaryBankName = default(string), string gateIntermediaryBankSwiftCode = default(string), string gateTransferRemark = default(string), string gateReferenceCode = default(string), string status = default(string), string createTime = default(string))
+        /// <param name="merchantOrderId">Merchant order ID assigned to the online order. Both lookup methods return it when assigned. Otherwise the field is omitted..</param>
+        public OtcOrderDetail(string orderId = default(string), string uid = default(string), string type = default(string), string fiatCurrency = default(string), string fiatAmount = default(string), string cryptoCurrency = default(string), string cryptoAmount = default(string), string rate = default(string), string bankAccountName = default(string), string bankName = default(string), string bankCountry = default(string), string bankAddress = default(string), string bankAccountNumberIban = default(string), string swiftCode = default(string), string intermediateBankName = default(string), string intermediaryBankSwiftCode = default(string), string gateBankAccountName = default(string), string gateBankName = default(string), string gateBankCountry = default(string), string gateBankAddress = default(string), string gateBankAccountNumberIban = default(string), string gateSwiftCode = default(string), string gateIntermediaryBankName = default(string), string gateIntermediaryBankSwiftCode = default(string), string gateTransferRemark = default(string), string gateReferenceCode = default(string), string status = default(string), string createTime = default(string), string merchantOrderId = default(string))
         {
             // to ensure "orderId" is required (not null)
             this.OrderId = orderId ?? throw new ArgumentNullException("orderId", "orderId is a required property for OtcOrderDetail and cannot be null");
@@ -106,6 +107,7 @@ namespace Io.Gate.GateApi.Model
             this.GateIntermediaryBankSwiftCode = gateIntermediaryBankSwiftCode;
             this.GateTransferRemark = gateTransferRemark;
             this.GateReferenceCode = gateReferenceCode;
+            this.MerchantOrderId = merchantOrderId;
         }
 
         /// <summary>
@@ -333,6 +335,14 @@ namespace Io.Gate.GateApi.Model
         public string CreateTime { get; set; }
 
         /// <summary>
+        /// Merchant order ID assigned to the online order. Both lookup methods return it when assigned. Otherwise the field is omitted.
+        /// </summary>
+        /// <value>Merchant order ID assigned to the online order. Both lookup methods return it when assigned. Otherwise the field is omitted.</value>
+        [DataMember(Name="merchant_order_id")]
+        
+        public string MerchantOrderId { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -368,6 +378,7 @@ namespace Io.Gate.GateApi.Model
             sb.Append("  GateReferenceCode: ").Append(GateReferenceCode).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  CreateTime: ").Append(CreateTime).Append("\n");
+            sb.Append("  MerchantOrderId: ").Append(MerchantOrderId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -541,6 +552,11 @@ namespace Io.Gate.GateApi.Model
                     this.CreateTime == input.CreateTime ||
                     (this.CreateTime != null &&
                     this.CreateTime.Equals(input.CreateTime))
+                ) && 
+                (
+                    this.MerchantOrderId == input.MerchantOrderId ||
+                    (this.MerchantOrderId != null &&
+                    this.MerchantOrderId.Equals(input.MerchantOrderId))
                 );
         }
 
@@ -609,6 +625,8 @@ namespace Io.Gate.GateApi.Model
                     hashCode = hashCode * 59 + this.Status.GetHashCode();
                 if (this.CreateTime != null)
                     hashCode = hashCode * 59 + this.CreateTime.GetHashCode();
+                if (this.MerchantOrderId != null)
+                    hashCode = hashCode * 59 + this.MerchantOrderId.GetHashCode();
                 return hashCode;
             }
         }

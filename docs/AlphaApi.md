@@ -6,9 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**ListAlphaAccounts**](AlphaApi.md#listalphaaccounts) | **GET** /alpha/accounts | Alpha Account API
 [**ListAlphaAccountBook**](AlphaApi.md#listalphaaccountbook) | **GET** /alpha/account_book | Alpha Account Transaction History API
-[**QuoteAlphaOrder**](AlphaApi.md#quotealphaorder) | **POST** /alpha/quote | Alpha Quote API
 [**ListAlphaOrder**](AlphaApi.md#listalphaorder) | **GET** /alpha/orders | Alpha Order List API
-[**PlaceAlphaOrder**](AlphaApi.md#placealphaorder) | **POST** /alpha/orders | Alpha Order API
 [**GetAlphaOrder**](AlphaApi.md#getalphaorder) | **GET** /alpha/order | Alpha Single Order Query API
 [**ListAlphaCurrencies**](AlphaApi.md#listalphacurrencies) | **GET** /alpha/currencies | Query currency information
 [**ListAlphaTickers**](AlphaApi.md#listalphatickers) | **GET** /alpha/tickers | Query currency ticker
@@ -163,79 +161,6 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-<a name="quotealphaorder"></a>
-# **QuoteAlphaOrder**
-> QuoteResponse QuoteAlphaOrder (QuoteRequest quoteRequest)
-
-Alpha Quote API
-
-The quote_id returned by the price inquiry interface is valid for one minute; an order must be placed within this minute. If it times out, a new price inquiry is required. Rate-limited at 10 requests per second per user.
-
-### Example
-```csharp
-using System.Collections.Generic;
-using System.Diagnostics;
-using Io.Gate.GateApi.Api;
-using Io.Gate.GateApi.Client;
-using Io.Gate.GateApi.Model;
-
-namespace Example
-{
-    public class QuoteAlphaOrderExample
-    {
-        public static void Main()
-        {
-            Configuration config = new Configuration();
-            config.BasePath = "https://api.gateio.ws/api/v4";
-            config.SetGateApiV4KeyPair("YOUR_API_KEY", "YOUR_API_SECRET");
-
-            var apiInstance = new AlphaApi(config);
-            var quoteRequest = new QuoteRequest(); // QuoteRequest | 
-
-            try
-            {
-                // Alpha Quote API
-                QuoteResponse result = apiInstance.QuoteAlphaOrder(quoteRequest);
-                Debug.WriteLine(result);
-            }
-            catch (GateApiException e)
-            {
-                Debug.Print("Exception when calling AlphaApi.QuoteAlphaOrder: " + e.Message);
-                Debug.Print("Exception label: {0}, message: {1}", e.ErrorLabel, e.ErrorMessage);
-                Debug.Print("Status Code: "+ e.ErrorCode);
-                Debug.Print(e.StackTrace);
-            }
-        }
-    }
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **quoteRequest** | [**QuoteRequest**](QuoteRequest.md)|  | 
-
-### Return type
-
-[**QuoteResponse**](QuoteResponse.md)
-
-### Authorization
-
-[apiv4](../README.md#apiv4)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** | Quote retrieved successfully |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 <a name="listalphaorder"></a>
 # **ListAlphaOrder**
 > List&lt;OrderResponse&gt; ListAlphaOrder (string currency = null, string side = null, int? status = null, long? from = null, long? to = null, int? limit = null, int? page = null)
@@ -316,79 +241,6 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | List retrieved successfully |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-<a name="placealphaorder"></a>
-# **PlaceAlphaOrder**
-> PlaceOrderResponse PlaceAlphaOrder (PlaceOrderRequest placeOrderRequest)
-
-Alpha Order API
-
-Order placement interface, rate-limited at 5 requests per second per user.
-
-### Example
-```csharp
-using System.Collections.Generic;
-using System.Diagnostics;
-using Io.Gate.GateApi.Api;
-using Io.Gate.GateApi.Client;
-using Io.Gate.GateApi.Model;
-
-namespace Example
-{
-    public class PlaceAlphaOrderExample
-    {
-        public static void Main()
-        {
-            Configuration config = new Configuration();
-            config.BasePath = "https://api.gateio.ws/api/v4";
-            config.SetGateApiV4KeyPair("YOUR_API_KEY", "YOUR_API_SECRET");
-
-            var apiInstance = new AlphaApi(config);
-            var placeOrderRequest = new PlaceOrderRequest(); // PlaceOrderRequest | 
-
-            try
-            {
-                // Alpha Order API
-                PlaceOrderResponse result = apiInstance.PlaceAlphaOrder(placeOrderRequest);
-                Debug.WriteLine(result);
-            }
-            catch (GateApiException e)
-            {
-                Debug.Print("Exception when calling AlphaApi.PlaceAlphaOrder: " + e.Message);
-                Debug.Print("Exception label: {0}, message: {1}", e.ErrorLabel, e.ErrorMessage);
-                Debug.Print("Status Code: "+ e.ErrorCode);
-                Debug.Print(e.StackTrace);
-            }
-        }
-    }
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **placeOrderRequest** | [**PlaceOrderRequest**](PlaceOrderRequest.md)|  | 
-
-### Return type
-
-[**PlaceOrderResponse**](PlaceOrderResponse.md)
-
-### Authorization
-
-[apiv4](../README.md#apiv4)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** | Order placed successfully |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

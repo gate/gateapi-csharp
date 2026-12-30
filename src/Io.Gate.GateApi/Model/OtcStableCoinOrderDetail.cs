@@ -140,7 +140,8 @@ namespace Io.Gate.GateApi.Model
         /// <param name="updateTime">Last update time in YYYY-MM-DD HH:mm:ss format. May be null..</param>
         /// <param name="orderType">Order type. Always the string 1 for online orders. (required).</param>
         /// <param name="orderTypeText">Order type label. Always Online for online orders. (required).</param>
-        public OtcStableCoinOrderDetail(long id = default(long), long uid = default(long), string tradeNo = default(string), string source = default(string), string payCoin = default(string), string getCoin = default(string), string payAmount = default(string), string getAmount = default(string), string actualGetAmount = default(string), string rate = default(string), StatusEnum status = default(StatusEnum), string transferStatus = default(string), string clientOrderId = default(string), string paidTime = default(string), string createTime = default(string), string updateTime = default(string), OrderTypeEnum orderType = default(OrderTypeEnum), OrderTypeTextEnum orderTypeText = default(OrderTypeTextEnum))
+        /// <param name="merchantOrderId">Merchant order ID assigned to the online order. Both lookup methods return it when assigned. Otherwise the field is omitted..</param>
+        public OtcStableCoinOrderDetail(long id = default(long), long uid = default(long), string tradeNo = default(string), string source = default(string), string payCoin = default(string), string getCoin = default(string), string payAmount = default(string), string getAmount = default(string), string actualGetAmount = default(string), string rate = default(string), StatusEnum status = default(StatusEnum), string transferStatus = default(string), string clientOrderId = default(string), string paidTime = default(string), string createTime = default(string), string updateTime = default(string), OrderTypeEnum orderType = default(OrderTypeEnum), OrderTypeTextEnum orderTypeText = default(OrderTypeTextEnum), string merchantOrderId = default(string))
         {
             this.Id = id;
             // to ensure "tradeNo" is required (not null)
@@ -167,6 +168,7 @@ namespace Io.Gate.GateApi.Model
             this.ClientOrderId = clientOrderId;
             this.PaidTime = paidTime;
             this.UpdateTime = updateTime;
+            this.MerchantOrderId = merchantOrderId;
         }
 
         /// <summary>
@@ -290,6 +292,14 @@ namespace Io.Gate.GateApi.Model
         public string UpdateTime { get; set; }
 
         /// <summary>
+        /// Merchant order ID assigned to the online order. Both lookup methods return it when assigned. Otherwise the field is omitted.
+        /// </summary>
+        /// <value>Merchant order ID assigned to the online order. Both lookup methods return it when assigned. Otherwise the field is omitted.</value>
+        [DataMember(Name="merchant_order_id")]
+        
+        public string MerchantOrderId { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -315,6 +325,7 @@ namespace Io.Gate.GateApi.Model
             sb.Append("  UpdateTime: ").Append(UpdateTime).Append("\n");
             sb.Append("  OrderType: ").Append(OrderType).Append("\n");
             sb.Append("  OrderTypeText: ").Append(OrderTypeText).Append("\n");
+            sb.Append("  MerchantOrderId: ").Append(MerchantOrderId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -433,6 +444,11 @@ namespace Io.Gate.GateApi.Model
                 (
                     this.OrderTypeText == input.OrderTypeText ||
                     this.OrderTypeText.Equals(input.OrderTypeText)
+                ) && 
+                (
+                    this.MerchantOrderId == input.MerchantOrderId ||
+                    (this.MerchantOrderId != null &&
+                    this.MerchantOrderId.Equals(input.MerchantOrderId))
                 );
         }
 
@@ -476,6 +492,8 @@ namespace Io.Gate.GateApi.Model
                     hashCode = hashCode * 59 + this.UpdateTime.GetHashCode();
                 hashCode = hashCode * 59 + this.OrderType.GetHashCode();
                 hashCode = hashCode * 59 + this.OrderTypeText.GetHashCode();
+                if (this.MerchantOrderId != null)
+                    hashCode = hashCode * 59 + this.MerchantOrderId.GetHashCode();
                 return hashCode;
             }
         }

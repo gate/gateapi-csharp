@@ -27,7 +27,7 @@ Name | Type | Description | Notes
 **BuyPriceProtection** | **string** | Buy price protection rate | [optional] 
 **SlippageRate** | **string** | Slippage | [optional] 
 **CommissionRate** | **string** | Fee Rate | [optional] 
-**TradeStatus** | **string** | Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market. | [optional] 
+**TradeStatus** | **string** | Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market. - night_market: Overnight trading session. | [optional] 
 **TradeMode** | **int** | Current session trading mode. - 0: Trading disabled. - 1: Buy only. - 2: Sell only. - 4: Buy and sell supported. - 5: Trading suspended. | [optional] 
 **OrderFillTiming** | **int** | Order fill timing (1&#x3D;immediate, 2&#x3D;after pre-market opens, 3&#x3D;after regular session opens) | [optional] 
 **SymbolDescs** | [**List&lt;SymbolDetailItemSymbolDescs&gt;**](SymbolDetailItemSymbolDescs.md) | Multilingual symbol description | [optional] 

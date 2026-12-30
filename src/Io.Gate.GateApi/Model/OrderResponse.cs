@@ -25,7 +25,7 @@ using OpenAPIDateConverter = Io.Gate.GateApi.Client.OpenAPIDateConverter;
 namespace Io.Gate.GateApi.Model
 {
     /// <summary>
-    /// Order response
+    /// Order details
     /// </summary>
     [DataContract]
     public partial class OrderResponse :  IEquatable<OrderResponse>, IValidatableObject

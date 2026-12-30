@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **QuoteCurrency** | **string** | Quote currency | [optional] 
 **QuoteCurrencyPrecision** | **int** | Quote currency precision | [optional] 
 **FxRate** | **string** | Quote currency to USD exchange rate | [optional] 
-**TradeStatus** | **string** | Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market. | [optional] 
+**TradeStatus** | **string** | Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market. - night_market: Overnight trading session. | [optional] 
 **SymbolDesc** | **string** | Symbol description | [optional] 
 **PositionPnl** | **string** | Position P&amp;L | [optional] 
 **TodayPnl** | **string** | Today&#39;s P&amp;L | [optional] 

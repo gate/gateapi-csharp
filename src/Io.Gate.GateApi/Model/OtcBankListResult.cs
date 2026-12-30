@@ -39,10 +39,14 @@ namespace Io.Gate.GateApi.Model
         /// Initializes a new instance of the <see cref="OtcBankListResult" /> class.
         /// </summary>
         /// <param name="lists">Bank card list (required).</param>
-        public OtcBankListResult(List<OtcBankListItem> lists = default(List<OtcBankListItem>))
+        /// <param name="quota">quota.</param>
+        /// <param name="totalCount">Number of matching current banks..</param>
+        public OtcBankListResult(List<OtcBankListItem> lists = default(List<OtcBankListItem>), OtcBankQuota quota = default(OtcBankQuota), int totalCount = default(int))
         {
             // to ensure "lists" is required (not null)
             this.Lists = lists ?? throw new ArgumentNullException("lists", "lists is a required property for OtcBankListResult and cannot be null");
+            this.Quota = quota;
+            this.TotalCount = totalCount;
         }
 
         /// <summary>
@@ -54,6 +58,21 @@ namespace Io.Gate.GateApi.Model
         public List<OtcBankListItem> Lists { get; set; }
 
         /// <summary>
+        /// Gets or Sets Quota
+        /// </summary>
+        [DataMember(Name="quota")]
+        
+        public OtcBankQuota Quota { get; set; }
+
+        /// <summary>
+        /// Number of matching current banks.
+        /// </summary>
+        /// <value>Number of matching current banks.</value>
+        [DataMember(Name="total_count")]
+        
+        public int TotalCount { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -62,6 +81,8 @@ namespace Io.Gate.GateApi.Model
             var sb = new StringBuilder();
             sb.Append("class OtcBankListResult {\n");
             sb.Append("  Lists: ").Append(Lists).Append("\n");
+            sb.Append("  Quota: ").Append(Quota).Append("\n");
+            sb.Append("  TotalCount: ").Append(TotalCount).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -101,6 +122,15 @@ namespace Io.Gate.GateApi.Model
                     this.Lists != null &&
                     input.Lists != null &&
                     this.Lists.SequenceEqual(input.Lists)
+                ) && 
+                (
+                    this.Quota == input.Quota ||
+                    (this.Quota != null &&
+                    this.Quota.Equals(input.Quota))
+                ) && 
+                (
+                    this.TotalCount == input.TotalCount ||
+                    this.TotalCount.Equals(input.TotalCount)
                 );
         }
 
@@ -115,6 +145,9 @@ namespace Io.Gate.GateApi.Model
                 int hashCode = 41;
                 if (this.Lists != null)
                     hashCode = hashCode * 59 + this.Lists.GetHashCode();
+                if (this.Quota != null)
+                    hashCode = hashCode * 59 + this.Quota.GetHashCode();
+                hashCode = hashCode * 59 + this.TotalCount.GetHashCode();
                 return hashCode;
             }
         }
@@ -126,6 +159,12 @@ namespace Io.Gate.GateApi.Model
         /// <returns>Validation Result</returns>
         IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // TotalCount (int) minimum
+            if(this.TotalCount < (int)0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TotalCount, must be a value greater than or equal to 0.", new [] { "TotalCount" });
+            }
+
             yield break;
         }
     }

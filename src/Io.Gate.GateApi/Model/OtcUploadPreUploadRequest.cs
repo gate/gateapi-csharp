@@ -73,9 +73,9 @@ namespace Io.Gate.GateApi.Model
         
         public ContentTypeEnum ContentType { get; set; }
         /// <summary>
-        /// Business scene, optional, defaults to general; determines temporary path and production directory after relocation
+        /// general &#x3D; payment receipt (default), bank &#x3D; bank documents, assessment &#x3D; professional verification, credit &#x3D; limit increase.
         /// </summary>
-        /// <value>Business scene, optional, defaults to general; determines temporary path and production directory after relocation</value>
+        /// <value>general &#x3D; payment receipt (default), bank &#x3D; bank documents, assessment &#x3D; professional verification, credit &#x3D; limit increase.</value>
         
         [JsonConverter(typeof(StringEnumConverter))]
         
@@ -108,9 +108,9 @@ namespace Io.Gate.GateApi.Model
         }
 
         /// <summary>
-        /// Business scene, optional, defaults to general; determines temporary path and production directory after relocation
+        /// general &#x3D; payment receipt (default), bank &#x3D; bank documents, assessment &#x3D; professional verification, credit &#x3D; limit increase.
         /// </summary>
-        /// <value>Business scene, optional, defaults to general; determines temporary path and production directory after relocation</value>
+        /// <value>general &#x3D; payment receipt (default), bank &#x3D; bank documents, assessment &#x3D; professional verification, credit &#x3D; limit increase.</value>
         [DataMember(Name="scene")]
         
         public SceneEnum? Scene { get; set; }
@@ -123,7 +123,7 @@ namespace Io.Gate.GateApi.Model
         /// Initializes a new instance of the <see cref="OtcUploadPreUploadRequest" /> class.
         /// </summary>
         /// <param name="contentType">**Base64** of the file MIME type, required. Only image/png, image/jpeg, image/jpg, and application/pdf are supported. (required).</param>
-        /// <param name="scene">Business scene, optional, defaults to general; determines temporary path and production directory after relocation (default to SceneEnum.General).</param>
+        /// <param name="scene">general &#x3D; payment receipt (default), bank &#x3D; bank documents, assessment &#x3D; professional verification, credit &#x3D; limit increase. (default to SceneEnum.General).</param>
         public OtcUploadPreUploadRequest(ContentTypeEnum contentType = default(ContentTypeEnum), SceneEnum? scene = SceneEnum.General)
         {
             this.ContentType = contentType;
